@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+
+    <title>Solat Times | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/solat-times.css">
+
+    <link rel="icon" href="images/nasfat-iba-logo.png">
+</head>
+
+<body class="solat-page">
+
+    <header class="solat-header">
+        <div class="solat-brand">
+            <img src="images/nasfat-iba-logo.png"
+                 alt="NASFAT IBA Logo">
+
+            <div>
+                <h1>NYW IBA</h1>
+                <p>Solat Times &amp; Adhan</p>
+            </div>
+        </div>
+
+        <a href="islamic-centre.html" class="solat-back-link">
+            ← Islamic Centre
+        </a>
+    </header>
+
+    <main class="solat-container">
+
+        <section class="solat-welcome">
+            <span class="solat-eyebrow">YOUR DAILY WORSHIP COMPANION</span>
+
+            <h2>Never Miss Your Salah</h2>
+
+            <p>
+                Stay connected to your five daily prayers with
+                prayer times, Adhan audio, reminders and personal settings.
+            </p>
+
+            <div class="solat-bismillah">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+        </section>
+
+        <section class="solat-location-card">
+            <div>
+                <span class="solat-small-label">YOUR PRAYER LOCATION</span>
+                <h2 id="locationName">Location not selected</h2>
+                <p id="locationDescription">
+                    Choose your location to calculate prayer times.
+                </p>
+            </div>
+
+            <button type="button" id="detectLocationButton">
+                Use My Location
+            </button>
+        </section>
+
+        <section class="solat-manual-location">
+            <h3>Set Location Manually</h3>
+
+            <div class="solat-location-form">
+                <div>
+                    <label for="cityInput">City</label>
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="e.g. Lagos"
+                        autocomplete="address-level2"
+                    >
+                </div>
+
+                <div>
+                    <label for="countryInput">Country</label>
+                    <input
+                        type="text"
+                        id="countryInput"
+                        placeholder="e.g. Nigeria"
+                        autocomplete="country-name"
+                    >
+                </div>
+
+                <button type="button" id="manualLocationButton">
+                    Apply Location
+                </button>
+            </div>
+        </section>
+
+        <section class="solat-date-card">
+            <div>
+                <span class="solat-small-label">TODAY'S DATE</span>
+                <h2 id="gregorianDate">Loading date...</h2>
+                <p id="hijriDate">Loading Hijri date...</p>
+            </div>
+
+            <div class="solat-date-icon">🌙</div>
+        </section>
+
+        <section class="next-prayer-card">
+            <span class="solat-small-label">UPCOMING PRAYER</span>
+
+            <h2 id="nextPrayerName">Waiting for prayer times</h2>
+
+            <div id="nextPrayerCountdown" class="solat-countdown">
+                --:--:--
+            </div>
+
+            <p id="nextPrayerMessage">
+                Your next prayer will appear here.
+            </p>
+        </section>
+
+        <section class="solat-prayer-section">
+            <div class="solat-section-heading">
+                <div>
+                    <h2>Today's Prayer Times</h2>
+                    <p>Daily Salah timetable for your location.</p>
+                </div>
+
+                <button type="button" id="refreshPrayerTimes">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="prayerTimesMessage"
+                 class="solat-message"
+                 aria-live="polite">
+                Select your location to load prayer times.
+            </div>
+
+            <div class="solat-prayer-grid">
+
+                <article class="solat-prayer-card" data-prayer="Fajr">
+                    <span class="solat-prayer-icon">🌅</span>
+                    <h3>Fajr</h3>
+                    <p id="fajrTime">--:--</p>
+                </article>
+
+                <article class="solat-prayer-card" data-prayer="Sunrise">
+                    <span class="solat-prayer-icon">☀️</span>
+                    <h3>Sunrise</h3>
+                    <p id="sunriseTime">--:--</p>
+                </article>
+
+                <article class="solat-prayer-card" data-prayer="Dhuhr">
+                    <span class="solat-prayer-icon">🌤️</span>
+                    <h3>Dhuhr</h3>
+                    <p id="dhuhrTime">--:--</p>
+                </article>
+
+                <article class="solat-prayer-card" data-prayer="Asr">
+                    <span class="solat-prayer-icon">🌇</span>
+                    <h3>Asr</h3>
+                    <p id="asrTime">--:--</p>
+                </article>
+
+                <article class="solat-prayer-card" data-prayer="Maghrib">
+                    <span class="solat-prayer-icon">🌆</span>
+                    <h3>Maghrib</h3>
+                    <p id="maghribTime">--:--</p>
+                </article>
+
+                <article class="solat-prayer-card" data-prayer="Isha">
+                    <span class="solat-prayer-icon">🌙</span>
+                    <h3>Isha</h3>
+                    <p id="ishaTime">--:--</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ADHAN AUDIO PLAYER -->
+
+        <section class="solat-settings-card">
+
+            <div class="solat-section-heading">
+                <div>
+                    <h2>Adhan Audio</h2>
+                    <p>Listen to the Adhan recording.</p>
+                </div>
+
+                <span class="solat-settings-icon">🔊</span>
+            </div>
+
+            <audio
+                id="adhanAudio"
+                preload="none"
+                src="audio/adhan.ogg">
+                Your browser does not support audio playback.
+            </audio>
+
+            <div class="solat-setting-row">
+                <div>
+                    <h3>Test Adhan</h3>
+                    <p>
+                        Play the Adhan now to check that your audio
+                        recording and device volume are working.
+                    </p>
+                </div>
+
+                <button type="button" id="testAdhanButton">
+                    ▶ Test Adhan
+                </button>
+            </div>
+
+            <div class="solat-setting-row">
+                <div>
+                    <h3>Stop Audio</h3>
+                    <p>Stop the current Adhan playback.</p>
+                </div>
+
+                <button type="button" id="stopAdhanButton">
+                    ■ Stop Adhan
+                </button>
+            </div>
+
+            <p
+                id="adhanPlaybackMessage"
+                class="solat-message"
+                aria-live="polite">
+                Adhan audio is ready. Tap Test Adhan to listen.
+            </p>
+
+        </section>
+
+        <!-- PRAYER SETTINGS -->
+
+        <section class="solat-settings-card">
+            <div class="solat-section-heading">
+                <div>
+                    <h2>Prayer Settings</h2>
+                    <p>Personalise your prayer timetable.</p>
+                </div>
+                <span class="solat-settings-icon">⚙️</span>
+            </div>
+
+            <div class="solat-setting-row">
+                <div>
+                    <h3>Calculation Method</h3>
+                    <p>Choose the authority used to calculate prayer times.</p>
+                </div>
+
+                <select id="calculationMethod">
+                    <option value="auto">Automatic (Recommended)</option>
+                    <option value="1">University of Islamic Sciences, Karachi</option>
+                    <option value="2">Islamic Society of North America</option>
+                    <option value="3">Muslim World League</option>
+                    <option value="4">Umm Al-Qura University, Makkah</option>
+                    <option value="5">Egyptian General Authority of Survey</option>
+                    <option value="11">Singapore</option>
+                </select>
+            </div>
+
+            <div class="solat-setting-row">
+                <div>
+                    <h3>Prayer Notifications</h3>
+                    <p>Allow browser notifications while this page is open.</p>
+                </div>
+
+                <label class="solat-switch">
+                    <input type="checkbox" id="notificationsEnabled">
+                    <span></span>
+                </label>
+            </div>
+
+            <div class="solat-setting-row">
+                <div>
+                    <h3>Automatic Adhan Playback</h3>
+                    <p>
+                        Play the Adhan recording at enabled prayer times
+                        while this page is active and audio playback is permitted.
+                    </p>
+                </div>
+
+                <label class="solat-switch">
+                    <input type="checkbox" id="adhanEnabled">
+                    <span></span>
+                </label>
+            </div>
+
+            <h3 class="solat-reminder-heading">
+                Individual Prayer Reminders
+            </h3>
+
+            <div class="solat-reminder-list">
+
+                <label>
+                    <span>Fajr</span>
+                    <input type="checkbox" id="fajrEnabled">
+                </label>
+
+                <label>
+                    <span>Dhuhr</span>
+                    <input type="checkbox" id="dhuhrEnabled">
+                </label>
+
+                <label>
+                    <span>Asr</span>
+                    <input type="checkbox" id="asrEnabled">
+                </label>
+
+                <label>
+                    <span>Maghrib</span>
+                    <input type="checkbox" id="maghribEnabled">
+                </label>
+
+                <label>
+                    <span>Isha</span>
+                    <input type="checkbox" id="ishaEnabled">
+                </label>
+
+            </div>
+
+            <button type="button"
+                    id="savePrayerSettings"
+                    class="solat-save-button">
+                Save My Prayer Settings
+            </button>
+
+            <p id="settingsMessage"
+               class="solat-message"
+               aria-live="polite"></p>
+
+        </section>
+
+        <section class="solat-information">
+            <h3>Important Prayer Information</h3>
+
+            <p>
+                Prayer times are calculated using your selected method
+                and location. They may differ slightly from the timetable
+                issued by your local mosque or Islamic authority.
+            </p>
+
+            <p>
+                Please follow your local mosque or recognised Islamic
+                authority where its timetable differs.
+            </p>
+
+            <p>
+                Browser notifications and automatic Adhan playback may
+                not operate when your browser or device suspends this page.
+                Your browser may also require you to start audio playback
+                manually before automatic playback is permitted.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="solat-footer">
+        <p>NASFAT YOUTH WING IBA BRANCH</p>
+        <p>Designed by Akanni The Tech Guy</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/solat-times.js"></script>
+
+</body>
+</html>

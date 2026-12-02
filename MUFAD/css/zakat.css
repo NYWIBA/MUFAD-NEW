@@ -1,0 +1,468 @@
+
+:root {
+    --zakat-green: #075c38;
+    --zakat-dark: #06452c;
+    --zakat-light: #eaf5ee;
+    --zakat-gold: #d6a83f;
+    --zakat-text: #25352c;
+    --zakat-muted: #718078;
+    --zakat-border: #e3ebe5;
+    --zakat-white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f8f5;
+    color: var(--zakat-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.zakat-header {
+    background: var(--zakat-green);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.zakat-back {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.zakat-back:hover {
+    color: #f4d98c;
+}
+
+.zakat-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.zakat-brand-icon {
+    color: var(--zakat-gold);
+    font-size: 30px;
+}
+
+.zakat-brand div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.zakat-brand strong {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.zakat-brand div span {
+    font-size: 12px;
+    color: #d8e8de;
+}
+
+.zakat-main {
+    width: min(900px, 92%);
+    margin: 28px auto 45px;
+}
+
+.zakat-hero {
+    background: linear-gradient(135deg, #075c38, #0b7548);
+    color: white;
+    padding: 45px 25px;
+    border-radius: 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(7, 92, 56, 0.13);
+}
+
+.zakat-eyebrow {
+    display: inline-block;
+    color: #f4d98c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.zakat-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(30px, 6vw, 43px);
+}
+
+.zakat-hero p {
+    max-width: 540px;
+    margin: 0 auto;
+    color: #e2f0e7;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.zakat-hero-arabic {
+    margin-top: 28px;
+    font-family: "Times New Roman", serif;
+    font-size: clamp(23px, 5vw, 33px);
+    line-height: 1.9;
+    color: #f4d98c;
+}
+
+.zakat-reference {
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+    color: #e3eee6;
+}
+
+.zakat-info-card,
+.zakat-card,
+.zakat-result-card,
+.zakat-dua {
+    background: white;
+    border: 1px solid var(--zakat-border);
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(20, 50, 30, 0.035);
+}
+
+.zakat-info-card h2 {
+    color: var(--zakat-green);
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.zakat-info-card p {
+    color: var(--zakat-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.zakat-rate {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--zakat-light);
+    padding: 17px;
+    border-radius: 13px;
+    margin: 20px 0;
+}
+
+.zakat-rate strong {
+    font-size: 32px;
+    color: var(--zakat-green);
+}
+
+.zakat-rate span {
+    color: var(--zakat-text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.zakat-note {
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+    color: var(--zakat-muted) !important;
+    background: #f7f9f7;
+    border-left: 3px solid var(--zakat-gold);
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.zakat-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.zakat-section-heading > span {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--zakat-light);
+    color: var(--zakat-green);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.zakat-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--zakat-green);
+    font-size: 19px;
+}
+
+.zakat-section-heading p {
+    margin: 0;
+    color: var(--zakat-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.zakat-field {
+    margin-bottom: 19px;
+}
+
+.zakat-field:last-child {
+    margin-bottom: 0;
+}
+
+.zakat-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--zakat-text);
+    line-height: 1.5;
+}
+
+.zakat-field input,
+.zakat-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dce6de;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfdfb;
+    color: var(--zakat-text);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.zakat-field input:focus,
+.zakat-field select:focus {
+    border-color: var(--zakat-green);
+    box-shadow: 0 0 0 3px rgba(7, 92, 56, 0.09);
+}
+
+.zakat-field input::placeholder {
+    color: #a4b0a8;
+}
+
+.zakat-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    color: var(--zakat-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.zakat-checkbox input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    accent-color: var(--zakat-green);
+    margin-top: 2px;
+}
+
+.zakat-action-section {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.zakat-calculate-btn,
+.zakat-reset-btn {
+    width: 100%;
+    min-height: 51px;
+    border: none;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.zakat-calculate-btn {
+    background: var(--zakat-green);
+    color: white;
+}
+
+.zakat-calculate-btn:hover {
+    background: var(--zakat-dark);
+    transform: translateY(-2px);
+}
+
+.zakat-reset-btn {
+    margin-top: 11px;
+    background: #eaf0eb;
+    color: var(--zakat-green);
+}
+
+.zakat-reset-btn:hover {
+    background: #dfe9e1;
+}
+
+.zakat-message {
+    min-height: 20px;
+    color: #a43d32;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.zakat-result-card {
+    border-top: 5px solid var(--zakat-gold);
+}
+
+.zakat-result-card[hidden] {
+    display: none !important;
+}
+
+.zakat-result-eyebrow {
+    color: var(--zakat-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.zakat-result-card h2 {
+    color: var(--zakat-green);
+    font-size: 22px;
+    margin: 10px 0 22px;
+}
+
+.zakat-result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--zakat-border);
+    font-size: 13px;
+}
+
+.zakat-result-row span {
+    color: var(--zakat-muted);
+}
+
+.zakat-result-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.zakat-result-payment {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 13px;
+    background: var(--zakat-light);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: var(--zakat-green);
+}
+
+.zakat-result-payment span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.zakat-result-payment strong {
+    font-size: clamp(25px, 6vw, 35px);
+    overflow-wrap: anywhere;
+}
+
+#zakatResultMessage {
+    margin: 18px 0 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--zakat-text);
+}
+
+.zakat-dua {
+    text-align: center;
+    background: #f0f6f0;
+    border: 1px solid #e0ebdf;
+}
+
+.zakat-dua > span:first-child {
+    color: var(--zakat-green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.zakat-dua h2 {
+    font-family: "Times New Roman", serif;
+    color: var(--zakat-green);
+    font-size: clamp(21px, 5vw, 29px);
+    line-height: 2;
+    margin: 17px 0;
+}
+
+.zakat-dua p {
+    color: var(--zakat-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.zakat-dua > span:last-child {
+    display: block;
+    margin-top: 13px;
+    color: var(--zakat-green);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.zakat-footer {
+    background: var(--zakat-dark);
+    padding: 25px 15px;
+    text-align: center;
+    color: white;
+}
+
+.zakat-footer p {
+    margin: 0 0 12px;
+    font-size: 13px;
+}
+
+.zakat-footer span {
+    color: #c9dfd0;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .zakat-header {
+        padding: 15px 5%;
+    }
+
+    .zakat-main {
+        width: 92%;
+        margin-top: 18px;
+    }
+
+    .zakat-hero {
+        padding: 35px 18px;
+        border-radius: 17px;
+    }
+
+    .zakat-info-card,
+    .zakat-card,
+    .zakat-result-card,
+    .zakat-dua {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .zakat-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .zakat-result-row {
+        font-size: 12px;
+    }
+}

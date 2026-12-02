@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075c38">
+    <meta name="description" content="Explore Islamic knowledge, lessons and quizzes with NYW IBA Islamic Learning Centre.">
+
+    <title>Islamic Learning | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/islamic-learning.css">
+</head>
+
+<body>
+
+    <header class="learning-header">
+        <a href="islamic-centre.html" class="learning-back">
+            ← Islamic Centre
+        </a>
+
+        <div class="learning-brand">
+            <span class="learning-brand-icon">☪</span>
+            <div>
+                <strong>NYW IBA</strong>
+                <span>Islamic Learning Centre</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="learning-main">
+
+        <section class="learning-hero">
+            <span class="learning-eyebrow">SEEK KNOWLEDGE</span>
+
+            <h1>Islamic Learning</h1>
+
+            <p>
+                Learn, understand and practise Islam through
+                beneficial knowledge rooted in the Qur'an
+                and authentic Sunnah.
+            </p>
+
+            <div class="learning-arabic" dir="rtl">
+                وَقُلْ رَبِّ زِدْنِي عِلْمًا
+            </div>
+
+            <span class="learning-reference">Qur'an 20:114</span>
+        </section>
+
+        <section class="learning-progress-card">
+            <div class="learning-progress-heading">
+                <div>
+                    <span class="learning-small-label">YOUR LEARNING JOURNEY</span>
+                    <h2>Learning Progress</h2>
+                </div>
+
+                <span class="learning-progress-icon">📖</span>
+            </div>
+
+            <div class="learning-progress-numbers">
+                <strong id="completedLessons">0</strong>
+                <span>lessons completed</span>
+            </div>
+
+            <div class="learning-progress-track">
+                <div
+                    class="learning-progress-fill"
+                    id="learningProgressFill"
+                ></div>
+            </div>
+
+            <p id="learningProgressMessage">
+                Begin your journey of Islamic knowledge.
+            </p>
+        </section>
+
+        <section class="learning-categories-section">
+
+            <div class="learning-section-heading">
+                <span>EXPLORE KNOWLEDGE</span>
+                <h2>Learning Categories</h2>
+                <p>Choose a subject to explore its lessons.</p>
+            </div>
+
+            <div class="learning-categories" id="learningCategories">
+
+                <button class="learning-category active"
+                    type="button" data-category="all">
+                    <span>📚</span>
+                    <strong>All Subjects</strong>
+                    <small>Explore everything</small>
+                </button>
+
+                <button class="learning-category"
+                    type="button" data-category="aqeedah">
+                    <span>☪</span>
+                    <strong>Aqeedah</strong>
+                    <small>Islamic beliefs</small>
+                </button>
+
+                <button class="learning-category"
+                    type="button" data-category="quran">
+                    <span>📖</span>
+                    <strong>Qur'an Studies</strong>
+                    <small>Divine guidance</small>
+                </button>
+
+                <button class="learning-category"
+                    type="button" data-category="hadith">
+                    <span>📜</span>
+                    <strong>Hadith Studies</strong>
+                    <small>Prophetic teachings</small>
+                </button>
+
+                <button class="learning-category"
+                    type="button" data-category="fiqh">
+                    <span>🕌</span>
+                    <strong>Fiqh</strong>
+                    <small>Islamic jurisprudence</small>
+                </button>
+
+                <button class="learning-category"
+                    type="button" data-category="seerah">
+                    <span>🌙</span>
+                    <strong>Seerah</strong>
+                    <small>Prophet's biography</small>
+                </button>
+
+                <button class="learning-category"
+                    type="button" data-category="manners">
+                    <span>🤝</span>
+                    <strong>Islamic Manners</strong>
+                    <small>Character and conduct</small>
+                </button>
+
+                <button class="learning-category"
+                    type="button" data-category="history">
+                    <span>🏛️</span>
+                    <strong>Islamic History</strong>
+                    <small>People and events</small>
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="learning-lessons-section">
+
+            <div class="learning-section-heading">
+                <span>BUILD YOUR KNOWLEDGE</span>
+                <h2 id="lessonSectionTitle">Available Lessons</h2>
+                <p>Read each lesson and mark it completed when you finish.</p>
+            </div>
+
+            <div class="learning-search">
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="lessonSearch"
+                    placeholder="Search Islamic lessons..."
+                    aria-label="Search Islamic lessons"
+                >
+            </div>
+
+            <div class="learning-lessons" id="learningLessons">
+
+                <div class="learning-loading">
+                    Your lessons will appear here.
+                </div>
+
+            </div>
+
+            <p class="learning-empty" id="learningEmpty" hidden>
+                No lessons found. Try another search or category.
+            </p>
+
+        </section>
+
+        <section class="learning-reader" id="lessonReader" hidden>
+
+            <button type="button" id="closeLesson" class="learning-close">
+                ← Back to lessons
+            </button>
+
+            <div class="learning-reader-content" id="lessonContent"></div>
+
+            <button
+                type="button"
+                id="markLessonCompleted"
+                class="learning-complete-btn"
+            >
+                Mark Lesson as Completed
+            </button>
+
+            <p id="lessonCompletionMessage" aria-live="polite"></p>
+
+        </section>
+
+        <section class="learning-quiz-section">
+
+            <div class="learning-quiz-intro">
+                <span>TEST YOUR KNOWLEDGE</span>
+                <h2>Islamic Knowledge Quiz</h2>
+
+                <p>
+                    Challenge yourself with questions about
+                    Islamic beliefs, worship, Qur'an and Seerah.
+                </p>
+            </div>
+
+            <div class="learning-quiz-card">
+
+                <div class="quiz-topline">
+                    <span id="quizQuestionNumber">Question 1</span>
+                    <span id="quizScore">Score: 0</span>
+                </div>
+
+                <div class="quiz-progress-track">
+                    <div id="quizProgressFill"></div>
+                </div>
+
+                <h3 id="quizQuestion">
+                    Your quiz questions will appear here.
+                </h3>
+
+                <div id="quizOptions" class="quiz-options"></div>
+
+                <p id="quizFeedback" aria-live="polite"></p>
+
+                <button
+                    type="button"
+                    id="nextQuizQuestion"
+                    class="quiz-next-btn"
+                    disabled
+                >
+                    Next Question
+                </button>
+
+                <div id="quizFinalResult" hidden></div>
+
+                <button
+                    type="button"
+                    id="restartQuiz"
+                    class="quiz-restart-btn"
+                    hidden
+                >
+                    Try Again
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="learning-reminder">
+            <div class="learning-reminder-icon">✨</div>
+
+            <h2>Knowledge Must Lead to Action</h2>
+
+            <p>
+                The purpose of seeking Islamic knowledge is not
+                merely to know, but to understand, practise and
+                live by what Allah has taught us.
+            </p>
+
+            <span>May Allah increase us in beneficial knowledge.</span>
+        </section>
+
+    </main>
+
+    <footer class="learning-footer">
+        <p>May Allah make us among those who seek and practise beneficial knowledge.</p>
+        <span>Designed by Akanni The Tech Guy</span>
+    </footer>
+
+    <script src="js/islamic-learning.js"></script>
+
+</body>
+</html>

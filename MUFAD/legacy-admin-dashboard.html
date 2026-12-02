@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+
+    <title>Administrator Dashboard | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+
+        <div class="admin-brand">
+            <img src="images/nasfat-iba-logo.png"
+                 alt="NASFAT IBA Logo">
+
+            <div>
+                <h2>NYW IBA</h2>
+                <p>ADMINISTRATION PANEL</p>
+            </div>
+        </div>
+
+        <button id="adminLogoutButton" class="admin-logout-button">
+            Log Out
+        </button>
+
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <div>
+                <span class="admin-label">CONTROL CENTRE</span>
+
+                <h1>Assalamu Alaikum, Administrator</h1>
+
+                <p>
+                    Manage the activities and membership of
+                    NASFAT Youth Wing Iba Branch.
+                </p>
+            </div>
+
+            <div class="admin-status">
+                <span class="status-dot"></span>
+                Administrator Panel
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+
+        <section class="admin-overview">
+
+            <div class="admin-stat-card">
+                <span>Total Members</span>
+                <h2 id="totalMembers">--</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Pending Membership Requests</span>
+                <h2 id="pendingMembershipCount">--</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Announcements</span>
+                <h2 id="totalAnnouncements">--</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Upcoming Events</span>
+                <h2 id="totalEvents">--</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>Audio Resources</span>
+                <h2 id="totalAudio">--</h2>
+            </div>
+
+        </section>
+
+        <!-- ADMIN NAVIGATION -->
+
+        <section class="admin-section">
+
+            <div class="admin-section-heading">
+                <h2>Management Centre</h2>
+                <p>Select an area to manage.</p>
+            </div>
+
+            <div class="admin-management-grid">
+
+                <a href="members.html?from=admin"
+                   class="admin-management-card">
+                    <span class="admin-card-icon">🌍</span>
+                    <h3>Member Directory</h3>
+                    <p>Explore the approved profiles of NYW IBA members.</p>
+                </a>
+
+                <a href="#membershipRequests"
+                   class="admin-management-card">
+                    <span class="admin-card-icon">📋</span>
+                    <h3>Membership Requests</h3>
+                    <p>Review, approve or reject membership applications.</p>
+                </a>
+
+                <a href="#membersManagement"
+                   class="admin-management-card">
+                    <span class="admin-card-icon">👥</span>
+                    <h3>Members</h3>
+                    <p>View and manage membership records.</p>
+                </a>
+
+                <a href="#announcementsManagement"
+                   class="admin-management-card">
+                    <span class="admin-card-icon">📢</span>
+                    <h3>Announcements</h3>
+                    <p>Publish important branch updates.</p>
+                </a>
+
+                <a href="#eventsManagement"
+                   class="admin-management-card">
+                    <span class="admin-card-icon">📅</span>
+                    <h3>Events & Programmes</h3>
+                    <p>Manage meetings and upcoming activities.</p>
+                </a>
+
+                <a href="#audioManagement"
+                   class="admin-management-card">
+                    <span class="admin-card-icon">🎧</span>
+                    <h3>Islamic Audio Library</h3>
+                    <p>Manage Qur'an recitations and nasheeds.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- MEMBERSHIP REQUESTS -->
+
+        <section class="admin-section" id="membershipRequests">
+
+            <div class="admin-section-heading">
+                <h2>Membership Requests</h2>
+                <p>
+                    Review applications from Muslims requesting to join
+                    approved NASFAT Youth Wings.
+                </p>
+            </div>
+
+            <div class="admin-content-card">
+
+                <div class="member-management-header">
+
+                    <div>
+                        <h3>Pending Applications</h3>
+                        <p id="membershipRequestsMessage">
+                            Loading membership requests...
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshMembershipRequestsButton"
+                        class="admin-button">
+                        Refresh Requests
+                    </button>
+
+                </div>
+
+                <div
+                    id="membershipRequestsList"
+                    class="admin-members-grid">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MEMBERS -->
+
+        <section class="admin-section" id="membersManagement">
+
+            <div class="admin-section-heading">
+                <h2>Member Management</h2>
+                <p>View, search and manage NYW IBA membership records.</p>
+            </div>
+
+            <div class="admin-content-card">
+
+                <div class="member-management-header">
+
+                    <div>
+                        <h3>Registered Members</h3>
+                        <p id="adminMemberCount">Loading members...</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshMembersButton"
+                        class="admin-button">
+                        Refresh Members
+                    </button>
+
+                </div>
+
+                <div class="member-management-search">
+
+                    <input
+                        type="search"
+                        id="adminMemberSearch"
+                        placeholder="Search by name, profession, education or location..."
+                        autocomplete="off">
+
+                </div>
+
+                <p
+                    id="adminMembersMessage"
+                    class="admin-message">
+                    Loading membership records...
+                </p>
+
+                <div
+                    id="adminMembersList"
+                    class="admin-members-grid">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+
+        <section class="admin-section" id="announcementsManagement">
+
+            <div class="admin-section-heading">
+                <h2>Announcements Management</h2>
+                <p>Create and publish branch announcements.</p>
+            </div>
+
+            <div class="admin-content-card">
+
+                <form id="announcementForm">
+
+                    <label for="announcementTitle">
+                        Announcement Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="announcementTitle"
+                        placeholder="Enter announcement title"
+                        required
+                    >
+
+                    <label for="announcementContent">
+                        Announcement Details
+                    </label>
+
+                    <textarea
+                        id="announcementContent"
+                        rows="5"
+                        placeholder="Write your announcement..."
+                        required
+                    ></textarea>
+
+                    <label class="publish-option">
+                        <input
+                            type="checkbox"
+                            id="publishAnnouncement"
+                        >
+                        Publish immediately
+                    </label>
+
+                    <button type="submit" id="saveAnnouncementButton">
+                        Save Announcement
+                    </button>
+
+                    <p id="announcementMessage"></p>
+
+                </form>
+
+                <div id="announcementsList">
+                    <p>Loading announcements...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EVENTS -->
+
+        <section class="admin-section" id="eventsManagement">
+
+            <div class="admin-section-heading">
+                <h2>Events Management</h2>
+                <p>Create and manage NYW IBA programmes and activities.</p>
+            </div>
+
+            <form id="eventForm">
+
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input
+                        type="text"
+                        id="eventTitle"
+                        placeholder="Enter event title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription">Event Description</label>
+                    <textarea
+                        id="eventDescription"
+                        rows="4"
+                        placeholder="Describe the event"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventLocation">Event Location</label>
+                    <input
+                        type="text"
+                        id="eventLocation"
+                        placeholder="Enter event venue"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="eventStart">Starting Date and Time</label>
+                    <input
+                        type="datetime-local"
+                        id="eventStart"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="eventEnd">Ending Date and Time (Optional)</label>
+                    <input
+                        type="datetime-local"
+                        id="eventEnd"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="publishEvent"
+                        >
+                        Publish this event immediately
+                    </label>
+                </div>
+
+                <button type="submit" id="saveEventButton">
+                    Save Event
+                </button>
+
+                <p id="eventMessage"></p>
+
+            </form>
+
+            <div class="admin-list-container">
+                <h3>All Events</h3>
+                <div id="eventsList">
+                    Events will appear here.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AUDIO LIBRARY -->
+
+        <section class="admin-section" id="audioManagement">
+
+            <div class="admin-section-heading">
+                <h2>Qur'an & Nasheed Library</h2>
+                <p>Upload and manage Islamic audio resources for members.</p>
+            </div>
+
+            <form id="audioForm">
+
+                <div class="form-group">
+                    <label for="audioTitle">Audio Title</label>
+                    <input
+                        type="text"
+                        id="audioTitle"
+                        placeholder="Enter audio title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="audioDescription">Description</label>
+                    <textarea
+                        id="audioDescription"
+                        rows="3"
+                        placeholder="Enter a short description"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="audioCategory">Audio Category</label>
+                    <select id="audioCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Quran Recitation">Qur'an Recitation</option>
+                        <option value="Nasheed">Nasheed</option>
+                        <option value="Islamic Lecture">Islamic Lecture</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="audioFile">Choose Audio File</label>
+                    <input
+                        type="file"
+                        id="audioFile"
+                        accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav"
+                        required
+                    >
+                    <small>Maximum file size: 50 MB.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="audioDuration">Duration in Seconds (Optional)</label>
+                    <input
+                        type="number"
+                        id="audioDuration"
+                        min="1"
+                        placeholder="Example: 300"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="publishAudio"
+                        >
+                        Publish this audio immediately
+                    </label>
+                </div>
+
+                <button type="submit" id="saveAudioButton">
+                    Upload Audio
+                </button>
+
+                <p id="audioMessage"></p>
+
+            </form>
+
+            <div class="admin-list-container">
+                <h3>Uploaded Audio</h3>
+                <div id="audioList">
+                    Audio files will appear here.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- AUDIO LIBRARY ACCESS -->
+
+        <section class="dashboard-section" id="audioLibrary">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Islamic Audio Library</h2>
+                    <p>Listen to Qur'an recitations, Nasheeds and Islamic lectures.</p>
+                </div>
+
+                <a href="audio-library.html" class="edit-profile-link">
+                    Explore Audio →
+                </a>
+            </div>
+
+            <div class="empty-dashboard-card">
+                <p>
+                    Enjoy Islamic audio resources uploaded for NYW IBA members.
+                    Sign in to explore and listen.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="admin-footer">
+
+        <p>
+            © <span id="year"></span> NASFAT YOUTH WING IBA BRANCH
+        </p>
+
+        <p>Designed by Akanni The Tech Guy</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

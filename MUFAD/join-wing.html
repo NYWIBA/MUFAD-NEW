@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168B4B">
+
+  <title>Join a Youth Wing | NYW</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .join-container {
+      max-width: 550px;
+      margin: 55px auto;
+      padding: 25px;
+    }
+
+    .join-card {
+      background: #fff;
+      padding: 30px 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+    }
+
+    .join-card h2 {
+      color: #075C35;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .join-card p {
+      text-align: center;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .join-card label {
+      display: block;
+      margin: 22px 0 8px;
+      font-weight: 600;
+    }
+
+    .join-card select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 15px;
+    }
+
+    .selection-note {
+      margin-top: 12px;
+      padding: 12px;
+      background: #edf8f1;
+      border-radius: 8px;
+      color: #075C35;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .join-card button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 8px;
+      background: #168B4B;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .join-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #joinMessage {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .join-footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="join-container">
+
+    <section class="join-card">
+
+      <h2>Join a NASFAT Youth Wing</h2>
+
+      <p>
+        Select your registered Youth Wing and choose your branch
+        or group. Your Wing administrator will review your request.
+      </p>
+
+      <form id="joinWingForm">
+
+        <label for="wingSelect">
+          Select your Youth Wing
+        </label>
+
+        <select id="wingSelect" required>
+          <option value="">Loading available Youth Wings...</option>
+        </select>
+
+        <label for="branchSelect">
+          Select your Branch
+        </label>
+
+        <select id="branchSelect">
+          <option value="">Choose your Branch</option>
+          <option value="AMUWO ODOFIN">AMUWO ODOFIN</option>
+          <option value="AJEROMI IFELODUN">AJEROMI IFELODUN</option>
+          <option value="IGANMU COKER AGUDA">IGANMU COKER AGUDA</option>
+          <option value="SARI IGANMU">SARI IGANMU</option>
+          <option value="APAPA">APAPA</option>
+          <option value="OJO">OJO</option>
+          <option value="OTTO IJANIKIN">OTTO IJANIKIN</option>
+          <option value="OKO AFO">OKO AFO</option>
+          <option value="BADAGRY">BADAGRY</option>
+          <option value="SHIBIRI EKUNPA">SHIBIRI EKUNPA</option>
+          <option value="KIRIKIRI NAVYTOWN BR.">KIRIKIRI NAVYTOWN BR.</option>
+          <option value="IBA">IBA</option>
+        </select>
+
+        <label for="groupSelect">
+          Select your Group
+        </label>
+
+        <select id="groupSelect">
+          <option value="">Choose your Group</option>
+          <option value="IDORA BADIA GROUP">IDORA BADIA GROUP</option>
+          <option value="IMEKE GROUP">IMEKE GROUP</option>
+          <option value="JEODODO GROUP">JEODODO GROUP</option>
+          <option value="ABULE ERA GROUP">ABULE ERA GROUP</option>
+          <option value="MEBAMU GROUP">MEBAMU GROUP</option>
+          <option value="SNAKE ISLAND GROUP">SNAKE ISLAND GROUP</option>
+          <option value="ISASHI GROUP">ISASHI GROUP</option>
+        </select>
+
+        <div class="selection-note">
+          Select either a Branch or a Group, not both.
+        </div>
+
+        <button type="submit" id="joinWingButton">
+          Submit Membership Request
+        </button>
+
+        <div id="joinMessage" role="status"></div>
+
+      </form>
+
+    </section>
+
+    <footer class="join-footer">
+      Designed by Akanni The Tech Guy
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/join-wing.js"></script>
+
+</body>
+</html>

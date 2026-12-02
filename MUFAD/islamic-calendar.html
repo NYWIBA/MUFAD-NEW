@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075c3b">
+
+    <title>Islamic Calendar | NYW IBA</title>
+
+    <link rel="stylesheet" href="css/islamic-calendar.css">
+</head>
+
+<body>
+
+    <header class="calendar-header">
+        <a href="islamic-centre.html" class="back-link">
+            <span>←</span> Islamic Centre
+        </a>
+
+        <div class="calendar-brand">
+            <span class="brand-symbol">☪</span>
+            <div>
+                <strong>NYW IBA</strong>
+                <small>ISLAMIC CALENDAR</small>
+            </div>
+        </div>
+    </header>
+
+    <main class="calendar-main">
+
+        <section class="calendar-hero">
+            <span class="hero-label">LIVE HIJRI DATE</span>
+
+            <h1>Islamic Calendar</h1>
+
+            <p>
+                Stay connected with the Islamic dates, months
+                and important occasions throughout the year.
+            </p>
+
+            <div class="today-date-card">
+                <span class="today-label">TODAY'S HIJRI DATE</span>
+
+                <h2 id="todayHijriDate">Loading...</h2>
+
+                <p id="todayGregorianDate">Please wait...</p>
+
+                <span id="todayHijriDay" class="today-day"></span>
+            </div>
+        </section>
+
+        <section class="calendar-section">
+
+            <div class="calendar-heading">
+                <div>
+                    <span class="section-label">MONTHLY VIEW</span>
+                    <h2>Hijri Calendar</h2>
+                </div>
+
+                <button id="todayButton" class="today-button" type="button">
+                    Today
+                </button>
+            </div>
+
+            <div class="calendar-navigation">
+                <button id="previousMonth" type="button"
+                    aria-label="Previous month">
+                    &#10094;
+                </button>
+
+                <div class="month-heading">
+                    <h3 id="hijriMonthName">Loading...</h3>
+                    <p id="gregorianMonthName"></p>
+                </div>
+
+                <button id="nextMonth" type="button"
+                    aria-label="Next month">
+                    &#10095;
+                </button>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            <div id="calendarGrid" class="calendar-grid">
+                <div class="calendar-loading">Loading calendar...</div>
+            </div>
+
+            <div class="calendar-legend">
+                <span>
+                    <i class="legend-today"></i> Today
+                </span>
+
+                <span>
+                    <i class="legend-event"></i> Islamic occasion
+                </span>
+
+                <span>
+                    <i class="legend-friday"></i> Friday
+                </span>
+            </div>
+
+        </section>
+
+        <section class="selected-date-card" id="selectedDateCard">
+            <span class="section-label">SELECTED DATE</span>
+
+            <h2 id="selectedHijriDate">Select a date</h2>
+
+            <p id="selectedGregorianDate">
+                Tap any calendar date to see its details.
+            </p>
+
+            <div id="selectedDateEvent" class="selected-event"></div>
+        </section>
+
+        <section class="islamic-events-section">
+
+            <div class="section-heading">
+                <span class="section-label">IMPORTANT DATES</span>
+                <h2>Islamic Occasions</h2>
+
+                <p>
+                    Important occasions observed throughout
+                    the Islamic year.
+                </p>
+            </div>
+
+            <div id="islamicEvents" class="islamic-events">
+                <div class="calendar-loading">
+                    Loading Islamic occasions...
+                </div>
+            </div>
+
+        </section>
+
+        <section class="date-converter-section">
+
+            <div class="section-heading">
+                <span class="section-label">DATE CONVERTER</span>
+                <h2>Convert a Date</h2>
+
+                <p>
+                    Find the corresponding Hijri date for a
+                    Gregorian calendar date.
+                </p>
+            </div>
+
+            <div class="converter-card">
+
+                <label for="gregorianInput">
+                    Select Gregorian date
+                </label>
+
+                <input
+                    type="date"
+                    id="gregorianInput"
+                >
+
+                <button id="convertDateButton" type="button">
+                    Convert Date
+                </button>
+
+                <div id="conversionResult" class="conversion-result">
+                    Your converted date will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="calendar-reminder">
+            <span class="reminder-icon">🌙</span>
+
+            <h3>A Reminder About the Islamic Calendar</h3>
+
+            <p>
+                The Hijri calendar is based on lunar months.
+                The beginning of certain Islamic months and
+                religious occasions may differ between
+                communities depending on local moon sightings
+                and accepted religious authorities.
+            </p>
+
+            <p class="arabic-reminder" dir="rtl">
+                إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا
+            </p>
+
+            <small>Qur'an 9:36</small>
+        </section>
+
+    </main>
+
+    <footer class="calendar-footer">
+        <p>NYW IBA · Islamic Worship Centre</p>
+        <small>Designed by Akanni The Tech Guy</small>
+    </footer>
+
+    <script src="js/islamic-calendar.js"></script>
+
+</body>
+</html>

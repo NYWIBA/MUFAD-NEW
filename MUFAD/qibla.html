@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075b36">
+    <title>Qibla Finder | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/qibla.css">
+</head>
+<body>
+
+    <header class="qibla-header">
+        <a href="islamic-centre.html" class="back-link">
+            <span>←</span> Islamic Centre
+        </a>
+        <div class="header-brand">
+            <span class="brand-mark">☪</span>
+            <div>
+                <strong>NYW IBA</strong>
+                <small>Qibla Finder</small>
+            </div>
+        </div>
+    </header>
+
+    <main class="qibla-main">
+
+        <section class="qibla-hero">
+            <span class="hero-label">YOUR DIRECTION OF PRAYER</span>
+            <h1>Find Your Qibla</h1>
+            <p>
+                Discover the direction of the Holy Kaaba from wherever
+                you are in the world.
+            </p>
+            <div class="arabic-text" lang="ar" dir="rtl">
+                الْقِبْلَةُ
+            </div>
+        </section>
+
+        <section class="location-card">
+            <div class="location-icon">📍</div>
+            <div class="location-info">
+                <span class="section-label">YOUR LOCATION</span>
+                <h2 id="locationName">Location not detected</h2>
+                <p id="locationStatus">
+                    Allow location access to find your Qibla direction.
+                </p>
+            </div>
+        </section>
+
+        <section class="compass-card">
+
+            <div class="compass-heading">
+                <span class="section-label">QIBLA COMPASS</span>
+                <span class="live-indicator">
+                    <span></span> COMPASS
+                </span>
+            </div>
+
+            <div class="compass-container">
+                <div class="compass" id="compass">
+
+                    <div class="compass-degree degree-n">N</div>
+                    <div class="compass-degree degree-e">E</div>
+                    <div class="compass-degree degree-s">S</div>
+                    <div class="compass-degree degree-w">W</div>
+
+                    <div class="compass-inner">
+                        <div class="compass-center">
+                            <span>☪</span>
+                        </div>
+                    </div>
+
+                    <div class="qibla-arrow" id="qiblaArrow">
+                        <div class="arrow-head"></div>
+                        <div class="arrow-shaft"></div>
+                        <div class="arrow-tail"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="direction-reading">
+                <div>
+                    <span class="section-label">QIBLA BEARING</span>
+                    <h2><span id="qiblaDegrees">--</span><small>°</small></h2>
+                    <p>Clockwise from true north</p>
+                </div>
+
+                <div class="direction-divider"></div>
+
+                <div>
+                    <span class="section-label">DISTANCE TO KAABA</span>
+                    <h2 id="kaabaDistance">--</h2>
+                    <p>Approximate distance</p>
+                </div>
+            </div>
+
+            <div class="compass-message" id="compassMessage">
+                Detect your location to calculate the Qibla direction.
+            </div>
+
+        </section>
+
+        <section class="qibla-actions">
+            <button type="button" id="locateButton" class="primary-button">
+                <span>📍</span> Detect My Location
+            </button>
+
+            <button type="button" id="compassButton" class="secondary-button">
+                <span>🧭</span> Enable Device Compass
+            </button>
+        </section>
+
+        <section class="qibla-instructions">
+            <h2>How to use the Qibla Finder</h2>
+
+            <div class="instruction-item">
+                <span>01</span>
+                <div>
+                    <h3>Allow location access</h3>
+                    <p>Enable your device location so we can calculate the direction from your current position.</p>
+                </div>
+            </div>
+
+            <div class="instruction-item">
+                <span>02</span>
+                <div>
+                    <h3>Enable your compass</h3>
+                    <p>Allow compass access if your browser and device support orientation sensors.</p>
+                </div>
+            </div>
+
+            <div class="instruction-item">
+                <span>03</span>
+                <div>
+                    <h3>Follow the direction</h3>
+                    <p>Turn your device until the compass indicates the direction of the Kaaba.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="qibla-note">
+            <h3>Important reminder</h3>
+            <p>
+                Compass accuracy can be affected by magnetic objects,
+                electronic devices and nearby metal. Calibrate your
+                device by moving it gently in a figure-eight pattern.
+                This finder provides an approximate direction; use
+                a reliable compass and local guidance when necessary.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="qibla-footer">
+        <p>May Allah accept your prayers.</p>
+        <small>Designed by Akanni The Tech Guy</small>
+    </footer>
+
+    <script src="js/qibla.js"></script>
+
+</body>
+</html>

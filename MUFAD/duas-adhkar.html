@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075b35">
+    <meta name="description" content="A collection of authentic daily Islamic duas and adhkar for the NYW IBA community.">
+    <title>Duas & Adhkar | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/duas-adhkar.css">
+</head>
+<body>
+
+    <header class="dua-header">
+        <a href="islamic-centre.html" class="back-link">
+            <span aria-hidden="true">←</span> Islamic Centre
+        </a>
+
+        <div class="dua-brand">
+            <span class="brand-symbol">☪</span>
+            <span>NASFAT IBA</span>
+        </div>
+    </header>
+
+    <main class="dua-main">
+
+        <section class="dua-hero">
+            <div class="hero-decoration">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <span class="eyebrow">YOUR DAILY SPIRITUAL COMPANION</span>
+            <h1>Duas & Adhkar</h1>
+            <p>
+                Remember Allah throughout your day with beautiful
+                supplications from the Qur'an and authentic Sunnah.
+            </p>
+            <div class="hero-verse">
+                فَاذْكُرُونِي أَذْكُرْكُمْ
+                <span>“So remember Me; I will remember you.”</span>
+                <small>Qur'an 2:152</small>
+            </div>
+        </section>
+
+        <section class="dua-intro">
+            <div>
+                <span class="section-kicker">A LIFE OF REMEMBRANCE</span>
+                <h2>Stay connected to Allah</h2>
+                <p>
+                    Explore daily remembrance, morning and evening adhkar,
+                    and supplications for different moments in life.
+                </p>
+            </div>
+            <div class="dua-intro-icon" aria-hidden="true">🤲</div>
+        </section>
+
+        <section class="dua-stats" aria-label="Your remembrance progress">
+            <div class="stat-card">
+                <strong id="totalDuas">0</strong>
+                <span>Available Duas</span>
+            </div>
+            <div class="stat-card">
+                <strong id="savedDuas">0</strong>
+                <span>Saved Favourites</span>
+            </div>
+            <div class="stat-card">
+                <strong id="readDuas">0</strong>
+                <span>Read Duas</span>
+            </div>
+        </section>
+
+        <section class="dua-library">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">EXPLORE THE COLLECTION</span>
+                    <h2>Supplication Library</h2>
+                </div>
+            </div>
+
+            <div class="dua-search">
+                <span aria-hidden="true">⌕</span>
+                <input
+                    type="search"
+                    id="duaSearch"
+                    placeholder="Search duas, Arabic, or meanings..."
+                    aria-label="Search supplications"
+                >
+            </div>
+
+            <div class="dua-categories" id="duaCategories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="morning">Morning Adhkar</button>
+                <button class="category-btn" data-category="evening">Evening Adhkar</button>
+                <button class="category-btn" data-category="prayer">After Salah</button>
+                <button class="category-btn" data-category="daily">Daily Life</button>
+                <button class="category-btn" data-category="quran">Qur'anic Duas</button>
+            </div>
+
+            <div class="dua-filter-row">
+                <label for="duaFilter">Show:</label>
+                <select id="duaFilter">
+                    <option value="all">All supplications</option>
+                    <option value="favourites">My favourites</option>
+                    <option value="unread">Not yet read</option>
+                    <option value="read">Already read</option>
+                </select>
+            </div>
+
+            <div id="duaGrid" class="dua-grid" aria-live="polite">
+                <div class="dua-loading">Loading supplications...</div>
+            </div>
+
+            <div id="duaEmpty" class="dua-empty" hidden>
+                <span>🤲</span>
+                <h3>No supplications found</h3>
+                <p>Try another search term or category.</p>
+            </div>
+        </section>
+
+        <section class="dua-reminder">
+            <span class="reminder-icon">🌿</span>
+            <div>
+                <span class="section-kicker">A GENTLE REMINDER</span>
+                <h2>Remember Allah often</h2>
+                <p>
+                    “O you who believe, remember Allah with much remembrance.”
+                </p>
+                <small>Qur'an 33:41</small>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="dua-footer">
+        <p>May Allah accept our duas and acts of remembrance. Ameen.</p>
+        <span>Designed by Akanni The Tech Guy</span>
+        <small>NYW IBA | NASFAT Youth Wing</small>
+    </footer>
+
+    <script src="js/duas-adhkar.js"></script>
+</body>
+</html>

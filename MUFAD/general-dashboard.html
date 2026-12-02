@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168B4B">
+
+  <title>General Muslim Dashboard | MUFAD</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .general-dashboard {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .general-welcome {
+      background: linear-gradient(135deg, #075C35, #168B4B);
+      color: white;
+      padding: 28px 22px;
+      border-radius: 16px;
+    }
+
+    .general-welcome h2 {
+      margin-top: 0;
+    }
+
+    .general-avatar {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: white;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .general-avatar svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .dashboard-section {
+      margin-top: 32px;
+    }
+
+    .dashboard-section h2 {
+      color: #075C35;
+      margin-bottom: 8px;
+    }
+
+    .section-description {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .resource-card {
+      background: white;
+      border-radius: 13px;
+      padding: 22px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .07);
+      border: 1px solid #eeeeee;
+    }
+
+    .resource-icon {
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #168B4B;
+      background: #eaf6ef;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .resource-icon svg {
+      width: 27px;
+      height: 27px;
+      display: block;
+      stroke-width: 1.8;
+    }
+    .dashboard-section h2{display:flex;align-items:center;gap:9px}
+    .dashboard-section h2 i{width:21px;height:21px;color:#168B4B;stroke-width:1.9}
+
+    .resource-card h3 {
+      color: #075C35;
+      margin-top: 0;
+    }
+
+    .resource-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .resource-card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #168B4B;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .resource-card a:hover {
+      text-decoration: underline;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .dashboard-actions button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #168B4B;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #generalDashboardMessage {
+      color: #c62828;
+      margin-top: 15px;
+    }
+
+    .general-dashboard-footer {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      margin: 35px 0 15px;
+    }
+
+    @media (max-width: 600px) {
+      .general-dashboard {
+        margin: 12px auto;
+        padding: 14px;
+      }
+
+      .general-welcome {
+        padding: 22px 18px;
+      }
+
+      .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .resource-card {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="general-dashboard">
+
+    <section class="general-welcome">
+
+      <div class="general-avatar" id="dashboardAvatar"></div>
+
+      <h2 id="generalWelcomeName">Assalamu Alaikum</h2>
+
+      <p>
+        Welcome to your MUFAD Islamic community space.
+        Explore Islamic knowledge, worship resources,
+        daily remembrance and learning materials.
+      </p>
+
+    </section>
+
+    <!-- QURAN AND WORSHIP -->
+
+    <section class="dashboard-section">
+
+      <h2><i data-lucide="book-open"></i>Qur'an and Worship</h2>
+
+      <p class="section-description">
+        Resources to support your daily worship and relationship
+        with Allah.
+      </p>
+
+      <div class="resource-grid">
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="book-open"></i></div>
+          <h3>Al-Qur'an</h3>
+          <p>
+            Read the Holy Qur'an, explore translations and listen
+            to available recitations.
+          </p>
+          <a href="quran.html">Open Qur'an</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="clock-3"></i></div>
+          <h3>Prayer Times</h3>
+          <p>
+            Check daily Salah times and available prayer reminders
+            for your location.
+          </p>
+          <a href="solat-times.html">View Prayer Times</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="compass"></i></div>
+          <h3>Qibla Finder</h3>
+          <p>
+            Find the direction of the Ka'bah for your daily prayers.
+          </p>
+          <a href="qibla.html">Find Qibla</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="circle-dot"></i></div>
+          <h3>Digital Tasbih</h3>
+          <p>
+            Keep track of your daily dhikr and remembrance
+            of Allah.
+          </p>
+          <a href="tasbih.html">Open Tasbih</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="sparkles"></i></div>
+          <h3>99 Names of Allah</h3>
+          <p>
+            Explore the beautiful names of Allah and their meanings.
+          </p>
+          <a href="99-names.html">Explore the 99 Names</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="hand-heart"></i></div>
+          <h3>Duas and Adhkar</h3>
+          <p>
+            Access supplications and daily Islamic remembrance.
+          </p>
+          <a href="duas-adhkar.html">Read Duas and Adhkar</a>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ISLAMIC LEARNING -->
+
+    <section class="dashboard-section">
+
+      <h2><i data-lucide="graduation-cap"></i>Islamic Learning</h2>
+
+      <p class="section-description">
+        Learn about Islam, important dates and practical
+        aspects of Muslim life.
+      </p>
+
+      <div class="resource-grid">
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="book-open-check"></i></div>
+          <h3>Islamic Learning</h3>
+          <p>
+            Explore Islamic educational materials and learning
+            resources.
+          </p>
+          <a href="islamic-learning.html">Start Learning</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></div>
+          <h3>Islamic Calendar</h3>
+          <p>
+            Explore the Hijri calendar and important Islamic dates.
+          </p>
+          <a href="islamic-calendar.html">Open Calendar</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="shield-check"></i></div>
+          <h3>Ramadan Companion</h3>
+          <p>
+            Access Ramadan-related resources and tools for the
+            blessed month.
+          </p>
+          <a href="ramadan.html">Open Ramadan Companion</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="calculator"></i></div>
+          <h3>Zakat Calculator</h3>
+          <p>
+            Calculate your Zakat using the available calculator.
+          </p>
+          <a href="zakat.html">Calculate Zakat</a>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="landmark"></i></div>
+          <h3>Islamic Centre</h3>
+          <p>
+            Visit the Islamic worship centre for additional
+            available Islamic resources.
+          </p>
+          <a href="islamic-centre.html">Visit Islamic Centre</a>
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+    <section class="dashboard-section">
+      <h2><i data-lucide="users-round"></i>Community Connection</h2>
+      <div class="resource-grid">
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="clipboard-check"></i></div>
+          <h3>Attendance</h3>
+          <p>Check in to available MUFAD programmes and keep track of your participation.</p>
+          <a href="attendance.html">Open Attendance</a>
+        </article>
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="messages-square"></i></div>
+          <h3>General Chat</h3>
+          <p>Join respectful conversations with the wider MUFAD community.</p>
+          <a href="general-chat.html">Open General Chat</a>
+        </article>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- ACCOUNT -->
+
+    <section class="dashboard-section">
+
+      <h2><i data-lucide="user-round"></i>My Account</h2>
+
+      <div class="resource-grid">
+
+        <article class="resource-card">
+          <div class="resource-icon" aria-hidden="true"><i data-lucide="clipboard-check"></i></div>
+          <h3>My Profile</h3>
+          <p>
+            Review and update your general Muslim account
+            information and generated avatar.
+          </p>
+          <a href="general-profile-setup.html">Update My Profile</a>
+        </article>
+
+      </div>
+
+    </section>
+
+    <div class="dashboard-actions">
+
+      <button type="button" id="generalLogoutButton">
+        Sign Out
+      </button>
+
+    </div>
+
+    <div id="generalDashboardMessage" role="status"></div>
+
+    <footer class="general-dashboard-footer">
+      Designed by Akanni The Tech Guy
+    </footer>
+
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>if (window.lucide) window.lucide.createIcons();</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/general-dashboard.js"></script>
+
+</body>
+
+</html>

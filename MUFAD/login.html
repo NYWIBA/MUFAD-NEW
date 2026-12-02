@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#168B4B">
+
+    <title>Member Login | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="background-effects">
+        <span class="orb orb-one"></span>
+        <span class="orb orb-two"></span>
+        <span class="orb orb-three"></span>
+    </div>
+
+    <header class="topbar">
+
+        <a href="index.html" class="brand"
+           style="text-decoration:none;color:#111111;">
+
+            <span class="brand-mark">N</span>
+            <span>NYW <b>IBA</b></span>
+
+        </a>
+
+        <a href="signup.html" class="top-link">
+            Join NYW IBA
+        </a>
+
+    </header>
+
+    <main class="auth-main">
+
+        <section class="auth-card">
+
+            <div class="auth-logo">
+
+                <div class="auth-ring ring-a"></div>
+                <div class="auth-ring ring-b"></div>
+                <div class="auth-ring ring-c"></div>
+
+                <div class="auth-logo-inner">
+
+                    <img
+                        src="images/nasfat-iba-logo.png"
+                        alt="NASFAT IBA Branch Logo">
+
+                </div>
+
+            </div>
+
+            <span class="auth-tag">
+                ✦ WELCOME BACK ✦
+            </span>
+
+            <h1>
+                Member <span>Login</span>
+            </h1>
+
+            <p class="auth-description">
+                Good to have you back.
+                Sign in with your registered Google account
+                to continue your NYW IBA journey.
+            </p>
+
+            <button
+                class="google-button"
+                id="googleLogin"
+                type="button">
+
+                <span class="google-icon">G</span>
+
+                <span>Sign in with Google</span>
+
+                <span class="google-arrow">→</span>
+
+            </button>
+
+            <div class="auth-note">
+                <span>●</span>
+                Secure access for registered members
+            </div>
+
+            <div class="auth-divider">
+
+                <span></span>
+
+                <small>MEMBER ACCESS</small>
+
+                <span></span>
+
+            </div>
+
+            <p class="auth-switch">
+                New to NYW IBA?
+
+                <a href="signup.html">
+                    Create an account
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            NYW IBA. All rights reserved.
+        </p>
+
+        <p class="developer">
+            Designed by
+            <strong>Akanni The Tech Guy</strong>
+        </p>
+
+    </footer>
+
+    <!-- Supabase library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- NYW IBA Supabase connection -->
+    <script src="js/supabase.js"></script>
+
+    <!-- Website scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

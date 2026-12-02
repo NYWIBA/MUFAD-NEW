@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+    <meta name="description" content="MUFAD Branches and Groups Administration">
+    <title>MUFAD | Branches & Groups</title>
+
+    <style>
+        :root {
+            --green:#075C35;
+            --emerald:#168B4B;
+            --blue:#2475C7;
+            --ivory:#F7F5ED;
+            --white:#FFFFFF;
+            --ink:#17251D;
+            --muted:#718078;
+            --border:#E5ECE6;
+            --red:#C43D3D;
+            --orange:#B87516;
+            --shadow:0 8px 25px rgba(20,55,35,.06);
+        }
+
+        * { box-sizing:border-box; margin:0; padding:0; }
+
+        body {
+            font-family:Arial,Helvetica,sans-serif;
+            background:var(--ivory);
+            color:var(--ink);
+            line-height:1.6;
+        }
+
+        button,input,select,textarea { font:inherit; }
+        button { cursor:pointer; }
+
+        .topbar {
+            background:var(--green);
+            color:white;
+            padding:17px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .brand {
+            font-size:21px;
+            font-weight:800;
+            letter-spacing:.5px;
+        }
+
+        .brand small {
+            display:block;
+            font-size:11px;
+            font-weight:400;
+            opacity:.8;
+            letter-spacing:1px;
+        }
+
+        .top-actions { display:flex; gap:9px; flex-wrap:wrap; }
+
+        .top-button {
+            border:1px solid rgba(255,255,255,.35);
+            background:transparent;
+            color:white;
+            padding:9px 13px;
+            border-radius:9px;
+            font-size:12px;
+            font-weight:700;
+        }
+
+        .top-button:hover { background:rgba(255,255,255,.12); }
+
+        .container {
+            width:min(1150px,92%);
+            margin:28px auto 50px;
+        }
+
+        .page-heading { margin-bottom:22px; }
+
+        .page-heading h1 {
+            font-size:clamp(23px,4vw,32px);
+            color:var(--green);
+            line-height:1.25;
+        }
+
+        .page-heading p {
+            color:var(--muted);
+            margin-top:7px;
+            font-size:14px;
+        }
+
+        .notice {
+            background:#EAF4ED;
+            border:1px solid #CDE3D2;
+            color:#245A35;
+            padding:13px 15px;
+            border-radius:11px;
+            margin-bottom:22px;
+            font-size:13px;
+        }
+
+        .stats-grid {
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:13px;
+            margin-bottom:25px;
+        }
+
+        .stat-card {
+            background:white;
+            border:1px solid var(--border);
+            border-radius:13px;
+            padding:17px;
+            box-shadow:var(--shadow);
+        }
+
+        .stat-card span {
+            color:var(--muted);
+            font-size:12px;
+            display:block;
+        }
+
+        .stat-card strong {
+            display:block;
+            font-size:27px;
+            color:var(--green);
+            margin-top:5px;
+            overflow-wrap:anywhere;
+        }
+
+        .section {
+            background:white;
+            border:1px solid var(--border);
+            border-radius:15px;
+            padding:20px;
+            margin-bottom:20px;
+            box-shadow:var(--shadow);
+        }
+
+        .section-heading {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            flex-wrap:wrap;
+            margin-bottom:15px;
+        }
+
+        .section-heading h2 {
+            color:var(--green);
+            font-size:18px;
+        }
+
+        .section-description {
+            color:var(--muted);
+            font-size:13px;
+            margin:-7px 0 15px;
+        }
+
+        .message {
+            font-size:13px;
+            color:var(--muted);
+            margin:9px 0;
+            overflow-wrap:anywhere;
+        }
+
+        .message.error { color:var(--red); }
+        .message.success { color:var(--emerald); }
+
+        .button {
+            border:0;
+            border-radius:9px;
+            padding:10px 15px;
+            font-size:12px;
+            font-weight:700;
+            background:var(--green);
+            color:white;
+        }
+
+        .button:hover { background:var(--emerald); }
+        .button:disabled { opacity:.55; cursor:not-allowed; }
+        .button.secondary { background:#EAF1EC; color:var(--green); }
+        .button.danger { background:#FCECEC; color:var(--red); }
+        .button.blue { background:var(--blue); }
+
+        .filter-row {
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-bottom:15px;
+        }
+
+        .filter-row select,
+        .filter-row input,
+        .form-control {
+            width:100%;
+            min-width:0;
+            border:1px solid var(--border);
+            background:white;
+            color:var(--ink);
+            border-radius:9px;
+            padding:11px 12px;
+            outline:none;
+        }
+
+        .filter-row select:focus,
+        .filter-row input:focus,
+        .form-control:focus {
+            border-color:var(--emerald);
+            box-shadow:0 0 0 3px rgba(22,139,75,.1);
+        }
+
+        .filter-row input { flex:1 1 200px; }
+        .filter-row select { flex:0 1 180px; }
+
+        .cards-list { display:grid; gap:12px; }
+
+        .unit-card,.request-card {
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:16px;
+            background:#FEFFFE;
+            min-width:0;
+        }
+
+        .unit-card h3,.request-card h3 {
+            color:var(--green);
+            font-size:16px;
+            overflow-wrap:anywhere;
+        }
+
+        .unit-card p,.request-card p {
+            color:var(--muted);
+            font-size:13px;
+            margin-top:5px;
+            overflow-wrap:anywhere;
+        }
+
+        .details-grid {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:8px 14px;
+            margin:13px 0;
+        }
+
+        .detail {
+            font-size:12px;
+            color:var(--muted);
+            overflow-wrap:anywhere;
+        }
+
+        .detail strong { color:var(--ink); }
+
+        .status {
+            display:inline-block;
+            padding:4px 9px;
+            border-radius:20px;
+            font-size:10px;
+            font-weight:800;
+            text-transform:uppercase;
+            background:#EDF1EE;
+            color:#53645A;
+            margin-top:8px;
+        }
+
+        .status.pending { background:#FFF2D9; color:#94600C; }
+        .status.approved { background:#E5F5E9; color:#176A35; }
+        .status.rejected,.status.suspended { background:#FCEAEA; color:#A52D2D; }
+
+        .card-actions {
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            margin-top:13px;
+        }
+
+        .empty-state {
+            padding:24px 15px;
+            border:1px dashed var(--border);
+            border-radius:11px;
+            text-align:center;
+            color:var(--muted);
+            font-size:13px;
+        }
+
+        .management-grid {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:15px;
+        }
+
+        .management-panel {
+            border:1px solid var(--border);
+            padding:16px;
+            border-radius:12px;
+            min-width:0;
+        }
+
+        .management-panel h3 {
+            color:var(--green);
+            font-size:15px;
+            margin-bottom:5px;
+        }
+
+        .management-panel p {
+            color:var(--muted);
+            font-size:12px;
+            margin-bottom:12px;
+        }
+
+        .form-group { margin-bottom:12px; }
+
+        .form-group label {
+            display:block;
+            font-size:12px;
+            font-weight:700;
+            margin-bottom:5px;
+        }
+
+        .form-group select { width:100%; }
+
+        .divider {
+            height:1px;
+            background:var(--border);
+            margin:17px 0;
+        }
+
+        /* CENTRAL MONITORING */
+
+        .monitoring-intro {
+            background:#F0F6F1;
+            border:1px solid #DCEADF;
+            padding:14px;
+            border-radius:11px;
+            margin-bottom:16px;
+            font-size:13px;
+            color:#315D40;
+        }
+
+        .monitoring-stats {
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:10px;
+            margin:14px 0;
+        }
+
+        .monitor-stat {
+            border:1px solid var(--border);
+            border-radius:11px;
+            padding:13px;
+            background:#FCFEFC;
+            min-width:0;
+        }
+
+        .monitor-stat span {
+            display:block;
+            font-size:11px;
+            color:var(--muted);
+        }
+
+        .monitor-stat strong {
+            display:block;
+            font-size:22px;
+            color:var(--green);
+            overflow-wrap:anywhere;
+        }
+
+        .monitor-grid {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:13px;
+            margin-top:15px;
+        }
+
+        .monitor-panel {
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:15px;
+            min-width:0;
+            background:#FEFFFE;
+        }
+
+        .monitor-panel.full { grid-column:1 / -1; }
+
+        .monitor-panel h3 {
+            color:var(--green);
+            font-size:15px;
+            margin-bottom:10px;
+        }
+
+        .monitor-list { display:grid; gap:9px; }
+
+        .monitor-item {
+            border:1px solid var(--border);
+            border-radius:9px;
+            padding:11px;
+            overflow-wrap:anywhere;
+        }
+
+        .monitor-item strong {
+            display:block;
+            color:var(--ink);
+            font-size:13px;
+        }
+
+        .monitor-item p {
+            color:var(--muted);
+            font-size:12px;
+            margin-top:4px;
+            white-space:pre-wrap;
+            overflow-wrap:anywhere;
+        }
+
+        .monitor-meta {
+            color:var(--muted);
+            font-size:11px;
+            margin-top:6px;
+        }
+
+        .monitor-table-wrap {
+            overflow-x:auto;
+            width:100%;
+        }
+
+        .monitor-table {
+            border-collapse:collapse;
+            width:100%;
+            min-width:520px;
+            font-size:12px;
+        }
+
+        .monitor-table th,.monitor-table td {
+            text-align:left;
+            padding:10px;
+            border-bottom:1px solid var(--border);
+            vertical-align:top;
+        }
+
+        .monitor-table th {
+            color:var(--green);
+            background:#F5F8F5;
+        }
+
+        .footer {
+            text-align:center;
+            color:var(--muted);
+            font-size:11px;
+            padding:15px;
+        }
+
+        @media(max-width:760px) {
+            .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .management-grid,.monitor-grid { grid-template-columns:1fr; }
+            .monitor-panel.full { grid-column:auto; }
+            .monitoring-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .container { width:94%; margin-top:20px; }
+            .section { padding:15px; }
+        }
+
+        @media(max-width:420px) {
+            .details-grid { grid-template-columns:1fr; }
+            .topbar { padding:14px 4%; }
+            .top-actions { width:100%; }
+            .top-button { flex:1; }
+        }
+    </style>
+    <link rel="stylesheet" href="css/mufad-premium.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        MUFAD
+        <small>BRANCHES & GROUPS ADMINISTRATION</small>
+    </div>
+
+    <div class="top-actions">
+        <button class="top-button" id="backToDashboardButton">← Dashboard</button>
+        <button class="top-button" id="communityLogoutButton">Log Out</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Branches & Groups Management</h1>
+        <p>
+            Manage independent community branches and groups,
+            registrations, coordinators, memberships and activities.
+        </p>
+    </div>
+
+    <div class="notice">
+        <strong>Central Administration:</strong>
+        Only approved units can receive members and coordinator appointments.
+        Every unit has two distinct coordinator positions.
+    </div>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Total Approved Units</span>
+            <strong id="totalApprovedUnits">—</strong>
+        </div>
+        <div class="stat-card">
+            <span>Pending Registrations</span>
+            <strong id="totalPendingUnits">—</strong>
+        </div>
+        <div class="stat-card">
+            <span>Community Members</span>
+            <strong id="totalCommunityMembers">—</strong>
+        </div>
+        <div class="stat-card">
+            <span>Coordinator Vacancies</span>
+            <strong id="totalCoordinatorVacancies">—</strong>
+        </div>
+    </section>
+
+    <p class="message" id="communityDashboardMessage" aria-live="polite">
+        Initialising secure administration...
+    </p>
+
+    <!-- REGISTRATION APPROVALS -->
+
+    <section class="section" id="registrationApprovalsSection">
+        <div class="section-heading">
+            <h2>Registration Applications</h2>
+            <button class="button secondary" id="refreshRegistrationsButton">Refresh</button>
+        </div>
+
+        <p class="section-description">
+            Review and approve or reject new branch and group registrations.
+        </p>
+
+        <p class="message" id="registrationMessage" aria-live="polite">
+            Loading registration applications...
+        </p>
+
+        <div class="cards-list" id="registrationList">
+            <div class="empty-state">Loading applications...</div>
+        </div>
+    </section>
+
+    <!-- APPROVED BRANCHES -->
+
+    <section class="section" id="branchesSection">
+        <div class="section-heading">
+            <h2>Approved Branches</h2>
+            <button class="button secondary" id="refreshBranchesButton">Refresh</button>
+        </div>
+
+        <p class="section-description">
+            Manage approved community branches independently of groups.
+        </p>
+
+        <div class="filter-row">
+            <input type="search" id="branchSearchInput"
+                placeholder="Search branches..." aria-label="Search branches">
+        </div>
+
+        <p class="message" id="branchMessage" aria-live="polite">
+            Loading approved branches...
+        </p>
+
+        <div class="cards-list" id="branchList">
+            <div class="empty-state">Loading branches...</div>
+        </div>
+    </section>
+
+    <!-- APPROVED GROUPS -->
+
+    <section class="section" id="groupsSection">
+        <div class="section-heading">
+            <h2>Approved Groups</h2>
+            <button class="button secondary" id="refreshGroupsButton">Refresh</button>
+        </div>
+
+        <p class="section-description">
+            Manage approved community groups independently of branches.
+        </p>
+
+        <div class="filter-row">
+            <input type="search" id="groupSearchInput"
+                placeholder="Search groups..." aria-label="Search groups">
+        </div>
+
+        <p class="message" id="groupMessage" aria-live="polite">
+            Loading approved groups...
+        </p>
+
+        <div class="cards-list" id="groupList">
+            <div class="empty-state">Loading groups...</div>
+        </div>
+    </section>
+
+    <!-- SELECTED UNIT MANAGEMENT -->
+
+    <section class="section" id="unitManagementSection">
+        <div class="section-heading">
+            <h2>Unit Management Centre</h2>
+        </div>
+
+        <p class="section-description">
+            Select an approved branch or group to manage its coordinators,
+            membership applications and unit activities.
+        </p>
+
+        <p class="message" id="selectedUnitMessage" aria-live="polite">
+            No unit selected.
+        </p>
+
+        <div id="selectedUnitDetails">
+            <div class="empty-state">
+                Select an approved unit to manage its team and members.
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- COORDINATORS -->
+
+        <div id="coordinatorManagement">
+            <h3 style="color:#075C35;font-size:16px;">Coordinator Appointments</h3>
+
+            <p class="section-description">
+                Appoint two different registered users. Appointments automatically
+                grant approved membership.
+            </p>
+
+            <div class="management-grid">
+                <div class="management-panel">
+                    <h3>Coordinator 1</h3>
+                    <div class="form-group">
+                        <label for="coordinatorOneSelect">Select registered user</label>
+                        <select class="form-control" id="coordinatorOneSelect">
+                            <option value="">Select a user</option>
+                        </select>
+                    </div>
+                    <button class="button" id="appointCoordinatorOneButton">
+                        Appoint Coordinator 1
+                    </button>
+                </div>
+
+                <div class="management-panel">
+                    <h3>Coordinator 2</h3>
+                    <div class="form-group">
+                        <label for="coordinatorTwoSelect">Select registered user</label>
+                        <select class="form-control" id="coordinatorTwoSelect">
+                            <option value="">Select a user</option>
+                        </select>
+                    </div>
+                    <button class="button blue" id="appointCoordinatorTwoButton">
+                        Appoint Coordinator 2
+                    </button>
+                </div>
+            </div>
+
+            <p class="message" id="coordinatorMessage" aria-live="polite"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- UNIT MEMBERSHIP REQUESTS -->
+
+        <div id="unitMembershipManagement">
+            <div class="section-heading">
+                <h2>Unit Membership Applications</h2>
+                <button class="button secondary" id="refreshUnitMembershipsButton">
+                    Refresh
+                </button>
+            </div>
+
+            <p class="section-description">
+                Review membership applications for the selected unit.
+            </p>
+
+            <p class="message" id="unitMembershipMessage" aria-live="polite">
+                Select a unit to view its membership applications.
+            </p>
+
+            <div class="cards-list" id="unitMembershipList">
+                <div class="empty-state">No unit selected.</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CENTRAL ADMINISTRATOR MONITORING -->
+
+        <section id="unitMonitoringSection">
+            <div class="section-heading">
+                <h2>Central Administrator Monitoring</h2>
+                <button class="button secondary" id="refreshUnitMonitoringButton">
+                    Refresh Monitoring
+                </button>
+            </div>
+
+            <div class="monitoring-intro">
+                <strong>Unit activity oversight</strong>
+                <p>
+                    Inspect announcements, events, attendance, reports,
+                    financial summaries and recorded administrative activity
+                    for the selected branch or group.
+                </p>
+            </div>
+
+            <p class="message" id="unitMonitoringMessage" aria-live="polite">
+                Select an approved unit to load its monitoring records.
+            </p>
+
+            <div id="unitMonitoringContent">
+                <div class="empty-state">
+                    No unit selected. Choose a branch or group above to view its records.
+                </div>
+            </div>
+
+            <div class="monitor-grid">
+
+                <div class="monitor-panel">
+                    <h3>Announcements</h3>
+                    <div class="monitor-list" id="monitorAnnouncements">
+                        <div class="empty-state">Awaiting unit selection.</div>
+                    </div>
+                </div>
+
+                <div class="monitor-panel">
+                    <h3>Events & Programmes</h3>
+                    <div class="monitor-list" id="monitorEvents">
+                        <div class="empty-state">Awaiting unit selection.</div>
+                    </div>
+                </div>
+
+                <div class="monitor-panel">
+                    <h3>Activity Reports</h3>
+                    <div class="monitor-list" id="monitorActivityReports">
+                        <div class="empty-state">Awaiting unit selection.</div>
+                    </div>
+                </div>
+
+                <div class="monitor-panel">
+                    <h3>Financial Reports</h3>
+                    <div class="monitor-list" id="monitorFinancialReports">
+                        <div class="empty-state">Awaiting unit selection.</div>
+                    </div>
+                </div>
+
+                <div class="monitor-panel full">
+                    <h3>Attendance & Participation Records</h3>
+                    <div class="monitor-table-wrap" id="monitorAttendance">
+                        <div class="empty-state">Awaiting unit selection.</div>
+                    </div>
+                </div>
+
+                <div class="monitor-panel full">
+                    <h3>Recent Administrative Activity</h3>
+                    <div class="monitor-list" id="monitorActivityLogs">
+                        <div class="empty-state">Awaiting unit selection.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </section>
+</main>
+
+<footer class="footer">
+    MUFAD Platform Administration
+    <br>
+    Your Faith. Your Growth. Your Community.
+    <br>
+    Powered by NYW IBA
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/community-units.js"></script>
+
+</body>
+</html>

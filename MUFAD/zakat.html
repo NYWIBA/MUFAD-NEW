@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075c38">
+    <meta name="description" content="Calculate your Zakat with the NYW IBA Zakat Calculator.">
+    <title>Zakat Calculator | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/zakat.css">
+</head>
+
+<body>
+
+    <header class="zakat-header">
+        <a href="islamic-centre.html" class="zakat-back">
+            ← Islamic Centre
+        </a>
+
+        <div class="zakat-brand">
+            <span class="zakat-brand-icon">☪</span>
+            <div>
+                <strong>NYW IBA</strong>
+                <span>Zakat Calculator</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="zakat-main">
+
+        <section class="zakat-hero">
+            <span class="zakat-eyebrow">PURIFY YOUR WEALTH</span>
+
+            <h1>Zakat Calculator</h1>
+
+            <p>
+                Calculate your Zakat with clarity and fulfil
+                this important act of worship.
+            </p>
+
+            <div class="zakat-hero-arabic" dir="rtl">
+                وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ
+            </div>
+
+            <span class="zakat-reference">Qur'an 2:43</span>
+        </section>
+
+        <section class="zakat-info-card">
+            <h2>Understanding Zakat</h2>
+
+            <p>
+                Zakat is an obligatory form of worship involving
+                the giving of a prescribed portion of qualifying
+                wealth to eligible recipients.
+            </p>
+
+            <div class="zakat-rate">
+                <strong>2.5%</strong>
+                <span>Standard Zakat rate on qualifying wealth</span>
+            </div>
+
+            <p class="zakat-note">
+                Zakat generally becomes due when qualifying wealth
+                reaches the Nisab threshold and has been held for
+                one lunar year, subject to the applicable rules.
+            </p>
+        </section>
+
+        <section class="zakat-card">
+
+            <div class="zakat-section-heading">
+                <span>01</span>
+                <div>
+                    <h2>Choose Your Nisab Standard</h2>
+                    <p>Select the threshold you want to use.</p>
+                </div>
+            </div>
+
+            <div class="zakat-field">
+                <label for="nisabStandard">Nisab calculation</label>
+
+                <select id="nisabStandard">
+                    <option value="silver">Silver standard (595 grams)</option>
+                    <option value="gold">Gold standard (85 grams)</option>
+                </select>
+            </div>
+
+            <div class="zakat-field">
+                <label for="currency">Your currency</label>
+
+                <select id="currency">
+                    <option value="NGN">Nigerian Naira (NGN)</option>
+                    <option value="USD">US Dollar (USD)</option>
+                    <option value="GBP">British Pound (GBP)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                    <option value="GHS">Ghanaian Cedi (GHS)</option>
+                    <option value="ZAR">South African Rand (ZAR)</option>
+                    <option value="KES">Kenyan Shilling (KES)</option>
+                    <option value="AED">UAE Dirham (AED)</option>
+                    <option value="SAR">Saudi Riyal (SAR)</option>
+                    <option value="CAD">Canadian Dollar (CAD)</option>
+                </select>
+            </div>
+
+            <div class="zakat-field">
+                <label for="goldPrice">
+                    Current gold price per gram
+                </label>
+
+                <input
+                    type="number"
+                    id="goldPrice"
+                    min="0"
+                    step="any"
+                    placeholder="Enter current gold price"
+                >
+            </div>
+
+            <div class="zakat-field">
+                <label for="silverPrice">
+                    Current silver price per gram
+                </label>
+
+                <input
+                    type="number"
+                    id="silverPrice"
+                    min="0"
+                    step="any"
+                    placeholder="Enter current silver price"
+                >
+            </div>
+
+            <p class="zakat-note">
+                Enter current market prices in your selected currency.
+                The calculator uses these values to determine Nisab.
+            </p>
+
+        </section>
+
+        <section class="zakat-card">
+
+            <div class="zakat-section-heading">
+                <span>02</span>
+                <div>
+                    <h2>Your Zakatable Assets</h2>
+                    <p>Enter the current value of your qualifying wealth.</p>
+                </div>
+            </div>
+
+            <div class="zakat-field">
+                <label for="cashSavings">Cash and money at home</label>
+                <input type="number" id="cashSavings" min="0" step="any" placeholder="0.00">
+            </div>
+
+            <div class="zakat-field">
+                <label for="bankSavings">Bank savings and account balances</label>
+                <input type="number" id="bankSavings" min="0" step="any" placeholder="0.00">
+            </div>
+
+            <div class="zakat-field">
+                <label for="goldValue">Value of qualifying gold</label>
+                <input type="number" id="goldValue" min="0" step="any" placeholder="0.00">
+            </div>
+
+            <div class="zakat-field">
+                <label for="silverValue">Value of qualifying silver</label>
+                <input type="number" id="silverValue" min="0" step="any" placeholder="0.00">
+            </div>
+
+            <div class="zakat-field">
+                <label for="investments">Zakatable investments and shares</label>
+                <input type="number" id="investments" min="0" step="any" placeholder="0.00">
+            </div>
+
+            <div class="zakat-field">
+                <label for="businessStock">Business stock and inventory</label>
+                <input type="number" id="businessStock" min="0" step="any" placeholder="0.00">
+            </div>
+
+            <div class="zakat-field">
+                <label for="moneyOwed">Money owed to you that is expected to be recovered</label>
+                <input type="number" id="moneyOwed" min="0" step="any" placeholder="0.00">
+            </div>
+
+        </section>
+
+        <section class="zakat-card">
+
+            <div class="zakat-section-heading">
+                <span>03</span>
+                <div>
+                    <h2>Deductible Liabilities</h2>
+                    <p>Enter eligible debts due for payment.</p>
+                </div>
+            </div>
+
+            <div class="zakat-field">
+                <label for="shortTermDebts">
+                    Outstanding short-term debts and bills
+                </label>
+
+                <input
+                    type="number"
+                    id="shortTermDebts"
+                    min="0"
+                    step="any"
+                    placeholder="0.00"
+                >
+            </div>
+
+            <div class="zakat-field">
+                <label for="otherLiabilities">
+                    Other eligible immediate liabilities
+                </label>
+
+                <input
+                    type="number"
+                    id="otherLiabilities"
+                    min="0"
+                    step="any"
+                    placeholder="0.00"
+                >
+            </div>
+
+            <p class="zakat-note">
+                Only enter liabilities that are deductible under
+                the Zakat method you follow. Long-term debts are
+                not necessarily deducted in full.
+            </p>
+
+        </section>
+
+        <section class="zakat-card zakat-year-card">
+
+            <div class="zakat-section-heading">
+                <span>04</span>
+                <div>
+                    <h2>Lunar Year Confirmation</h2>
+                    <p>Confirm whether the required holding period has passed.</p>
+                </div>
+            </div>
+
+            <label class="zakat-checkbox">
+                <input type="checkbox" id="lunarYearCompleted">
+                <span>
+                    My qualifying wealth has remained at or above
+                    Nisab for one complete lunar year.
+                </span>
+            </label>
+
+        </section>
+
+        <section class="zakat-action-section">
+            <button type="button" id="calculateZakat" class="zakat-calculate-btn">
+                Calculate My Zakat
+            </button>
+
+            <button type="button" id="resetZakat" class="zakat-reset-btn">
+                Reset Calculator
+            </button>
+
+            <p id="zakatMessage" class="zakat-message" aria-live="polite"></p>
+        </section>
+
+        <section class="zakat-result-card" id="zakatResult" hidden>
+
+            <span class="zakat-result-eyebrow">YOUR ZAKAT SUMMARY</span>
+
+            <h2 id="zakatResultTitle">Zakat Calculation</h2>
+
+            <div class="zakat-result-row">
+                <span>Total assets</span>
+                <strong id="resultAssets">0.00</strong>
+            </div>
+
+            <div class="zakat-result-row">
+                <span>Deductible liabilities</span>
+                <strong id="resultLiabilities">0.00</strong>
+            </div>
+
+            <div class="zakat-result-row">
+                <span>Net qualifying wealth</span>
+                <strong id="resultNetWealth">0.00</strong>
+            </div>
+
+            <div class="zakat-result-row">
+                <span>Nisab threshold</span>
+                <strong id="resultNisab">0.00</strong>
+            </div>
+
+            <div class="zakat-result-payment">
+                <span>Estimated Zakat payable</span>
+                <strong id="resultZakat">0.00</strong>
+            </div>
+
+            <p id="zakatResultMessage"></p>
+
+            <p class="zakat-note">
+                This is an estimate based on the information supplied.
+                Consult a qualified Islamic scholar for complex assets,
+                debts, investments and differences in Zakat rulings.
+            </p>
+
+        </section>
+
+        <section class="zakat-dua">
+            <span>A DU'A FOR PURIFICATION</span>
+
+            <h2>وَفِي أَمْوَالِهِمْ حَقٌّ لِلسَّائِلِ وَالْمَحْرُومِ</h2>
+
+            <p>
+                And in their wealth there was a recognised right
+                for the needy and the deprived.
+            </p>
+
+            <span>Qur'an 51:19</span>
+        </section>
+
+    </main>
+
+    <footer class="zakat-footer">
+        <p>May Allah purify our wealth and accept our Zakat.</p>
+        <span>Designed by Akanni The Tech Guy</span>
+    </footer>
+
+    <script src="js/zakat.js"></script>
+
+</body>
+</html>

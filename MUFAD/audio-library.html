@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#168B4B">
+
+    <title>Audio Library | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/audio.css">
+</head>
+
+<body class="audio-page">
+
+    <header class="audio-header">
+
+        <a href="dashboard.html" class="audio-back-link">
+            ← Dashboard
+        </a>
+
+        <div class="audio-brand">
+            <img
+                src="images/nasfat-iba-logo.png"
+                alt="NASFAT IBA Logo"
+            >
+            <div>
+                <h1>NYW IBA</h1>
+                <p>Islamic Audio Library</p>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="audio-main">
+
+        <section class="audio-intro">
+
+            <span class="audio-label">LISTEN AND REFLECT</span>
+
+            <h2>Qur'an, Nasheeds & Islamic Lectures</h2>
+
+            <p>
+                Explore Islamic audio resources prepared
+                for the spiritual growth and benefit of our members.
+            </p>
+
+        </section>
+
+        <section class="audio-search-section">
+
+            <input
+                type="search"
+                id="audioSearch"
+                placeholder="Search audio by title..."
+                aria-label="Search audio"
+            >
+
+            <select id="audioCategoryFilter" aria-label="Filter audio category">
+                <option value="all">All Categories</option>
+                <option value="Quran Recitation">Qur'an Recitation</option>
+                <option value="Nasheed">Nasheed</option>
+                <option value="Islamic Lecture">Islamic Lecture</option>
+            </select>
+
+        </section>
+
+        <section class="audio-library-section">
+
+            <div class="audio-section-heading">
+                <div>
+                    <h2>Available Audio</h2>
+                    <p id="audioCount">Loading audio library...</p>
+                </div>
+            </div>
+
+            <div id="memberAudioList" class="member-audio-grid">
+
+                <div class="audio-loading">
+                    Loading the audio library...
+                </div>
+
+            </div>
+
+            <p
+                id="audioLibraryMessage"
+                class="audio-library-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+    </main>
+
+    <footer class="audio-footer">
+
+        <p>
+            NASFAT YOUTH WING IBA BRANCH
+        </p>
+
+        <p>
+            Designed by Akanni The Tech Guy
+        </p>
+
+        <p>
+            © <span id="year"></span> NYW IBA. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/audio-library.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075C35">
+  <meta name="description" content="MUFAD community event attendance and participation records.">
+  <title>Attendance | MUFAD</title>
+  <link rel="stylesheet" href="css/mufad-premium.css">
+  <link rel="stylesheet" href="css/community-tools.css">
+  <style>
+    .attendance-card{background:#fff;border:1px solid #e4ebe5;border-radius:16px;padding:19px;box-shadow:0 8px 24px rgba(20,55,35,.045)}
+    .attendance-card h3{margin:0 0 8px;color:#075c35;font-size:18px}
+    .attendance-meta{display:grid;gap:6px;color:#718078;font-size:12px;line-height:1.65;margin:12px 0}
+    .attendance-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .attendance-state{font-size:10px;font-weight:800;letter-spacing:.6px;padding:6px 9px;border-radius:30px;background:#eaf4ed;color:#075c35}
+    .attendance-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+    .attendance-manager{border-top:1px solid #e8eee9;margin-top:16px;padding-top:15px}
+    .attendance-manager h4{margin:0 0 10px;color:#183326;font-size:13px}
+    .attendance-manager-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .attendance-manager input,.attendance-manager select{width:100%;min-width:0;border:1px solid #dfe8e1;border-radius:9px;padding:11px;background:#fff;color:#183326;font:inherit;font-size:12px}
+    .attendance-manager .wide{grid-column:1/-1}
+    .attendance-history-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ed}
+    .attendance-history-row:last-child{border-bottom:0}
+    .attendance-history-row strong{display:block;color:#183326;font-size:13px}
+    .attendance-history-row span{display:block;color:#718078;font-size:11px;margin-top:4px}
+    .attendance-history-status{white-space:nowrap;text-align:right;font-weight:700;color:#075c35}
+    .attendee-list{margin-top:12px;padding:12px;border-radius:10px;background:#f7f9f6;font-size:12px;line-height:1.8}
+    .attendance-note{color:#718078;font-size:11px;line-height:1.7}
+    @media(max-width:560px){.attendance-manager-grid{grid-template-columns:1fr}.attendance-manager .wide{grid-column:auto}.attendance-history-row{flex-direction:column}.attendance-history-status{text-align:left}}
+  </style>
+</head>
+<body class="community-tool-page">
+<header class="tool-topbar">
+  <a class="tool-brand" href="dashboard.html"><span class="tool-mark">م</span><span><strong>MUFAD</strong><small>YOUR FAITH. YOUR GROWTH. YOUR COMMUNITY.</small></span></a>
+  <nav><a href="dashboard.html">Dashboard</a><a href="islamic-centre.html">Islamic Centre</a><a href="general-chat.html">General Chat</a></nav>
+</header>
+<main class="tool-shell">
+  <section class="tool-hero">
+    <span class="tool-eyebrow">COMMUNITY PARTICIPATION</span>
+    <h1>Attendance, made simple.</h1>
+    <p>Check in to published community events and keep a clear record of your participation. Coordinators can record attendance only for their assigned community units.</p>
+    <div class="tool-hero-meta"><span class="meta-dot"></span> Secure event check-in</div>
+  </section>
+  <div id="attendanceMessage" class="tool-message" role="status" aria-live="polite">Loading your attendance space…</div>
+  <section class="tool-panel">
+    <div class="tool-section-heading">
+      <div><span class="tool-eyebrow">COMMUNITY PROGRAMMES</span><h2>Available events</h2><p>Check in during the scheduled event window.</p></div>
+      <button class="tool-button quiet" id="refreshAttendanceButton" type="button">Refresh</button>
+    </div>
+    <div id="attendanceEvents" class="tool-card-grid"><div class="tool-empty">Loading community events…</div></div>
+  </section>
+  <section class="tool-panel">
+    <div class="tool-section-heading"><div><span class="tool-eyebrow">PERSONAL RECORD</span><h2>My attendance history</h2><p>Your recorded participation, newest first.</p></div></div>
+    <div id="myAttendanceHistory" class="tool-history"><div class="tool-empty">Loading your records…</div></div>
+  </section>
+  <section class="tool-note"><strong>Attendance integrity</strong><p>Member check-ins require an approved membership in the event's community unit and are available only during the scheduled event. Coordinators can manage attendance only within their appointed units.</p></section>
+</main>
+<footer class="tool-footer">MUFAD · Your Faith. Your Growth. Your Community. <span>Powered by NYW IBA</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/attendance.js"></script>
+</body>
+</html>

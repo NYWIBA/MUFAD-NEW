@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075b36">
+
+    <title>Ramadan Companion | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/ramadan.css">
+</head>
+
+<body>
+
+<header class="ramadan-header">
+    <a href="islamic-centre.html" class="back-link">
+        ← Islamic Centre
+    </a>
+
+    <div class="header-brand">
+        <span class="brand-mark">☪</span>
+        <div>
+            <strong>NYW IBA</strong>
+            <small>Ramadan Companion</small>
+        </div>
+    </div>
+</header>
+
+<main class="ramadan-main">
+
+    <section class="ramadan-hero">
+        <span class="hero-label">YOUR SPIRITUAL RAMADAN COMPANION</span>
+
+        <h1>Welcome to Ramadan</h1>
+
+        <p>
+            A month of mercy, forgiveness, reflection and renewed
+            devotion. Make every day count.
+        </p>
+
+        <div class="ramadan-arabic" lang="ar" dir="rtl">
+            شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ
+        </div>
+
+        <p class="verse-reference">
+            Qur'an 2:185
+        </p>
+
+        <div class="countdown-card">
+            <span class="section-label">RAMADAN COUNTDOWN</span>
+
+            <h2 id="ramadanCountdownTitle">
+                Preparing for Ramadan
+            </h2>
+
+            <div class="countdown-display" id="ramadanCountdown">
+                <div>
+                    <strong id="countdownDays">--</strong>
+                    <small>Days</small>
+                </div>
+
+                <div>
+                    <strong id="countdownHours">--</strong>
+                    <small>Hours</small>
+                </div>
+
+                <div>
+                    <strong id="countdownMinutes">--</strong>
+                    <small>Minutes</small>
+                </div>
+
+                <div>
+                    <strong id="countdownSeconds">--</strong>
+                    <small>Seconds</small>
+                </div>
+            </div>
+
+            <p id="ramadanDateNote">
+                Ramadan dates depend on the sighting of the moon.
+            </p>
+        </div>
+    </section>
+
+    <section class="ramadan-location">
+        <div class="section-heading">
+            <span class="section-label">YOUR LOCATION</span>
+            <h2>Ramadan Timetable Location</h2>
+        </div>
+
+        <p>
+            Select your city to calculate your daily Suhoor
+            and Iftar times.
+        </p>
+
+        <div class="location-controls">
+            <input
+                type="text"
+                id="ramadanCity"
+                placeholder="Enter your city"
+                value="Lagos"
+            >
+
+            <input
+                type="text"
+                id="ramadanCountry"
+                placeholder="Enter your country"
+                value="Nigeria"
+            >
+
+            <button type="button" id="findRamadanLocation">
+                Find Location
+            </button>
+        </div>
+
+        <p id="ramadanLocationStatus" aria-live="polite">
+            Enter your location to load the timetable.
+        </p>
+    </section>
+
+    <section class="ramadan-timetable">
+        <div class="section-heading">
+            <span class="section-label">DAILY FASTING SCHEDULE</span>
+            <h2>Suhoor & Iftar</h2>
+        </div>
+
+        <div class="fasting-times">
+            <div class="fasting-time-card suhoor-card">
+                <span>🌙</span>
+                <small>SUHOOR ENDS</small>
+                <strong id="suhoorTime">--:--</strong>
+                <p>Fajr begins</p>
+            </div>
+
+            <div class="fasting-time-card iftar-card">
+                <span>🌅</span>
+                <small>IFTAR TIME</small>
+                <strong id="iftarTime">--:--</strong>
+                <p>Maghrib begins</p>
+            </div>
+        </div>
+
+        <p id="timetableDate">
+            Your daily timetable will appear here.
+        </p>
+    </section>
+
+    <section class="fasting-tracker">
+        <div class="section-heading">
+            <span class="section-label">YOUR FASTING JOURNEY</span>
+            <h2>Fasting Tracker</h2>
+        </div>
+
+        <div class="fasting-progress-card">
+            <div class="progress-label">
+                <span>Completed fasts</span>
+                <strong id="completedFasts">0 / 30</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="fastingProgress"></div>
+            </div>
+
+            <p id="fastingProgressMessage">
+                Your fasting journey starts here.
+            </p>
+        </div>
+
+        <div class="fasting-controls">
+            <label for="fastingDay">
+                Select Ramadan day
+            </label>
+
+            <select id="fastingDay">
+                <option value="">Choose a day</option>
+            </select>
+
+            <button type="button" id="markFastCompleted">
+                Mark Fast as Completed
+            </button>
+
+            <p id="fastingStatus" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section class="daily-deeds">
+        <div class="section-heading">
+            <span class="section-label">GROW SPIRITUALLY</span>
+            <h2>Daily Good Deeds</h2>
+        </div>
+
+        <p>
+            Keep track of your daily acts of worship and kindness.
+        </p>
+
+        <div class="deeds-list" id="dailyDeedsList">
+
+            <label class="deed-item">
+                <input type="checkbox" data-deed="fajr">
+                <span>Perform Fajr prayer</span>
+            </label>
+
+            <label class="deed-item">
+                <input type="checkbox" data-deed="quran">
+                <span>Read the Qur'an</span>
+            </label>
+
+            <label class="deed-item">
+                <input type="checkbox" data-deed="dhikr">
+                <span>Morning and evening Adhkar</span>
+            </label>
+
+            <label class="deed-item">
+                <input type="checkbox" data-deed="prayers">
+                <span>Observe the five daily prayers</span>
+            </label>
+
+            <label class="deed-item">
+                <input type="checkbox" data-deed="charity">
+                <span>Give charity or help someone</span>
+            </label>
+
+            <label class="deed-item">
+                <input type="checkbox" data-deed="dua">
+                <span>Make sincere Du'a</span>
+            </label>
+
+            <label class="deed-item">
+                <input type="checkbox" data-deed="night">
+                <span>Perform voluntary night prayers</span>
+            </label>
+
+        </div>
+
+        <div class="deeds-progress">
+            <strong id="deedsCompleted">0 / 7</strong>
+            <span>Daily good deeds completed</span>
+        </div>
+    </section>
+
+    <section class="ramadan-goals">
+        <div class="section-heading">
+            <span class="section-label">YOUR PERSONAL JOURNEY</span>
+            <h2>Ramadan Goals</h2>
+        </div>
+
+        <p>
+            Set meaningful goals and work towards becoming
+            a better version of yourself.
+        </p>
+
+        <div class="goal-input-area">
+            <input
+                type="text"
+                id="ramadanGoalInput"
+                maxlength="150"
+                placeholder="Write a personal Ramadan goal"
+            >
+
+            <button type="button" id="addRamadanGoal">
+                Add Goal
+            </button>
+        </div>
+
+        <div id="ramadanGoalsList" class="goals-list">
+            <p class="empty-goals">
+                Your personal Ramadan goals will appear here.
+            </p>
+        </div>
+    </section>
+
+    <section class="ramadan-dua">
+        <span class="section-label">A BEAUTIFUL SUPPLICATION</span>
+
+        <h2>Du'a for Acceptance</h2>
+
+        <p class="dua-arabic" lang="ar" dir="rtl">
+            رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ
+        </p>
+
+        <p>
+            Our Lord, accept this from us. Indeed, You are
+            the All-Hearing, the All-Knowing.
+        </p>
+
+        <small>Qur'an 2:127</small>
+    </section>
+
+</main>
+
+<footer class="ramadan-footer">
+    <p>
+        May Allah allow us to witness Ramadan and accept
+        our fasting, prayers and good deeds.
+    </p>
+
+    <small>Designed by Akanni The Tech Guy</small>
+</footer>
+
+<script src="js/ramadan.js"></script>
+
+</body>
+</html>

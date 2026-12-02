@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F5ED">
+  <meta name="description" content="MUFAD — Your Faith. Your Growth. Your Community.">
+
+  <title>MUFAD — Your Faith, Your Growth, Your Community</title>
+
+  <style>
+    :root {
+      --green: #075C35;
+      --deep-green: #03452B;
+      --emerald: #168B4B;
+      --light-green: #E7F0E8;
+      --gold: #C6A45F;
+      --ivory: #F7F5ED;
+      --white: #FFFFFF;
+      --ink: #183326;
+      --muted: #78847C;
+      --line: rgba(7, 92, 53, .12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .welcome {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          ellipse at 50% 24%,
+          rgba(255,255,255,.95),
+          transparent 48%
+        ),
+        var(--ivory);
+    }
+
+    .welcome::before,
+    .welcome::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      border: 1px solid rgba(198,164,95,.17);
+      border-radius: 50%;
+    }
+
+    .welcome::before {
+      width: 390px;
+      height: 390px;
+      top: -250px;
+      right: -170px;
+    }
+
+    .welcome::after {
+      width: 300px;
+      height: 300px;
+      bottom: 100px;
+      left: -225px;
+    }
+
+    .top-line {
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        var(--deep-green),
+        var(--emerald),
+        var(--gold),
+        var(--emerald)
+      );
+    }
+
+    .content {
+      width: 100%;
+      max-width: 540px;
+      margin: auto;
+      padding: 35px 25px 22px;
+      text-align: center;
+      animation: pageReveal 1s ease both;
+    }
+
+    /* BRAND IDENTITY */
+
+    .brand-area {
+      margin-bottom: 25px;
+    }
+
+    .emblem {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 17px;
+      display: grid;
+      place-items: center;
+    }
+
+    .emblem-frame {
+      position: absolute;
+      inset: 4px;
+      border: 1px solid var(--gold);
+      border-radius: 28px;
+      transform: rotate(45deg);
+      opacity: .9;
+    }
+
+    .emblem-frame::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(198,164,95,.45);
+      border-radius: 20px;
+    }
+
+    .emblem-inner {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 23px;
+      background: linear-gradient(
+        145deg,
+        #087344,
+        #03452B
+      );
+      box-shadow:
+        0 12px 28px rgba(7,92,53,.18),
+        inset 0 1px 0 rgba(255,255,255,.18);
+    }
+
+    .emblem svg {
+      width: 61px;
+      height: 61px;
+    }
+
+    .brand {
+      color: var(--green);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 9px;
+      padding-left: 9px;
+    }
+
+    .tagline {
+      margin-top: 9px;
+      color: #758078;
+      font-size: 12px;
+      letter-spacing: 1.35px;
+      line-height: 1.7;
+    }
+
+    /* PREMIUM MOSQUE ARTWORK */
+
+    .hero-art {
+      position: relative;
+      width: calc(100% + 50px);
+      height: 230px;
+      margin: 0 -25px 28px;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(
+          180deg,
+          #E9EFE5 0%,
+          #DCE8DD 55%,
+          #C8D8C9 100%
+        );
+      border-top: 1px solid rgba(198,164,95,.2);
+      border-bottom: 1px solid rgba(7,92,53,.12);
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 260px;
+      height: 260px;
+      top: -125px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+    }
+
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 210px;
+      height: 210px;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid rgba(198,164,95,.35);
+      border-radius: 50%;
+    }
+
+    .art-glow {
+      position: absolute;
+      z-index: 0;
+      width: 190px;
+      height: 190px;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(255,255,255,.25);
+      filter: blur(20px);
+    }
+
+    .art-moon {
+      position: absolute;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      top: 29px;
+      right: 17%;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 22px rgba(198,164,95,.25);
+      animation: moonFloat 6s ease-in-out infinite;
+    }
+
+    .art-moon::after {
+      content: "";
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      top: -6px;
+      left: 10px;
+      border-radius: 50%;
+      background: #E9EFE5;
+    }
+
+    .art-star {
+      position: absolute;
+      z-index: 4;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 9px rgba(255,255,255,.9);
+      animation: starGlow 3s ease-in-out infinite alternate;
+    }
+
+    .art-star:nth-child(2) {
+      top: 45px;
+      left: 17%;
+    }
+
+    .art-star:nth-child(3) {
+      top: 75px;
+      left: 31%;
+      animation-delay: .8s;
+    }
+
+    .art-star:nth-child(4) {
+      top: 38px;
+      right: 32%;
+      animation-delay: 1.2s;
+    }
+
+    .art-star:nth-child(5) {
+      top: 96px;
+      right: 13%;
+      animation-delay: .5s;
+    }
+
+    .mosque-art {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* HANGING LANTERNS */
+
+    .lantern {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      width: 25px;
+      height: 64px;
+      transform-origin: top center;
+      animation: lanternSwing 5s ease-in-out infinite;
+    }
+
+    .lantern.left {
+      left: 10%;
+    }
+
+    .lantern.right {
+      right: 10%;
+      animation-delay: 1.4s;
+    }
+
+    .lantern-line {
+      position: absolute;
+      left: 12px;
+      top: 0;
+      width: 1px;
+      height: 15px;
+      background: #AE9055;
+    }
+
+    .lantern-body {
+      position: absolute;
+      top: 14px;
+      left: 3px;
+      width: 19px;
+      height: 31px;
+      border: 1px solid #B59452;
+      border-radius: 6px 6px 9px 9px;
+      background: linear-gradient(
+        180deg,
+        rgba(255,240,190,.7),
+        rgba(216,184,117,.25)
+      );
+      box-shadow: 0 0 16px rgba(198,164,95,.22);
+    }
+
+    .lantern-body::before {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 15px;
+      left: 5px;
+      top: 7px;
+      border-radius: 50%;
+      background: #F4D98E;
+      box-shadow: 0 0 12px #E7C46D;
+    }
+
+    .lantern-body::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      bottom: -5px;
+      width: 7px;
+      height: 4px;
+      border-bottom: 1px solid #AE9055;
+    }
+
+    /* WELCOME COPY */
+
+    .welcome-title {
+      max-width: 410px;
+      margin: 0 auto;
+      color: var(--green);
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 750;
+      letter-spacing: -.5px;
+    }
+
+    .welcome-copy {
+      max-width: 365px;
+      margin: 13px auto 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    /* GOOGLE SIGN IN */
+
+    .google-button {
+      width: 100%;
+      max-width: 370px;
+      min-height: 60px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid rgba(7,92,53,.12);
+      border-radius: 17px;
+      background: #FFFFFF;
+      color: #25372D;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow:
+        0 9px 25px rgba(22,59,38,.07),
+        0 1px 3px rgba(22,59,38,.04);
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .google-button:active {
+      transform: scale(.985);
+    }
+
+    .google-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .google-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .auth-note {
+      margin: 15px auto 0;
+      color: #8A948C;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* FOOTER BRANDING */
+
+    .powered {
+      margin-top: 28px;
+      color: #879188;
+      font-size: 11px;
+      letter-spacing: 1.15px;
+      line-height: 1.7;
+    }
+
+    .powered strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--green);
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      font-weight: 800;
+    }
+
+    .footer {
+      padding: 14px 20px 20px;
+      text-align: center;
+      color: #9AA29B;
+      font-size: 10px;
+      letter-spacing: .3px;
+    }
+
+    /* TOAST MESSAGE */
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      left: 20px;
+      right: 20px;
+      bottom: 25px;
+      max-width: 390px;
+      margin: auto;
+      padding: 14px 17px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 13px;
+      background: var(--deep-green);
+      color: #FFFFFF;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: .25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ANIMATION */
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes moonFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(-7deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(7deg);
+      }
+    }
+
+    @keyframes starGlow {
+      from {
+        opacity: .35;
+        transform: scale(.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.45);
+      }
+    }
+
+    @keyframes lanternSwing {
+      0%, 100% {
+        transform: rotate(-4deg);
+      }
+      50% {
+        transform: rotate(4deg);
+      }
+    }
+
+    /* SMALL PHONES */
+
+    @media (max-width: 360px) {
+      .content {
+        padding-left: 19px;
+        padding-right: 19px;
+      }
+
+      .brand {
+        font-size: 32px;
+      }
+
+      .tagline {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      .hero-art {
+        width: calc(100% + 38px);
+        margin-left: -19px;
+        margin-right: -19px;
+        height: 190px;
+      }
+
+      .welcome-title {
+        font-size: 25px;
+      }
+
+      .welcome-copy {
+        font-size: 13px;
+      }
+    }
+
+    /* SHORT SCREENS */
+
+    @media (max-height: 720px) {
+      .content {
+        padding-top: 20px;
+        padding-bottom: 15px;
+      }
+
+      .brand-area {
+        margin-bottom: 17px;
+      }
+
+      .emblem {
+        width: 77px;
+        height: 77px;
+        margin-bottom: 12px;
+      }
+
+      .emblem-inner {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+      }
+
+      .emblem svg {
+        width: 49px;
+        height: 49px;
+      }
+
+      .brand {
+        font-size: 30px;
+      }
+
+      .hero-art {
+        height: 155px;
+        margin-top: 0;
+        margin-bottom: 20px;
+      }
+
+      .welcome-title {
+        font-size: 24px;
+      }
+
+      .welcome-copy {
+        margin-top: 9px;
+        margin-bottom: 19px;
+      }
+
+      .powered {
+        margin-top: 19px;
+      }
+    }
+
+    @media (min-width: 700px) {
+      .content {
+        max-width: 570px;
+      }
+
+      .hero-art {
+        height: 250px;
+        border-radius: 18px;
+      }
+
+      .welcome {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    /* ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/mufad-premium.css">
+</head>
+
+<body>
+
+  <main class="welcome">
+
+    <div class="top-line"></div>
+
+    <section class="content">
+
+      <!-- MUFAD BRAND -->
+
+      <header class="brand-area">
+
+        <div class="emblem" aria-label="MUFAD emblem">
+
+          <div class="emblem-frame"></div>
+
+          <div class="emblem-inner">
+
+            <svg viewBox="0 0 100 100"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+              <path
+                d="M17 77V25L50 56L83 25V77"
+                stroke="#F7F5ED"
+                stroke-width="7"
+                stroke-linecap="square"
+                stroke-linejoin="miter"/>
+
+              <path
+                d="M50 56V82M38 82H62"
+                stroke="#D8B875"
+                stroke-width="5"/>
+
+              <circle cx="50" cy="15" r="4"
+                      fill="#D8B875"/>
+
+            </svg>
+
+          </div>
+
+        </div>
+
+        <h1 class="brand">MUFAD</h1>
+
+        <p class="tagline">
+          Your Faith. Your Growth. Your Community.
+        </p>
+
+      </header>
+
+      <!-- ISLAMIC ARCHITECTURAL SCENE -->
+
+      <div class="hero-art"
+           role="img"
+           aria-label="Elegant mosque architecture beneath a crescent moon">
+
+        <div class="art-glow"></div>
+        <div class="art-moon"></div>
+
+        <span class="art-star"></span>
+        <span class="art-star"></span>
+        <span class="art-star"></span>
+        <span class="art-star"></span>
+
+        <div class="lantern left">
+          <div class="lantern-line"></div>
+          <div class="lantern-body"></div>
+        </div>
+
+        <div class="lantern right">
+          <div class="lantern-line"></div>
+          <div class="lantern-body"></div>
+        </div>
+
+        <svg class="mosque-art"
+             viewBox="0 0 600 230"
+             preserveAspectRatio="xMidYMax slice"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+          <defs>
+
+            <linearGradient id="mosqueGreen"
+                            x1="0" y1="0"
+                            x2="0" y2="1">
+              <stop offset="0%" stop-color="#168B4B"/>
+              <stop offset="100%" stop-color="#075C35"/>
+            </linearGradient>
+
+            <linearGradient id="mosqueStone"
+                            x1="0" y1="0"
+                            x2="1" y2="1">
+              <stop offset="0%" stop-color="#A5BDA7"/>
+              <stop offset="100%" stop-color="#718F78"/>
+            </linearGradient>
+
+            <linearGradient id="ground"
+                            x1="0" y1="0"
+                            x2="0" y2="1">
+              <stop offset="0%" stop-color="#6C987C"/>
+              <stop offset="100%" stop-color="#075C35"/>
+            </linearGradient>
+
+            <linearGradient id="door"
+                            x1="0" y1="0"
+                            x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF6"/>
+              <stop offset="100%" stop-color="#EAEBDD"/>
+            </linearGradient>
+
+          </defs>
+
+          <!-- DISTANT LANDSCAPE -->
+
+          <path
+            d="M0 178 Q100 135 200 169
+               Q300 133 400 169
+               Q500 137 600 175
+               V230 H0Z"
+            fill="#B9CEBA"
+            opacity=".75"/>
+
+          <!-- DISTANT DOME -->
+
+          <path
+            d="M250 155
+               Q250 112 300 112
+               Q350 112 350 155"
+            fill="#D5E1D0"
+            opacity=".7"/>
+
+          <!-- LEFT MINARET -->
+
+          <g>
+
+            <path d="M64 230V99H106V230"
+                  fill="url(#mosqueStone)"/>
+
+            <path d="M54 100L85 72L116 100Z"
+                  fill="#075C35"/>
+
+            <path d="M81 72V48"
+                  stroke="#075C35"
+                  stroke-width="3"/>
+
+            <path d="M76 48L81 38L86 48Z"
+                  fill="#C6A45F"/>
+
+            <path d="M69 113H101"
+                  stroke="#DCE8DD"
+                  stroke-width="2"
+                  opacity=".6"/>
+
+            <path d="M77 230V150
+                     Q85 137 93 150V230"
+                  fill="#527B61"
+                  opacity=".8"/>
+
+          </g>
+
+          <!-- RIGHT MINARET -->
+
+          <g>
+
+            <path d="M494 230V99H536V230"
+                  fill="url(#mosqueStone)"/>
+
+            <path d="M484 100L515 72L546 100Z"
+                  fill="#075C35"/>
+
+            <path d="M511 72V48"
+                  stroke="#075C35"
+                  stroke-width="3"/>
+
+            <path d="M506 48L511 38L516 48Z"
+                  fill="#C6A45F"/>
+
+            <path d="M499 113H531"
+                  stroke="#DCE8DD"
+                  stroke-width="2"
+                  opacity=".6"/>
+
+            <path d="M507 230V150
+                     Q515 137 523 150V230"
+                  fill="#527B61"
+                  opacity=".8"/>
+
+          </g>
+
+          <!-- MOSQUE BUILDING -->
+
+          <path
+            d="M155 230V143H445V230Z"
+            fill="url(#mosqueGreen)"/>
+
+          <!-- MAIN DOME -->
+
+          <path
+            d="M155 143
+               C155 78 215 48 300 48
+               C385 48 445 78 445 143Z"
+            fill="url(#mosqueGreen)"/>
+
+          <!-- DOME DECORATION -->
+
+          <path
+            d="M180 140
+               C180 88 226 65 300 65
+               C374 65 420 88 420 140"
+            stroke="#C6A45F"
+            stroke-width="1.5"
+            opacity=".5"
+            fill="none"/>
+
+          <path
+            d="M300 48V25"
+            stroke="#C6A45F"
+            stroke-width="3"/>
+
+          <path
+            d="M294 25H306L300 14Z"
+            fill="#C6A45F"/>
+
+          <!-- DOME BASE -->
+
+          <path
+            d="M155 143H445"
+            stroke="#C6A45F"
+            stroke-width="2"
+            opacity=".65"/>
+
+          <!-- CENTRAL ENTRANCE -->
+
+          <path
+            d="M252 230V168
+               C252 132 273 112 300 112
+               C327 112 348 132 348 168
+               V230Z"
+            fill="url(#door)"/>
+
+          <!-- ENTRANCE INNER DETAIL -->
+
+          <path
+            d="M268 230V170
+               C268 144 281 128 300 128
+               C319 128 332 144 332 170
+               V230"
+            stroke="#C6A45F"
+            stroke-width="1.5"
+            fill="none"
+            opacity=".7"/>
+
+          <!-- SIDE ARCHES -->
+
+          <path
+            d="M190 230V184
+               Q190 161 211 161
+               Q232 161 232 184V230"
+            fill="#03452B"
+            opacity=".55"/>
+
+          <path
+            d="M368 230V184
+               Q368 161 389 161
+               Q410 161 410 184V230"
+            fill="#03452B"
+            opacity=".55"/>
+
+          <!-- FOREGROUND -->
+
+          <path
+            d="M0 211
+               Q130 195 300 211
+               Q470 195 600 211
+               V230H0Z"
+            fill="url(#ground)"
+            opacity=".9"/>
+
+        </svg>
+
+      </div>
+
+      <!-- WELCOME MESSAGE -->
+
+      <h2 class="welcome-title">
+        A beautiful journey begins here.
+      </h2>
+
+      <p class="welcome-copy">
+        Grow in faith, deepen your knowledge,
+        strengthen your connection and discover
+        a community built around purpose.
+      </p>
+
+      <!-- GOOGLE AUTHENTICATION -->
+
+      <button class="google-button"
+              id="googleSignIn"
+              type="button">
+
+        <svg class="google-icon"
+             viewBox="0 0 48 48"
+             aria-hidden="true">
+
+          <path fill="#4285F4"
+            d="M43.6 24.5c0-1.5-.1-3-.4-4.5H24v8.5h11a9.5 9.5 0 0 1-4.1 6.2v5.5h6.7c3.9-3.6 6-9 6-15.7Z"/>
+
+          <path fill="#34A853"
+            d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.7-5.5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.7A20 20 0 0 0 24 44Z"/>
+
+          <path fill="#FBBC05"
+            d="M12.8 27.5a12 12 0 0 1 0-7v-5.7H5.9a20 20 0 0 0 0 18.4l6.9-5.7Z"/>
+
+          <path fill="#EA4335"
+            d="M24 12.3c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.3 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.7c1.6-4.7 6-8.2 11.2-8.2Z"/>
+
+        </svg>
+
+        Continue with Google
+
+      </button>
+
+      <p class="auth-note">
+        Secure sign-in with your Google account.
+      </p>
+
+      <!-- ORGANISATION CREDIT -->
+
+      <div class="powered">
+        An Islamic community experience
+        <strong>POWERED BY NYW IBA</strong>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      MUFAD © 2026. All rights reserved.
+    </footer>
+
+  </main>
+
+  <div class="toast"
+       id="message"
+       role="status"
+       aria-live="polite"></div>
+
+
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- MUFAD Supabase connection -->
+<script src="js/supabase.js"></script>
+
+<!-- MUFAD Google authentication -->
+<script src="js/auth.js"></script>

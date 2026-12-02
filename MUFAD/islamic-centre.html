@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075C35">
+  <meta name="description" content="MUFAD Islamic Centre: prayer times, Adhan, Qibla, Hijri calendar, duas and Tasbih.">
+  <title>Islamic Centre | MUFAD</title>
+  <link rel="stylesheet" href="css/islamic-centre.css">
+  <link rel="stylesheet" href="css/feature-directory.css">
+  <style>
+    .icon-heading{display:flex;align-items:center;gap:10px}
+    .icon-heading i{width:23px;height:23px;color:#117b48;stroke-width:1.8;flex:0 0 auto}
+    .tool-nav a{display:inline-flex;align-items:center;gap:7px}
+    .tool-nav a i{width:16px;height:16px;stroke-width:1.9}
+    .premium-symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#eaf4ed;color:#075c35}
+    .premium-symbol i{width:25px;height:25px;stroke-width:1.8}
+    .calendar-symbol i{width:34px;height:34px;stroke-width:1.6}
+    .extra-resource-grid a{position:relative;padding-left:48px}
+    .extra-resource-grid a i{position:absolute;left:15px;top:17px;width:22px;height:22px;color:#117b48;stroke-width:1.8}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="dashboard.html">
+    <span class="brand-mark">م</span>
+    <span><strong>MUFAD</strong><small>YOUR FAITH. YOUR GROWTH. YOUR COMMUNITY.</small></span>
+  </a>
+  <a class="back-link" href="dashboard.html">← Dashboard</a>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <span class="eyebrow">MUFAD · ISLAMIC CENTRE</span>
+    <h1>Make space for your worship.</h1>
+    <p>Prayer, remembrance and daily guidance in one place.</p>
+    <div class="hero-meta">
+      <span id="todayLabel">Today</span>
+      <span id="locationLabel">Choose your location for prayer times</span>
+    </div>
+  </section>
+
+  <nav class="tool-nav" aria-label="Islamic Centre tools">
+    <a href="#prayer" data-tab="prayer"><i data-lucide="clock-3" aria-hidden="true"></i>Prayer & Adhan</a>
+    <a href="#qibla" data-tab="qibla"><i data-lucide="compass" aria-hidden="true"></i>Qibla</a>
+    <a href="#calendar" data-tab="calendar"><i data-lucide="calendar-days" aria-hidden="true"></i>Hijri Calendar</a>
+    <a href="#duas" data-tab="duas"><i data-lucide="hand-heart" aria-hidden="true"></i>Duas & Adhkar</a>
+    <a href="#tasbih" data-tab="tasbih"><i data-lucide="circle-dot" aria-hidden="true"></i>Tasbih</a>
+  </nav>
+
+  <section class="tool-panel" id="prayer">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">DAILY WORSHIP</span>
+        <h2 class="icon-heading"><i data-lucide="clock-3" aria-hidden="true"></i>Prayer Times & Adhan</h2>
+        <p>Prayer times are calculated for your selected location.</p>
+      </div>
+      <span class="live-pill">LOCAL TIME</span>
+    </div>
+
+    <div class="location-card">
+      <div class="location-actions">
+        <button class="button primary" id="useLocation" type="button">Use my location</button>
+        <span class="small-muted">Location access is optional.</span>
+      </div>
+
+      <div class="city-search">
+        <label for="cityInput">Or search for a city</label>
+        <div class="search-row">
+          <input id="cityInput" type="search" value="Lagos" placeholder="Enter city name">
+          <button class="button secondary" id="searchCity" type="button">Find city</button>
+        </div>
+      </div>
+
+      <label class="method-field" for="calculationMethod">
+        Calculation method
+        <select id="calculationMethod">
+          <option value="3" selected>Muslim World League</option>
+          <option value="2">Islamic Society of North America</option>
+          <option value="4">Umm Al-Qura University, Makkah</option>
+          <option value="5">Egyptian General Authority</option>
+          <option value="1">University of Islamic Sciences, Karachi</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="prayer-summary">
+      <div>
+        <span class="eyebrow dark">NEXT PRAYER</span>
+        <strong id="nextPrayerName">—</strong>
+        <span id="nextPrayerCountdown">Select a location to load times.</span>
+      </div>
+      <div class="date-chip" id="prayerDate">—</div>
+    </div>
+
+    <div id="prayerTimes" class="prayer-grid">
+      <div class="empty-state">Prayer times will appear after you select a location.</div>
+    </div>
+
+    <div class="adhan-card">
+      <div>
+        <span class="eyebrow dark">AUDIO REMINDER</span>
+        <h3>Adhan playback</h3>
+        <p id="adhanStatus">Test the Adhan audio before enabling reminders on this page.</p>
+      </div>
+
+      <div class="adhan-actions">
+        <button class="button secondary" id="testAdhan" type="button">▶ Test Adhan</button>
+        <button class="button primary" id="enableAdhan" type="button" disabled>Enable page reminders</button>
+        <button class="button quiet" id="stopAdhan" type="button">Stop audio</button>
+      </div>
+
+      <audio id="adhanAudio" preload="none"
+        src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Muslim_calling_to_prayer.ogg"></audio>
+
+      <p class="audio-credit">
+        Audio: “Muslim calling to prayer” by Aishatu98, Wikimedia Commons, CC0 1.0.
+        <a href="https://commons.wikimedia.org/wiki/File:Muslim_calling_to_prayer.ogg"
+          target="_blank" rel="noopener">Source and licence</a>.
+      </p>
+
+      <p class="small-muted">
+        This general Adhan recording is used for the five prayer times; it does not include the additional Fajr-specific phrase. Reminders work only while this page remains open and your device allows it to run. Browsers may suspend timers in the background; this is not a guaranteed closed-app notification service.
+      </p>
+    </div>
+  </section>
+
+  <section class="tool-panel" id="qibla">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">DIRECTION OF PRAYER</span>
+        <h2 class="icon-heading"><i data-lucide="compass" aria-hidden="true"></i>Qibla Direction</h2>
+        <p>Point towards the Ka'bah in Makkah.</p>
+      </div>
+    </div>
+
+    <div class="qibla-layout">
+      <div class="compass-wrap">
+        <div class="compass" id="compass">
+          <span class="compass-n">N</span>
+          <span class="compass-e">E</span>
+          <span class="compass-s">S</span>
+          <span class="compass-w">W</span>
+          <div class="compass-needle" id="compassNeedle"><span>▲</span></div>
+          <div class="compass-centre">م</div>
+        </div>
+      </div>
+
+      <div class="qibla-info">
+        <span class="eyebrow dark">BEARING FROM TRUE NORTH</span>
+        <strong id="qiblaBearing">—°</strong>
+        <p id="qiblaMessage">Allow location access to calculate your Qibla direction.</p>
+        <button class="button primary" id="qiblaLocation" type="button">Find my Qibla</button>
+        <button class="button secondary" id="enableCompass" type="button">Enable device compass</button>
+        <p class="small-muted" id="compassStatus">If your device has no compass sensor, use the bearing and a physical compass.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-panel" id="calendar">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">ISLAMIC DATES</span>
+        <h2 class="icon-heading"><i data-lucide="calendar-days" aria-hidden="true"></i>Hijri Calendar</h2>
+        <p>Keep track of the Islamic date and important occasions.</p>
+      </div>
+    </div>
+
+    <div class="calendar-feature">
+      <div>
+        <span class="eyebrow dark">TODAY'S HIJRI DATE</span>
+        <strong id="hijriDate">Loading…</strong>
+        <p id="gregorianDate">—</p>
+      </div>
+      <div class="calendar-symbol"><i data-lucide="moon" aria-hidden="true"></i></div>
+    </div>
+
+    <h3 class="subheading">Important Islamic occasions</h3>
+    <div id="islamicOccasions" class="occasion-grid">
+      <div class="empty-state">Loading calendar information…</div>
+    </div>
+
+    <p class="small-muted">
+      Islamic dates can differ by a day depending on local moon sighting and the calendar authority followed.
+    </p>
+  </section>
+
+  <section class="tool-panel" id="duas">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">REMEMBRANCE & SUPPLICATION</span>
+        <h2 class="icon-heading"><i data-lucide="hand-heart" aria-hidden="true"></i>Duas & Adhkar</h2>
+        <p>A selection of Qur'anic supplications and authentic daily remembrance.</p>
+      </div>
+    </div>
+
+    <div class="dua-filters" role="group" aria-label="Filter supplications">
+      <button class="filter-button active" data-filter="all" type="button">All</button>
+      <button class="filter-button" data-filter="quran" type="button">Qur'anic duas</button>
+      <button class="filter-button" data-filter="dhikr" type="button">Daily adhkar</button>
+    </div>
+
+    <div id="duaList" class="dua-list"></div>
+  </section>
+
+  <section class="tool-panel" id="tasbih">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">DAILY REMEMBRANCE</span>
+        <h2 class="icon-heading"><i data-lucide="circle-dot" aria-hidden="true"></i>Tasbih Counter</h2>
+        <p>Keep count of your dhikr and save your progress on this device.</p>
+      </div>
+    </div>
+
+    <div class="tasbih-card">
+      <label for="dhikrChoice">Choose your dhikr</label>
+      <select id="dhikrChoice">
+        <option value="SubhanAllah">سُبْحَانَ اللَّهِ — SubhanAllah</option>
+        <option value="Alhamdulillah">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+        <option value="AllahuAkbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+        <option value="Astaghfirullah">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah</option>
+        <option value="SubhanAllahiWaBihamdihi">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
+        <option value="LaIlahaIllallah">لَا إِلَٰهَ إِلَّا اللَّهُ</option>
+      </select>
+
+      <div class="target-row">
+        <label for="tasbihTarget">Target</label>
+        <select id="tasbihTarget">
+          <option value="33">33</option>
+          <option value="100" selected>100</option>
+          <option value="custom">Custom</option>
+        </select>
+        <input id="customTarget" type="number" min="1" max="100000" value="100" hidden>
+      </div>
+
+      <div class="counter-display">
+        <span id="tasbihCount">0</span>
+        <small>COUNT</small>
+      </div>
+
+      <div class="tasbih-progress">
+        <div id="tasbihProgressBar"></div>
+      </div>
+
+      <p id="tasbihProgressText">0 of 100</p>
+
+      <div class="counter-actions">
+        <button class="button secondary" id="resetTasbih" type="button">Reset</button>
+        <button class="count-button" id="countTasbih" type="button" aria-label="Increase Tasbih count">TAP TO COUNT</button>
+        <button class="button secondary" id="undoTasbih" type="button">Undo</button>
+      </div>
+
+      <p class="small-muted" id="tasbihSaved">Progress is saved on this device for your signed-in account.</p>
+    </div>
+  </section>
+
+
+
+  <section class="tool-panel extra-resources">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">MORE MUFAD RESOURCES</span>
+        <h2>Explore more Islamic features</h2>
+        <p>The original NYW IBA standalone tools remain available here.</p>
+      </div>
+    </div>
+    <div class="extra-resource-grid">
+      <a href="99-names.html"><i data-lucide="sparkles" aria-hidden="true"></i><strong>99 Names of Allah</strong><span>Explore the beautiful names and meanings.</span></a>
+      <a href="islamic-learning.html"><i data-lucide="book-open-check" aria-hidden="true"></i><strong>Islamic Learning</strong><span>Continue learning through the existing lessons.</span></a>
+      <a href="islamic-calendar.html"><i data-lucide="calendar-days" aria-hidden="true"></i><strong>Islamic Calendar</strong><span>Open the detailed Islamic calendar.</span></a>
+      <a href="ramadan.html"><i data-lucide="moon" aria-hidden="true"></i><strong>Ramadan Companion</strong><span>Use the Ramadan planner and tracker.</span></a>
+      <a href="zakat.html"><i data-lucide="calculator" aria-hidden="true"></i><strong>Zakat Calculator</strong><span>Calculate your Zakat with the existing calculator.</span></a>
+      <a href="duas-adhkar.html"><i data-lucide="hand-heart" aria-hidden="true"></i><strong>Duas & Adhkar Library</strong><span>Open the full standalone remembrance library.</span></a>
+      <a href="qibla.html"><i data-lucide="compass" aria-hidden="true"></i><strong>Standalone Qibla Compass</strong><span>Open the original Qibla direction tool.</span></a>
+      <a href="tasbih.html"><i data-lucide="circle-dot" aria-hidden="true"></i><strong>Standalone Tasbih</strong><span>Open the original Tasbih counter.</span></a>
+      <a href="solat-times.html"><i data-lucide="clock-3" aria-hidden="true"></i><strong>Detailed Solat & Adhan</strong><span>Open the standalone prayer-time and Adhan settings page.</span></a>
+      <a href="nasheed.html"><i data-lucide="music-2" aria-hidden="true"></i><strong>Nasheed Centre</strong><span>Access the existing reviewed Nasheed Centre.</span></a>
+      <a href="audio-library.html"><i data-lucide="headphones" aria-hidden="true"></i><strong>Audio Library</strong><span>Open the existing Islamic audio library.</span></a>
+      <a href="attendance.html"><i data-lucide="clipboard-check" aria-hidden="true"></i><strong>Attendance</strong><span>Record attendance for MUFAD programmes.</span></a>
+      <a href="general-chat.html"><i data-lucide="messages-square" aria-hidden="true"></i><strong>General Chat</strong><span>Connect with the wider MUFAD community.</span></a>
+    </div>
+  </section>
+
+
+
+  <p id="centreMessage" class="centre-message" role="status" aria-live="polite"></p>
+</main>
+
+<footer class="footer">
+  MUFAD — Your Faith. Your Growth. Your Community.
+  <span>Powered by NYW IBA</span>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>if (window.lucide) window.lucide.createIcons();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/islamic-centre.js"></script>
+</body>
+</html>

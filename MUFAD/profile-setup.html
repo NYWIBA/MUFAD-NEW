@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+
+    <title>Complete Your Profile | NASFAT Youth Network</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+    <style>
+        .avatar-selection {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .avatar-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .avatar-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .avatar-option-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 12px;
+            border: 2px solid #e1e8e3;
+            border-radius: 18px;
+            background: #ffffff;
+            transition: .25s ease;
+        }
+
+        .avatar-option input:checked + .avatar-option-content {
+            border-color: #168B4B;
+            background: #effaf3;
+            box-shadow: 0 5px 20px rgba(22,139,75,.12);
+        }
+
+        .avatar-option input:focus-visible + .avatar-option-content {
+            outline: 3px solid #1265B7;
+            outline-offset: 3px;
+        }
+
+        .generated-avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #e8f5ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .generated-avatar svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .avatar-option strong {
+            color: #075C35;
+            font-size: 15px;
+        }
+
+        .avatar-description {
+            color: #68766d;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .avatar-preview-area {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 15px;
+            background: #f3f8f4;
+        }
+
+        .avatar-preview-area .generated-avatar {
+            width: 76px;
+            height: 76px;
+            flex-shrink: 0;
+        }
+
+        .avatar-preview-text strong {
+            display: block;
+            color: #075C35;
+            margin-bottom: 5px;
+        }
+
+        .avatar-preview-text small {
+            color: #68766d;
+        }
+
+        @media(max-width: 420px) {
+            .avatar-selection {
+                gap: 10px;
+            }
+
+            .avatar-option-content {
+                padding: 14px 7px;
+            }
+
+            .generated-avatar {
+                width: 88px;
+                height: 88px;
+            }
+        }
+    </style>
+</head>
+
+<body class="profile-page">
+
+    <div class="background-effects">
+        <span class="orb orb-one"></span>
+        <span class="orb orb-two"></span>
+        <span class="orb orb-three"></span>
+    </div>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">N</span>
+            <span>NASFAT <b>YOUTH NETWORK</b></span>
+        </a>
+
+        <span class="profile-status">PROFILE REGISTRATION</span>
+    </header>
+
+    <main class="profile-main">
+
+        <section class="profile-card">
+
+            <div class="profile-heading">
+
+                <span class="auth-tag">
+                    ✦ WELCOME TO NASFAT YOUTH NETWORK ✦
+                </span>
+
+                <h1 id="profilePageTitle">
+                    Complete Your <span>Profile</span>
+                </h1>
+
+                <p>
+                    Tell us about yourself and connect with your
+                    Youth Wing community through faith, knowledge
+                    and meaningful relationships.
+                </p>
+
+            </div>
+
+            <form id="memberProfileForm">
+
+                <!-- GENERATED AVATAR -->
+
+                <div class="form-section">
+
+                    <h2>Choose Your Avatar</h2>
+
+                    <p>
+                        Select a modest illustrated avatar for your
+                        account. No personal photographs are required.
+                    </p>
+
+                    <div class="avatar-selection">
+
+                        <label class="avatar-option">
+
+                            <input
+                                type="radio"
+                                name="avatarStyle"
+                                id="maleAvatar"
+                                value="male"
+                                required
+                            >
+
+                            <span class="avatar-option-content">
+
+                                <span class="generated-avatar">
+
+                                    <svg viewBox="0 0 120 120"
+                                         role="img"
+                                         aria-label="Modest male avatar">
+
+                                        <circle cx="60" cy="60" r="60"
+                                                fill="#DCEFE3"/>
+
+                                        <path d="M18 120 Q22 83 60 82
+                                                 Q98 83 102 120"
+                                              fill="#075C35"/>
+
+                                        <path d="M37 51 Q36 22 60 22
+                                                 Q84 22 83 51
+                                                 L78 70 Q60 91 42 70Z"
+                                              fill="#8A563B"/>
+
+                                        <path d="M34 39 Q33 12 60 12
+                                                 Q87 12 86 39
+                                                 Q74 30 60 30
+                                                 Q46 30 34 39Z"
+                                              fill="#FFFFFF"/>
+
+                                        <path d="M39 54 Q60 66 81 54
+                                                 L78 70 Q60 87 42 70Z"
+                                              fill="#8A563B"/>
+
+                                        <path d="M42 88 L60 105
+                                                 L78 88 L88 120
+                                                 H32Z"
+                                              fill="#FFFFFF"/>
+
+                                        <path d="M52 58 Q60 62 68 58"
+                                              stroke="#603D30"
+                                              stroke-width="2"
+                                              fill="none"
+                                              stroke-linecap="round"/>
+
+                                    </svg>
+
+                                </span>
+
+                                <strong>Male Avatar</strong>
+
+                                <span class="avatar-description">
+                                    Modest illustrated style
+                                </span>
+
+                            </span>
+
+                        </label>
+
+                        <label class="avatar-option">
+
+                            <input
+                                type="radio"
+                                name="avatarStyle"
+                                id="femaleAvatar"
+                                value="female"
+                                required
+                            >
+
+                            <span class="avatar-option-content">
+
+                                <span class="generated-avatar">
+
+                                    <svg viewBox="0 0 120 120"
+                                         role="img"
+                                         aria-label="Modest female avatar">
+
+                                        <circle cx="60" cy="60" r="60"
+                                                fill="#E8E5F5"/>
+
+                                        <path d="M18 120 Q22 83 60 82
+                                                 Q98 83 102 120"
+                                              fill="#075C35"/>
+
+                                        <path d="M25 68 Q20 15 60 12
+                                                 Q100 15 95 68
+                                                 L103 120 H17Z"
+                                              fill="#168B4B"/>
+
+                                        <path d="M38 50 Q38 28 60 28
+                                                 Q82 28 82 50
+                                                 L77 72 Q60 86 43 72Z"
+                                              fill="#A86F53"/>
+
+                                        <path d="M34 48 Q30 16 60 16
+                                                 Q90 16 86 48
+                                                 L82 79 Q60 100 38 79Z"
+                                              fill="#FFFFFF"/>
+
+                                        <path d="M42 54 Q60 65 78 54
+                                                 L77 72 Q60 88 43 72Z"
+                                              fill="#A86F53"/>
+
+                                        <path d="M38 79 Q60 94 82 79
+                                                 L99 120 H21Z"
+                                              fill="#075C35"/>
+
+                                        <path d="M52 58 Q60 62 68 58"
+                                              stroke="#704A3A"
+                                              stroke-width="2"
+                                              fill="none"
+                                              stroke-linecap="round"/>
+
+                                    </svg>
+
+                                </span>
+
+                                <strong>Female Avatar</strong>
+
+                                <span class="avatar-description">
+                                    Modest hijab illustration
+                                </span>
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <div class="avatar-preview-area">
+
+                        <div class="generated-avatar"
+                             id="avatarPreview">
+
+                            <svg viewBox="0 0 120 120"
+                                 role="img"
+                                 aria-label="Default avatar preview">
+
+                                <circle cx="60" cy="60" r="60"
+                                        fill="#E8F5EC"/>
+
+                                <circle cx="60" cy="45" r="23"
+                                        fill="#168B4B"/>
+
+                                <path d="M15 120 Q20 78 60 78
+                                         Q100 78 105 120"
+                                      fill="#075C35"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="avatar-preview-text">
+
+                            <strong id="avatarPreviewName">
+                                Your selected avatar
+                            </strong>
+
+                            <small>
+                                Your avatar will represent you
+                                throughout the application.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="form-section">
+
+                    <h2>01. Personal Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+
+                            <label for="fullName">Full Name *</label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="full_name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="phone">Phone Number *</label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="e.g. 08012345678"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="dateOfBirth">
+                                Date of Birth *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="dateOfBirth"
+                                required
+                            >
+
+                            <small>Your date of birth is private.</small>
+
+                        </div>
+
+                    </div>
+
+                    <label class="age-visibility">
+
+                        <input type="checkbox" id="showAge">
+
+                        <span>
+                            Allow my age to appear in the member directory.
+                        </span>
+
+                    </label>
+
+                    <p class="privacy-note">
+                        Other members will not see your actual date of birth.
+                    </p>
+
+                </div>
+
+                <!-- EDUCATION AND CAREER -->
+
+                <div class="form-section">
+
+                    <h2>02. Education and Career</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="education">
+                                Educational Level *
+                            </label>
+
+                            <select id="education" required>
+
+                                <option value="">Select your level</option>
+                                <option value="Secondary School">Secondary School</option>
+                                <option value="OND">OND</option>
+                                <option value="NCE">NCE</option>
+                                <option value="Undergraduate">Undergraduate</option>
+                                <option value="HND">HND</option>
+                                <option value="Graduate">Graduate</option>
+                                <option value="Postgraduate">Postgraduate</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="institution">Institution *</label>
+
+                            <input
+                                type="text"
+                                id="institution"
+                                placeholder="School or institution"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label for="profession">
+                                Profession / Occupation *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profession"
+                                placeholder="What do you do?"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group full-width">
+
+                            <label for="skills">
+                                Skills and Talents *
+                            </label>
+
+                            <textarea
+                                id="skills"
+                                rows="3"
+                                placeholder="List your skills, talents and abilities"
+                                required
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- LOCATION -->
+
+                <div class="form-section">
+
+                    <h2>03. Location</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="state">State *</label>
+
+                            <input
+                                type="text"
+                                id="state"
+                                placeholder="Your current state"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="city">City / Town *</label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                placeholder="Your current city or town"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTRIBUTION -->
+
+                <div class="form-section">
+
+                    <h2>04. Your Contribution</h2>
+
+                    <div class="form-group">
+
+                        <label for="contribution">
+                            How can you contribute to your Youth Wing? *
+                        </label>
+
+                        <textarea
+                            id="contribution"
+                            rows="5"
+                            placeholder="Tell us how your skills, experience or ideas can help your Youth Wing grow..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-message" id="profileMessage"></div>
+
+                <button
+                    type="submit"
+                    class="profile-submit"
+                    id="saveProfileButton"
+                >
+                    Save My Profile & Continue →
+                </button>
+
+                <p class="form-footer-note">
+                    All required fields must be completed before
+                    accessing your member dashboard.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            NASFAT YOUTH NETWORK. All rights reserved.
+        </p>
+
+        <p class="developer">
+            Designed by <strong>Akanni The Tech Guy</strong>
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+
+.qibla-header {
+    min-height: 75px;
+    padding: 14px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #075b36;
+    color: #fff;
+}
+
+.qibla-header a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link span {
+    margin-right: 5px;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-mark {
+    font-size: 28px;
+    color: #e8c66a;
+}
+
+.header-brand strong,
+.header-brand small {
+    display: block;
+}
+
+.header-brand small {
+    opacity: .8;
+    margin-top: 3px;
+}
+
+.qibla-main {
+    width: min(100% - 30px, 760px);
+    margin: 28px auto 45px;
+}
+
+.qibla-hero {
+    text-align: center;
+    padding: 35px 20px 28px;
+    background: linear-gradient(135deg, #075b36, #0c8050);
+    border-radius: 22px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-label,
+.section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-label {
+    color: #f1d88e;
+}
+
+.qibla-hero h1 {
+    font-size: clamp(28px, 6vw, 42px);
+    margin: 13px 0 10px;
+}
+
+.qibla-hero p {
+    max-width: 440px;
+    margin: auto;
+    line-height: 1.7;
+    opacity: .9;
+}
+
+.arabic-text {
+    margin-top: 18px;
+    font-size: 34px;
+    color: #f1d88e;
+}
+
+.location-card,
+.compass-card,
+.qibla-instructions,
+.qibla-note {
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #202820);
+    border: 1px solid var(--border-color, #e7ece8);
+    border-radius: 20px;
+    padding: 22px;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .045);
+}
+
+.location-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.location-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: #e8f5ed;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.location-info {
+    min-width: 0;
+}
+
+.location-info h2 {
+    font-size: 17px;
+    margin: 7px 0 4px;
+    overflow-wrap: anywhere;
+}
+
+.location-info p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted-color, #758078);
+    line-height: 1.5;
+}
+
+.section-label {
+    color: #16834d;
+}
+
+.compass-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.live-indicator {
+    font-size: 10px;
+    font-weight: 800;
+    color: #16834d;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.live-indicator span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1ca765;
+}
+
+.compass-container {
+    display: grid;
+    place-items: center;
+    padding: 30px 0;
+}
+
+.compass {
+    width: min(75vw, 310px);
+    aspect-ratio: 1;
+    border: 8px solid #e6eee8;
+    border-radius: 50%;
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            #0c6840 0deg 1deg,
+            transparent 1deg 10deg
+        ),
+        radial-gradient(circle, #fff 0 61%, #f1f7f2 62% 100%);
+    position: relative;
+    box-shadow:
+        0 0 0 5px #f6f8f6,
+        0 12px 30px rgba(0, 0, 0, .08);
+    transition: transform .2s ease;
+}
+
+.compass-inner {
+    position: absolute;
+    inset: 15%;
+    border: 1px solid #dce8df;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .86);
+}
+
+.compass-degree {
+    position: absolute;
+    z-index: 2;
+    font-size: 15px;
+    font-weight: 900;
+    color: #075b36;
+}
+
+.degree-n {
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.degree-e {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.degree-s {
+    bottom: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.degree-w {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.compass-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.compass-center span {
+    color: #c69a32;
+    font-size: 34px;
+}
+
+.qibla-arrow {
+    position: absolute;
+    width: 36px;
+    height: 70%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    transform-origin: center;
+    z-index: 3;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.arrow-head {
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-bottom: 29px solid #d5a52f;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .2));
+}
+
+.arrow-shaft {
+    width: 7px;
+    height: 48%;
+    background: #d5a52f;
+}
+
+.arrow-tail {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #075b36;
+    border: 3px solid #fff;
+    margin-top: -2px;
+}
+
+.direction-reading {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color, #e7ece8);
+}
+
+.direction-reading h2 {
+    font-size: 30px;
+    margin: 9px 0 4px;
+    color: #075b36;
+}
+
+.direction-reading h2 small {
+    font-size: 17px;
+}
+
+.direction-reading p {
+    font-size: 12px;
+    color: var(--muted-color, #758078);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.direction-divider {
+    height: 65px;
+    background: var(--border-color, #e7ece8);
+}
+
+.compass-message {
+    background: #edf7f0;
+    color: #17623c;
+    padding: 13px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.qibla-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.qibla-actions button {
+    min-height: 52px;
+    border: 0;
+    border-radius: 13px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.primary-button {
+    background: #075b36;
+    color: #fff;
+}
+
+.secondary-button {
+    background: #e8f3ec;
+    color: #075b36;
+}
+
+.qibla-actions button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.qibla-instructions h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.instruction-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color, #e7ece8);
+}
+
+.instruction-item:last-child {
+    border-bottom: 0;
+}
+
+.instruction-item > span {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #e8f5ed;
+    color: #075b36;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.instruction-item h3 {
+    margin: 2px 0 6px;
+    font-size: 15px;
+}
+
+.instruction-item p,
+.qibla-note p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted-color, #758078);
+}
+
+.qibla-note {
+    border-left: 4px solid #d5a52f;
+}
+
+.qibla-note h3 {
+    margin: 0 0 9px;
+    font-size: 16px;
+}
+
+.qibla-footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted-color, #758078);
+}
+
+.qibla-footer p {
+    color: #075b36;
+    font-weight: 700;
+}
+
+.qibla-footer small {
+    font-size: 11px;
+}
+
+@media (max-width: 520px) {
+    .qibla-header {
+        padding: 13px 15px;
+    }
+
+    .qibla-header a {
+        font-size: 12px;
+    }
+
+    .qibla-main {
+        width: calc(100% - 22px);
+        margin-top: 15px;
+    }
+
+    .qibla-hero {
+        padding: 30px 17px 25px;
+    }
+
+    .location-card,
+    .compass-card,
+    .qibla-instructions,
+    .qibla-note {
+        padding: 17px;
+    }
+
+    .qibla-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .direction-reading {
+        gap: 9px;
+    }
+
+    .direction-reading h2 {
+        font-size: 25px;
+    }
+
+    .direction-reading .section-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}

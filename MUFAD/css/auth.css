@@ -1,0 +1,605 @@
+
+/* =====================================
+   NYW IBA — PREMIUM AUTHENTICATION
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(22,139,75,.09), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(18,101,183,.07), transparent 30%),
+        #f5f8f6;
+    color: #111827;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.auth-page * {
+    box-sizing: border-box;
+}
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orb {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .35;
+}
+
+.orb-one {
+    width: 220px;
+    height: 220px;
+    background: #c9ead6;
+    top: -100px;
+    left: -80px;
+}
+
+.orb-two {
+    width: 180px;
+    height: 180px;
+    background: #d9e9f7;
+    right: -80px;
+    bottom: 12%;
+}
+
+.orb-three {
+    width: 90px;
+    height: 90px;
+    background: #d5eddf;
+    right: 15%;
+    top: 15%;
+}
+
+/* HEADER */
+
+.auth-page .topbar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.auth-page .brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #075C35;
+    color: white;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.auth-page .top-link {
+    color: #075C35;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 11px 17px;
+    border: 1px solid #cfe5d6;
+    border-radius: 9px;
+    background: rgba(255,255,255,.8);
+}
+
+/* MAIN LAYOUT */
+
+.auth-main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 18px 45px;
+}
+
+/* LOGIN CARD */
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 34px 32px 30px;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #e5ece7;
+    border-radius: 20px;
+    box-shadow: 0 18px 55px rgba(17, 65, 38, .09);
+    text-align: center;
+    animation: authAppear .65s ease both;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LOGO */
+
+.auth-logo {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+}
+
+.auth-logo-inner {
+    width: 86px;
+    height: 86px;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: white;
+    padding: 7px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.auth-logo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* ANIMATED RINGS */
+
+.auth-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    transform-origin: center;
+    animation: authRotate linear infinite;
+}
+
+.ring-a {
+    inset: 0;
+    border: 2px solid transparent;
+    border-top: 2px solid #168B4B;
+    border-right: 2px solid #168B4B;
+    animation-duration: 8s;
+}
+
+.ring-b {
+    inset: 7px;
+    border: 2px solid transparent;
+    border-bottom: 2px solid #1265B7;
+    border-left: 2px solid #1265B7;
+    animation-duration: 10s;
+    animation-direction: reverse;
+}
+
+.ring-c {
+    inset: 15px;
+    border: 1px dashed rgba(22,139,75,.45);
+    animation-duration: 15s;
+}
+
+@keyframes authRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TEXT */
+
+.auth-tag {
+    display: inline-block;
+    color: #168B4B;
+    background: #edf7f0;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin-bottom: 13px;
+}
+
+.auth-card h1 {
+    margin: 0;
+    color: #111827;
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.auth-card h1 span {
+    color: #168B4B;
+}
+
+.auth-description {
+    max-width: 315px;
+    margin: 13px auto 25px;
+    color: #68756d;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* GOOGLE BUTTON */
+
+.google-button {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid #dce5df;
+    border-radius: 11px;
+    background: #fff;
+    color: #202a23;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.google-button:hover {
+    border-color: #168B4B;
+    background: #f7fbf8;
+    box-shadow: 0 6px 18px rgba(22,139,75,.09);
+    transform: translateY(-2px);
+}
+
+.google-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.google-icon {
+    font-size: 21px;
+    font-weight: 800;
+    color: #4285F4;
+}
+
+.google-arrow {
+    margin-left: auto;
+    color: #168B4B;
+    font-size: 20px;
+}
+
+/* SECURITY NOTE */
+
+.auth-note {
+    margin-top: 17px;
+    color: #78857d;
+    font-size: 11px;
+}
+
+.auth-note span {
+    color: #168B4B;
+    margin-right: 5px;
+}
+
+/* DIVIDER */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0 20px;
+}
+
+.auth-divider span {
+    flex: 1;
+    height: 1px;
+    background: #e8eee9;
+}
+
+.auth-divider small {
+    color: #929d95;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* REGISTER LINK */
+
+.auth-switch {
+    margin: 0;
+    color: #6b766e;
+    font-size: 12px;
+}
+
+.auth-switch a {
+    color: #168B4B;
+    font-weight: 800;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+.auth-page footer {
+    position: relative;
+    z-index: 1;
+    padding: 16px 20px 22px;
+    text-align: center;
+    color: #859088;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.auth-page footer p {
+    margin: 3px 0;
+}
+
+.auth-page footer .developer {
+    color: #68756d;
+}
+
+.auth-page footer strong {
+    color: #075C35;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .auth-page .topbar {
+        padding: 15px 17px;
+    }
+
+    .auth-page .brand {
+        font-size: 17px;
+    }
+
+    .auth-page .brand-mark {
+        width: 34px;
+        height: 34px;
+    }
+
+    .auth-page .top-link {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .auth-main {
+        padding: 18px 15px 30px;
+    }
+
+    .auth-card {
+        max-width: 390px;
+        padding: 29px 22px 26px;
+        border-radius: 17px;
+    }
+
+    .auth-logo {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 19px;
+    }
+
+    .auth-logo-inner {
+        width: 77px;
+        height: 77px;
+    }
+
+    .auth-card h1 {
+        font-size: 26px;
+    }
+
+    .auth-description {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-ring,
+    .auth-card {
+        animation: none !important;
+    }
+
+    .google-button {
+        transition: none;
+    }
+}
+
+/* =========================================
+   NYW IBA — AUTH CALLBACK SCREEN FIX
+========================================= */
+
+/* Background */
+
+.auth-page .auth-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Main container */
+
+.auth-page .auth-container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+/* Signing-in card */
+
+.auth-page .auth-container .auth-card {
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+    padding: 35px 25px;
+    margin: auto;
+    background: rgba(255, 255, 255, .97);
+    border: 1px solid #e5ece7;
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(17, 65, 38, .10);
+    text-align: center;
+}
+
+/* Logo container */
+
+.auth-page .auth-container .auth-logo {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    max-width: 112px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Actual logo image */
+
+.auth-page .auth-container .auth-logo > img {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 76px !important;
+    height: 76px !important;
+    max-width: 76px !important;
+    max-height: 76px !important;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 5px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+}
+
+/* Animated rings */
+
+.auth-page .auth-container .auth-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Heading */
+
+.auth-page .auth-container .auth-card h1 {
+    margin: 0 0 12px;
+    color: #075C35;
+    font-size: 27px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+/* Loading message */
+
+.auth-page .auth-container #callbackMessage {
+    max-width: 320px;
+    margin: 0 auto 23px;
+    color: #68756d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Loading spinner */
+
+.auth-page .auth-container .loading-spinner {
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 23px;
+    border: 3px solid #e1eee5;
+    border-top: 3px solid #168B4B;
+    border-right: 3px solid #1265B7;
+    border-radius: 50%;
+    animation: callbackSpin .9s linear infinite;
+}
+
+@keyframes callbackSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Developer credit */
+
+.auth-page .auth-container .developer-credit {
+    margin: 0;
+    color: #829087;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    .auth-page .auth-container {
+        padding: 20px 14px;
+    }
+
+    .auth-page .auth-container .auth-card {
+        max-width: 390px;
+        padding: 30px 20px;
+        border-radius: 19px;
+    }
+
+    .auth-page .auth-container .auth-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .auth-page .auth-container .auth-logo > img {
+        width: 68px !important;
+        height: 68px !important;
+        max-width: 68px !important;
+        max-height: 68px !important;
+    }
+
+    .auth-page .auth-container .auth-card h1 {
+        font-size: 24px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .auth-container .auth-ring,
+    .auth-page .auth-container .loading-spinner {
+        animation: none !important;
+    }
+}

@@ -1,0 +1,580 @@
+
+/* =====================================================
+   NYW IBA — RAMADAN COMPANION
+   ===================================================== */
+
+.ramadan-main {
+    width: min(100% - 30px, 1050px);
+    margin: 0 auto;
+    padding: 25px 0 55px;
+}
+
+.ramadan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px max(20px, calc((100% - 1050px) / 2));
+    background: #075b36;
+    color: #fff;
+}
+
+.ramadan-header .back-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.ramadan-header .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ramadan-header .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    font-size: 1.4rem;
+}
+
+.ramadan-header .header-brand strong,
+.ramadan-header .header-brand small {
+    display: block;
+}
+
+.ramadan-header .header-brand strong {
+    font-size: 0.95rem;
+}
+
+.ramadan-header .header-brand small {
+    margin-top: 3px;
+    color: #d8eadf;
+    font-size: 0.75rem;
+}
+
+.ramadan-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 42px 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #064c2d, #087446);
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(4, 75, 42, .16);
+}
+
+.ramadan-hero::before,
+.ramadan-hero::after {
+    position: absolute;
+    color: rgba(255,255,255,.07);
+    font-size: 120px;
+    pointer-events: none;
+}
+
+.ramadan-hero::before {
+    content: "☪";
+    top: -25px;
+    left: -15px;
+}
+
+.ramadan-hero::after {
+    content: "✦";
+    right: 10px;
+    bottom: -40px;
+}
+
+.hero-label,
+.section-label {
+    display: block;
+    color: #c59b43;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.ramadan-hero h1 {
+    position: relative;
+    z-index: 1;
+    margin: 14px 0;
+    font-size: clamp(2rem, 7vw, 3.3rem);
+    color: #fff;
+}
+
+.ramadan-hero > p {
+    position: relative;
+    z-index: 1;
+    max-width: 580px;
+    margin: 0 auto;
+    color: #e4f1e9;
+    line-height: 1.8;
+}
+
+.ramadan-arabic {
+    position: relative;
+    z-index: 1;
+    margin: 28px 0 10px;
+    color: #f5d58c;
+    font-family: "Times New Roman", serif;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    line-height: 2;
+}
+
+.ramadan-hero .verse-reference {
+    color: #f5d58c;
+    font-size: .8rem;
+}
+
+.countdown-card {
+    position: relative;
+    z-index: 1;
+    max-width: 590px;
+    margin: 30px auto 0;
+    padding: 23px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 17px;
+    background: rgba(255,255,255,.09);
+    backdrop-filter: blur(5px);
+}
+
+.countdown-card h2 {
+    margin: 12px 0 20px;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.countdown-display {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.countdown-display > div {
+    padding: 13px 5px;
+    border-radius: 12px;
+    background: rgba(0,0,0,.17);
+}
+
+.countdown-display strong,
+.countdown-display small {
+    display: block;
+}
+
+.countdown-display strong {
+    color: #f5d58c;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+}
+
+.countdown-display small {
+    margin-top: 5px;
+    color: #e5eee8;
+    font-size: .7rem;
+}
+
+#ramadanDateNote {
+    margin-top: 18px;
+    color: #e2eee6;
+    font-size: .76rem;
+    line-height: 1.6;
+}
+
+.ramadan-location,
+.ramadan-timetable,
+.fasting-tracker,
+.daily-deeds,
+.ramadan-goals {
+    margin-top: 28px;
+    padding: 25px;
+    border: 1px solid #e5ece7;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(0,0,0,.035);
+}
+
+.section-heading {
+    margin-bottom: 15px;
+}
+
+.section-heading h2,
+.target-card h2,
+.tasbih-settings h2 {
+    margin: 8px 0;
+    color: #174c31;
+    font-size: 1.3rem;
+}
+
+.ramadan-location > p,
+.daily-deeds > p,
+.ramadan-goals > p {
+    color: #68766d;
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.location-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.location-controls input,
+.goal-input-area input,
+.fasting-controls select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce6df;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfdfb;
+    color: #263c2e;
+    font: inherit;
+    font-size: .88rem;
+}
+
+.location-controls input:focus,
+.goal-input-area input:focus,
+.fasting-controls select:focus {
+    border-color: #087446;
+    box-shadow: 0 0 0 3px rgba(8,116,70,.1);
+}
+
+.location-controls button,
+.goal-input-area button,
+.fasting-controls button {
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 10px;
+    background: #075b36;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#ramadanLocationStatus {
+    margin-top: 12px;
+    font-size: .82rem;
+    color: #64756a;
+}
+
+.fasting-times {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.fasting-time-card {
+    padding: 22px 15px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.suhoor-card {
+    background: #edf3fa;
+}
+
+.iftar-card {
+    background: #fff5e5;
+}
+
+.fasting-time-card > span {
+    display: block;
+    font-size: 1.8rem;
+}
+
+.fasting-time-card small,
+.fasting-time-card strong,
+.fasting-time-card p {
+    display: block;
+}
+
+.fasting-time-card small {
+    margin: 10px 0;
+    color: #68766d;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.fasting-time-card strong {
+    color: #075b36;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.fasting-time-card p {
+    margin: 8px 0 0;
+    color: #6d786f;
+    font-size: .78rem;
+}
+
+#timetableDate {
+    margin-top: 17px;
+    color: #64756a;
+    font-size: .8rem;
+    text-align: center;
+}
+
+.fasting-progress-card {
+    padding: 18px;
+    border-radius: 13px;
+    background: #f2f8f4;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #405b49;
+    font-size: .85rem;
+}
+
+.progress-label strong {
+    color: #075b36;
+}
+
+.progress-track {
+    height: 10px;
+    overflow: hidden;
+    margin-top: 13px;
+    border-radius: 20px;
+    background: #dce9df;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #087446, #c59b43);
+    transition: width .3s ease;
+}
+
+#fastingProgressMessage {
+    margin: 12px 0 0;
+    color: #68766d;
+    font-size: .8rem;
+}
+
+.fasting-controls {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.fasting-controls label {
+    color: #405b49;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+#fastingStatus {
+    min-height: 18px;
+    color: #075b36;
+    font-size: .82rem;
+}
+
+.deeds-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.deed-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid #e5ece7;
+    border-radius: 11px;
+    background: #fcfdfc;
+    color: #405348;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.deed-item:has(input:checked) {
+    border-color: #a6d3b5;
+    background: #f0f8f2;
+}
+
+.deed-item input {
+    width: 19px;
+    height: 19px;
+    accent-color: #087446;
+}
+
+.deeds-progress {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f1f7f3;
+    color: #64756a;
+    font-size: .82rem;
+}
+
+.deeds-progress strong {
+    color: #075b36;
+}
+
+.goal-input-area {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.goals-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #e5ece7;
+    border-radius: 11px;
+    background: #fcfdfc;
+}
+
+.goal-item input {
+    width: 18px;
+    height: 18px;
+    accent-color: #087446;
+}
+
+.goal-item span {
+    flex: 1;
+    overflow-wrap: anywhere;
+    color: #405348;
+    font-size: .88rem;
+}
+
+.goal-item.completed span {
+    text-decoration: line-through;
+    color: #8a978e;
+}
+
+.goal-delete {
+    border: 0;
+    background: transparent;
+    color: #b34b43;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.empty-goals {
+    color: #89958d;
+    font-size: .85rem;
+}
+
+.ramadan-dua {
+    margin-top: 28px;
+    padding: 30px 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #064c2d, #087446);
+    color: #fff;
+    text-align: center;
+}
+
+.ramadan-dua h2 {
+    margin: 12px 0;
+    color: #fff;
+}
+
+.dua-arabic {
+    margin: 20px 0;
+    color: #f5d58c;
+    font-family: "Times New Roman", serif;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    line-height: 2;
+}
+
+.ramadan-dua > p:not(.dua-arabic) {
+    color: #e2eee6;
+    line-height: 1.8;
+    font-size: .9rem;
+}
+
+.ramadan-dua > small {
+    display: block;
+    margin-top: 12px;
+    color: #f5d58c;
+}
+
+.ramadan-footer {
+    padding: 25px 20px;
+    background: #064c2d;
+    color: #e2eee6;
+    text-align: center;
+}
+
+.ramadan-footer p {
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+.ramadan-footer small {
+    color: #f5d58c;
+    font-size: .75rem;
+}
+
+@media (max-width: 700px) {
+    .location-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .location-controls button {
+        width: 100%;
+    }
+
+    .ramadan-location,
+    .ramadan-timetable,
+    .fasting-tracker,
+    .daily-deeds,
+    .ramadan-goals {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 420px) {
+    .ramadan-header {
+        flex-wrap: wrap;
+    }
+
+    .ramadan-hero {
+        padding: 32px 17px;
+    }
+
+    .countdown-display {
+        gap: 6px;
+    }
+
+    .countdown-display > div {
+        padding: 11px 3px;
+    }
+
+    .fasting-times {
+        gap: 9px;
+    }
+
+    .goal-input-area {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-input-area button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#168B4B">
+
+    <title>Register a Youth Wing | NYW</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .wing-registration-container {
+            max-width: 600px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .wing-registration-card {
+            background: #fff;
+            padding: 28px 22px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        .wing-registration-card h2 {
+            text-align: center;
+            color: #075C35;
+        }
+
+        .wing-registration-card p {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .wing-registration-card label {
+            display: block;
+            margin: 18px 0 7px;
+            font-weight: 600;
+        }
+
+        .wing-registration-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .wing-registration-card button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 8px;
+            background: #168B4B;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .wing-registration-card button:disabled {
+            opacity: .6;
+        }
+
+        #wingRegistrationMessage {
+            margin-top: 18px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .wing-registration-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="wing-registration-container">
+
+        <section class="wing-registration-card">
+
+            <h2>Register Your Youth Wing</h2>
+
+            <p>
+                Apply to register your NASFAT Youth Wing on the
+                NYW platform. Your application will be reviewed
+                before your Wing becomes active.
+            </p>
+
+            <form id="wingRegistrationForm">
+
+                <label for="wingName">Youth Wing Name</label>
+                <input
+                    type="text"
+                    id="wingName"
+                    maxlength="150"
+                    required
+                    placeholder="Example: NASFAT Youth Wing"
+                >
+
+                <label for="wingCountry">Country</label>
+                <input
+                    type="text"
+                    id="wingCountry"
+                    maxlength="100"
+                    required
+                    placeholder="Enter country"
+                >
+
+                <label for="wingState">State / Region</label>
+                <input
+                    type="text"
+                    id="wingState"
+                    maxlength="100"
+                    placeholder="Enter state or region"
+                >
+
+                <label for="wingCity">City</label>
+                <input
+                    type="text"
+                    id="wingCity"
+                    maxlength="100"
+                    placeholder="Enter city"
+                >
+
+                <label for="wingBranchName">Branch Name</label>
+                <input
+                    type="text"
+                    id="wingBranchName"
+                    maxlength="150"
+                    required
+                    placeholder="Enter your branch name"
+                >
+
+                <button type="submit" id="wingRegistrationButton">
+                    Submit Wing Registration
+                </button>
+
+                <div id="wingRegistrationMessage" role="status"></div>
+
+            </form>
+
+        </section>
+
+        <footer class="wing-registration-footer">
+            Designed by Akanni The Tech Guy
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/register-wing.js"></script>
+
+</body>
+</html>

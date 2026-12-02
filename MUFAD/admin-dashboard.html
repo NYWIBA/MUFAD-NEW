@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075C35">
+<meta name="description" content="MUFAD Platform Administration Centre">
+<title>MUFAD | Administration Centre</title>
+<link rel="stylesheet" href="css/mufad-premium.css">
+
+<style>
+:root {
+    --green:#075C35;
+    --green2:#117B48;
+    --green-soft:#EAF4ED;
+    --ivory:#F7F7F1;
+    --white:#FFFFFF;
+    --ink:#18251E;
+    --muted:#718078;
+    --border:#E4EBE5;
+    --red:#B52D36;
+    --shadow:0 8px 28px rgba(20,55,35,.055);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.topbar{
+    min-height:76px;
+    padding:13px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    background:var(--green);
+    color:white;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+    width:44px;height:44px;border-radius:13px;
+    display:grid;place-items:center;
+    background:white;color:var(--green);
+    font-size:24px;font-weight:900;
+}
+.brand h2{margin:0;font-size:19px;letter-spacing:1.5px}
+.brand p{margin:4px 0 0;font-size:9px;letter-spacing:1.7px;opacity:.8}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-link,.logout{
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:9px;padding:10px 14px;
+    background:transparent;color:white;
+    font-size:12px;font-weight:700;
+}
+.container{width:92%;max-width:1320px;margin:28px auto 55px}
+.welcome{
+    position:relative;overflow:hidden;
+    padding:32px;border-radius:20px;
+    color:white;background:linear-gradient(115deg,#064B2C,#117B48);
+    box-shadow:var(--shadow);
+}
+.welcome:after{
+    content:"";position:absolute;width:230px;height:230px;
+    right:-80px;top:-110px;border:1px solid rgba(255,255,255,.14);
+    border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),
+    0 0 0 58px rgba(255,255,255,.025);
+}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;opacity:.78}
+.welcome h1{margin:12px 0 8px;font-size:clamp(24px,4vw,34px)}
+.welcome p{max-width:680px;margin:0;font-size:13px;line-height:1.8;opacity:.9}
+.access-status{
+    display:inline-flex;align-items:center;gap:9px;
+    margin-top:19px;padding:9px 13px;border-radius:30px;
+    background:rgba(255,255,255,.13);font-size:11px;
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#A8FFC0}
+.section-heading{margin:32px 0 16px}
+.section-heading h2{margin:0 0 6px;color:var(--green);font-size:20px}
+.section-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.stats{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px
+}
+.stat{
+    min-height:110px;padding:18px;
+    border:1px solid var(--border);border-radius:14px;background:white;
+    box-shadow:var(--shadow);
+}
+.stat span{color:var(--muted);font-size:11px}
+.stat strong{display:block;margin-top:13px;color:var(--green);font-size:27px}
+#dashboardMessage,#systemStatus{
+    margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7
+}
+.refresh{
+    margin-top:12px;border:0;border-radius:9px;
+    padding:11px 17px;background:var(--green);color:white;
+    font-size:12px;font-weight:700;
+}
+.refresh:disabled,.membership-button:disabled{opacity:.55;cursor:not-allowed}
+.management-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px
+}
+.management-card{
+    display:block;min-height:164px;padding:20px;
+    border:1px solid var(--border);border-radius:15px;
+    background:white;box-shadow:var(--shadow);
+    transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.management-card:hover{
+    transform:translateY(-3px);border-color:#B9D6C3;
+    box-shadow:0 12px 28px rgba(20,55,35,.09)
+}
+.management-icon{
+    width:43px;height:43px;border-radius:12px;
+    display:grid;place-items:center;background:var(--green-soft);
+    color:var(--green);font-size:22px;
+}
+.management-card h3{margin:14px 0 7px;color:var(--green);font-size:15px}
+.management-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
+.module-status{
+    display:inline-block;margin-top:13px;color:var(--green);
+    font-size:10px;font-weight:800
+}
+.membership-section,.activity-panel{
+    margin-top:15px;padding:22px;
+    border:1px solid var(--border);border-radius:16px;
+    background:white;box-shadow:var(--shadow)
+}
+.membership-toolbar{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;margin-bottom:13px
+}
+.pending-badge{
+    padding:7px 12px;border-radius:30px;
+    background:var(--green-soft);color:var(--green);
+    font-size:11px;font-weight:800
+}
+.membership-message{margin:10px 0 16px;color:var(--muted);font-size:12px;line-height:1.7}
+.membership-list{display:grid;gap:13px}
+.request-card{
+    padding:18px;border:1px solid var(--border);
+    border-radius:13px;background:#FCFDFC
+}
+.request-card h3{margin:0 0 12px;color:var(--green);font-size:16px}
+.request-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px}
+.request-detail{color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.request-detail strong{color:var(--ink)}
+.request-actions{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;
+    padding-top:14px;border-top:1px solid var(--border)
+}
+.membership-button{
+    min-width:105px;border:0;border-radius:8px;
+    padding:11px 16px;color:white;font-size:12px;font-weight:700
+}
+.approve-button{background:var(--green)}
+.reject-button{background:var(--red)}
+.empty-state{
+    padding:24px 15px;border:1px dashed var(--border);
+    border-radius:12px;color:var(--muted);
+    text-align:center;font-size:13px;line-height:1.8
+}
+.coordinator-management{margin-top:22px;padding:20px;border:1px solid var(--border);border-radius:15px;background:#fbfdfb}
+.coordinator-management h3{margin:0 0 6px;color:var(--green);font-size:16px}
+.coordinator-management>p{margin:0 0 15px;color:var(--muted);font-size:11px;line-height:1.7}
+.coordinator-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.coordinator-controls label{display:grid;gap:6px;color:var(--muted);font-size:11px;font-weight:700}
+.coordinator-controls select{width:100%;min-height:43px;padding:10px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.coordinator-controls .full{grid-column:1/-1}
+.coordinator-list{display:grid;gap:9px;margin-top:15px}
+.coordinator-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.coordinator-row strong{display:block;color:var(--ink);font-size:12px}
+.coordinator-row span{display:block;margin-top:4px;color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+.coordinator-revoke{border:0;border-radius:8px;padding:9px 11px;background:#fff0ef;color:var(--red);font-size:11px;font-weight:800}
+.coordinator-status{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:560px){.coordinator-controls{grid-template-columns:1fr}.coordinator-controls .full{grid-column:auto}.coordinator-row{align-items:flex-start;flex-direction:column}.coordinator-revoke{width:100%}}
+.footer{padding:28px 10px;color:var(--muted);text-align:center;font-size:10px;line-height:1.9}
+@media(max-width:900px){
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .management-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+    .topbar{padding:12px 4%}
+    .brand h2{font-size:16px}
+    .brand p{font-size:8px}
+    .top-link{display:none}
+    .container{width:92%;margin-top:19px}
+    .welcome{padding:24px 19px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .stat{padding:14px;min-height:96px}
+    .stat strong{font-size:24px}
+    .management-grid{grid-template-columns:1fr}
+    .management-card{min-height:145px}
+    .membership-section,.activity-panel{padding:15px}
+    .request-details{grid-template-columns:1fr}
+    .membership-button{flex:1}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+            <h2>MUFAD</h2>
+            <p>ADMINISTRATION CENTRE</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <a class="top-link" href="dashboard.html">Member Portal</a>
+        <button class="logout" id="adminLogoutButton">Log Out</button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+    <span class="eyebrow">PLATFORM CONTROL ROOM</span>
+    <h1>Assalamu Alaikum, <span id="adminName">Administrator</span></h1>
+    <p>
+        Welcome to the MUFAD Administration Centre. Oversee platform
+        operations, community membership, approved Youth Wings,
+        programmes and Islamic learning resources from one place.
+    </p>
+    <div class="access-status">
+        <span class="status-dot"></span>
+        <span id="adminRole">Verifying administrator access...</span>
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Platform Overview</h2>
+        <p>Live summary of the records available to your administrator account.</p>
+    </div>
+    <div class="stats">
+        <div class="stat"><span>Approved Members</span><strong id="totalMembers">—</strong></div>
+        <div class="stat"><span>Pending Requests</span><strong id="pendingRequests">—</strong></div>
+        <div class="stat"><span>Announcements</span><strong id="totalAnnouncements">—</strong></div>
+        <div class="stat"><span>Events</span><strong id="totalEvents">—</strong></div>
+        <div class="stat"><span>Audio Resources</span><strong id="totalAudio">—</strong></div>
+    </div>
+    <div id="dashboardMessage">Connecting to the MUFAD platform...</div>
+    <button class="refresh" id="refreshDashboardButton">Refresh Overview</button>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Core Administration</h2>
+        <p>Essential platform, member and community management.</p>
+    </div>
+    <div class="management-grid">
+        <a class="management-card" href="central-monitoring.html">
+            <span class="management-icon">◉</span>
+            <h3>Central Monitoring</h3>
+            <p>Review platform-wide community information and administrative oversight.</p>
+            <span class="module-status">Open monitoring centre →</span>
+        </a>
+        <a class="management-card" href="members.html">
+            <span class="management-icon">👥</span>
+            <h3>Member Directory</h3>
+            <p>Explore registered member profiles and community membership.</p>
+            <span class="module-status">Open member directory →</span>
+        </a>
+        <a class="management-card" href="#membershipApprovalsSection">
+            <span class="management-icon">📋</span>
+            <h3>Membership Approvals</h3>
+            <p>Review, approve or reject individual Youth Wing membership applications.</p>
+            <span class="module-status">Review applications ↓</span>
+        </a>
+        <a class="management-card" href="#youthWingRegistrationsSection">
+            <span class="management-icon">🏛</span>
+            <h3>Youth Wing Registration</h3>
+            <p>Review applications to establish new Youth Wings.</p>
+            <span class="module-status">Review registrations ↓</span>
+        </a>
+        <a class="management-card" href="community-units.html">
+            <span class="management-icon">🏢</span>
+            <h3>Branches &amp; Groups</h3>
+            <p>Manage community units, branches, groups and their coordinators.</p>
+            <span class="module-status">Open community units →</span>
+        </a>
+        <a class="management-card" href="youth-wing-admin.html">
+            <span class="management-icon">🛡</span>
+            <h3>Youth Wing Administration</h3>
+            <p>Access the Youth Wing administrator management area.</p>
+            <span class="module-status">Open Youth Wing administration →</span>
+        </a>
+    </div>
+</section>
+
+<section id="membershipApprovalsSection">
+    <div class="section-heading">
+        <h2>Membership Approvals</h2>
+        <p>Review individual requests to join approved NASFAT Youth Wings.</p>
+    </div>
+    <div class="membership-section">
+        <div class="membership-toolbar">
+            <strong>Pending Applications</strong>
+            <span class="pending-badge">Pending: <span id="pendingMembershipCount">—</span></span>
+        </div>
+        <p class="membership-message" id="membershipRequestsMessage">
+            Membership applications will appear here.
+        </p>
+        <div class="membership-list" id="membershipRequestsList">
+            <div class="empty-state">Preparing membership application records...</div>
+        </div>
+        <button class="refresh" id="refreshMembershipRequestsButton">Refresh Requests</button>
+    </div>
+</section>
+
+<section id="youthWingRegistrationsSection">
+    <div class="section-heading">
+        <h2>Youth Wing Registration Approvals</h2>
+        <p>Review applications to establish new Youth Wings. This is separate from individual membership requests.</p>
+    </div>
+    <div class="membership-section">
+        <div class="membership-toolbar">
+            <strong>Pending Youth Wing Registrations</strong>
+            <span class="pending-badge">Pending: <span id="pendingWingRegistrationCount">—</span></span>
+        </div>
+        <p class="membership-message" id="wingRegistrationMessage">
+            Youth Wing registration applications will appear here.
+        </p>
+        <div class="membership-list" id="wingRegistrationList">
+            <div class="empty-state">Preparing Youth Wing registration records...</div>
+        </div>
+        <button class="refresh" id="refreshWingRegistrationsButton">Refresh Wing Registrations</button>
+
+        <div class="coordinator-management" id="youthWingCoordinatorManagement">
+            <h3>Youth Wing Coordinator Appointments</h3>
+            <p>Appoint an approved member of an approved Youth Wing, or revoke an existing appointment. Appointment permissions are enforced by Supabase.</p>
+            <div class="coordinator-controls">
+                <label class="full" for="coordinatorWingSelect">Approved Youth Wing
+                    <select id="coordinatorWingSelect"><option value="">Loading approved Youth Wings…</option></select>
+                </label>
+                <label for="coordinatorCandidateSelect">Eligible member
+                    <select id="coordinatorCandidateSelect" disabled><option value="">Choose a Youth Wing first</option></select>
+                </label>
+                <div style="display:flex;align-items:end">
+                    <button class="refresh" id="appointWingCoordinatorButton" type="button" disabled style="width:100%;margin-top:0">Appoint Coordinator</button>
+                </div>
+            </div>
+            <p class="coordinator-status" id="coordinatorManagementMessage" role="status" aria-live="polite">Loading coordinator management…</p>
+            <div class="coordinator-list" id="wingCoordinatorList"><div class="empty-state">Loading current appointments…</div></div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Community Operations</h2>
+        <p>Tools for managing activities, participation and community communication.</p>
+    </div>
+    <div class="management-grid">
+        <a class="management-card" href="attendance.html">
+            <span class="management-icon">✓</span>
+            <h3>Attendance Management</h3>
+            <p>Manage attendance sessions and review participation records.</p>
+            <span class="module-status">Open attendance centre →</span>
+        </a>
+        <a class="management-card" href="general-chat.html">
+            <span class="management-icon">✦</span>
+            <h3>General Chat</h3>
+            <p>Open the community conversation and access available moderation tools.</p>
+            <span class="module-status">Open general chat →</span>
+        </a>
+        <a class="management-card" href="community-membership.html">
+            <span class="management-icon">◎</span>
+            <h3>Community Membership</h3>
+            <p>Manage community membership workflows and requests.</p>
+            <span class="module-status">Open membership centre →</span>
+        </a>
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Communications &amp; Programmes</h2>
+        <p>Manage information and activities shared with the MUFAD community.</p>
+    </div>
+    <div class="management-grid">
+        <a class="management-card" href="legacy-admin-dashboard.html">
+            <span class="management-icon">📢</span>
+            <h3>Announcements</h3>
+            <p>Open the existing NYW IBA administration tools for publishing and managing announcements.</p>
+            <span class="module-status">Open announcement management →</span>
+        </a>
+        <a class="management-card" href="legacy-admin-dashboard.html">
+            <span class="management-icon">📅</span>
+            <h3>Events &amp; Programmes</h3>
+            <p>Manage existing branch events and programme records.</p>
+            <span class="module-status">Open event management →</span>
+        </a>
+        <a class="management-card" href="legacy-admin-dashboard.html">
+            <span class="management-icon">🎧</span>
+            <h3>Qur'an &amp; Nasheed Library</h3>
+            <p>Access the existing audio resource administration tools.</p>
+            <span class="module-status">Open audio management →</span>
+        </a>
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Islamic Learning &amp; Resources</h2>
+        <p>Quick access to the Islamic Centre and its learning modules.</p>
+    </div>
+    <div class="management-grid">
+        <a class="management-card" href="islamic-centre.html">
+            <span class="management-icon">☪</span>
+            <h3>Islamic Centre</h3>
+            <p>Open the complete Islamic Centre and its available learning tools.</p>
+            <span class="module-status">Open Islamic Centre →</span>
+        </a>
+        <a class="management-card" href="quran.html">
+            <span class="management-icon">📖</span>
+            <h3>Qur'an</h3>
+            <p>Access Qur'an reading and recitation.</p>
+            <span class="module-status">Open Qur'an →</span>
+        </a>
+        <a class="management-card" href="nasheed.html">
+            <span class="management-icon">♫</span>
+            <h3>Nasheed Centre</h3>
+            <p>Access the existing Nasheed Centre.</p>
+            <span class="module-status">Open Nasheed Centre →</span>
+        </a>
+        <a class="management-card" href="solat-times.html">
+            <span class="management-icon">◷</span>
+            <h3>Solat Times &amp; Adhan</h3>
+            <p>Open prayer times and Adhan features.</p>
+            <span class="module-status">Open prayer times →</span>
+        </a>
+        <a class="management-card" href="qibla.html">
+            <span class="management-icon">⌖</span>
+            <h3>Qibla Direction</h3>
+            <p>Open the Qibla direction tool.</p>
+            <span class="module-status">Open Qibla →</span>
+        </a>
+        <a class="management-card" href="duas-adhkar.html">
+            <span class="management-icon">🤲</span>
+            <h3>Duas &amp; Adhkar</h3>
+            <p>Open the supplications and remembrance collection.</p>
+            <span class="module-status">Open Duas &amp; Adhkar →</span>
+        </a>
+        <a class="management-card" href="99-names.html">
+            <span class="management-icon">99</span>
+            <h3>99 Names of Allah</h3>
+            <p>Open the Names of Allah learning section.</p>
+            <span class="module-status">Open the collection →</span>
+        </a>
+        <a class="management-card" href="tasbih.html">
+            <span class="management-icon">◉</span>
+            <h3>Tasbih</h3>
+            <p>Open the digital Tasbih counter.</p>
+            <span class="module-status">Open Tasbih →</span>
+        </a>
+        <a class="management-card" href="ramadan.html">
+            <span class="management-icon">☾</span>
+            <h3>Ramadan</h3>
+            <p>Open Ramadan tools and tracking.</p>
+            <span class="module-status">Open Ramadan →</span>
+        </a>
+        <a class="management-card" href="zakat.html">
+            <span class="management-icon">◇</span>
+            <h3>Zakat Calculator</h3>
+            <p>Open the Zakat calculation tool.</p>
+            <span class="module-status">Open calculator →</span>
+        </a>
+        <a class="management-card" href="islamic-learning.html">
+            <span class="management-icon">✎</span>
+            <h3>Islamic Learning</h3>
+            <p>Open available Islamic learning resources.</p>
+            <span class="module-status">Open learning →</span>
+        </a>
+        <a class="management-card" href="islamic-calendar.html">
+            <span class="management-icon">▦</span>
+            <h3>Islamic Calendar</h3>
+            <p>Open the Hijri calendar.</p>
+            <span class="module-status">Open calendar →</span>
+        </a>
+    </div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>System Information</h2>
+        <p>Connection and administrator session status.</p>
+    </div>
+    <div class="activity-panel">
+        <strong>MUFAD Platform Connection</strong>
+        <p id="systemStatus">Checking your secure platform connection...</p>
+    </div>
+</section>
+
+<footer class="footer">
+    MUFAD · Your Faith. Your Growth. Your Community.
+    <br>Powered by NYW IBA
+</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>

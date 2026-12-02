@@ -1,0 +1,36 @@
+-- MUFAD FINAL DATABASE NOTE
+--
+-- IMPORTANT: This file intentionally contains no executable migration.
+-- The old attendance_sessions / attendance_records design was superseded.
+-- The current MUFAD application uses the existing production schema:
+--   community_units
+--   community_unit_memberships
+--   community_unit_coordinators
+--   community_unit_events
+--   community_unit_attendance
+--   general_chat_messages
+--   general_chat_reports
+--
+-- The final-phase SQL changes were already applied to the existing Supabase
+-- project and verified by the project owner. Do NOT run an older SQL setup
+-- that creates attendance_sessions or attendance_records. Do NOT reset,
+-- recreate, or replace the existing database.
+--
+-- Current attendance RPCs:
+--   mufad_check_in_community_event(p_event_id uuid)
+--   record_community_unit_attendance(
+--     p_unit_id uuid, p_event_id uuid, p_user_id uuid,
+--     p_attendee_name text, p_attendance_status text, p_notes text
+--   )
+--
+-- Current Youth Wing coordinator RPCs:
+--   mufad_admin_list_approved_youth_wings()
+--   mufad_admin_list_wing_coordinator_candidates(p_wing_id uuid)
+--   mufad_admin_list_wing_coordinators(p_wing_id uuid DEFAULT NULL)
+--   mufad_admin_manage_wing_coordinator(p_wing_id uuid, p_user_id uuid, p_action text)
+--
+-- Current General Chat access RPC:
+--   mufad_can_use_general_chat()
+--
+-- Any future database migration must be prepared against the live schema and
+-- reviewed before execution. This note is not a substitute for a schema dump.

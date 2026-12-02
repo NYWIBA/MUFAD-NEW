@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+
+    <title>Create Account | NASFAT Youth Network</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/signup.css">
+</head>
+
+<body class="signup-page">
+
+    <div class="signup-background">
+        <span class="signup-orb signup-orb-one"></span>
+        <span class="signup-orb signup-orb-two"></span>
+    </div>
+
+
+    <header class="signup-header">
+
+        <a href="index.html" class="signup-brand">
+
+            <img
+                src="images/nasfat-iba-logo.png"
+                alt="NASFAT Logo">
+
+            <span>
+                NASFAT
+                <strong>YOUTH NETWORK</strong>
+            </span>
+
+        </a>
+
+        <div class="signup-header-right">
+
+            <span>Already have an account?</span>
+
+            <a href="login.html">
+                Sign in
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="signup-main">
+
+        <section class="signup-intro">
+
+            <span class="signup-eyebrow">
+                ONE UMMAH. ONE COMMUNITY.
+            </span>
+
+            <h1>
+                Connect. Grow.
+                <span>Make an Impact.</span>
+            </h1>
+
+            <p>
+                A global digital community connecting NASFAT
+                Youth Wings and Muslims around the world through
+                faith, knowledge, service and meaningful relationships.
+            </p>
+
+            <div class="signup-trust-points">
+
+                <div>
+                    <span>✓</span>
+                    A worldwide community
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Islamic learning and resources
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Secure member accounts
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="signup-form-card">
+
+            <div class="signup-card-heading">
+
+                <span class="signup-card-label">
+                    CREATE YOUR ACCOUNT
+                </span>
+
+                <h2>Join the community</h2>
+
+                <p>
+                    Choose how you would like to participate.
+                </p>
+
+            </div>
+
+
+            <div class="signup-account-options">
+
+                <label class="signup-option">
+
+                    <input
+                        type="radio"
+                        name="accountType"
+                        value="nasfat_member">
+
+                    <span class="signup-option-content">
+
+                        <span class="signup-option-icon">🌍</span>
+
+                        <span>
+                            <strong>NASFAT Youth Member</strong>
+
+                            <small>
+                                Join your registered NASFAT Youth Wing.
+                            </small>
+                        </span>
+
+                        <span class="signup-option-check">✓</span>
+
+                    </span>
+
+                </label>
+
+
+                <label class="signup-option">
+
+                    <input
+                        type="radio"
+                        name="accountType"
+                        value="wing_registration">
+
+                    <span class="signup-option-content">
+
+                        <span class="signup-option-icon">🏛️</span>
+
+                        <span>
+                            <strong>Register a Youth Wing</strong>
+
+                            <small>
+                                Register your NASFAT Youth Wing for approval.
+                            </small>
+                        </span>
+
+                        <span class="signup-option-check">✓</span>
+
+                    </span>
+
+                </label>
+
+
+                <label class="signup-option">
+
+                    <input
+                        type="radio"
+                        name="accountType"
+                        value="general_muslim">
+
+                    <span class="signup-option-content">
+
+                        <span class="signup-option-icon">🤲</span>
+
+                        <span>
+                            <strong>General Muslim Account</strong>
+
+                            <small>
+                                Access public Islamic resources and learning.
+                            </small>
+                        </span>
+
+                        <span class="signup-option-check">✓</span>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <button
+                class="signup-google-button"
+                id="googleSignup"
+                type="button">
+
+                <span class="signup-google-icon">G</span>
+
+                <span>Continue with Google</span>
+
+                <span class="signup-google-arrow">→</span>
+
+            </button>
+
+
+            <p class="signup-security-note">
+                🔒 Your account is protected through Google authentication.
+            </p>
+
+
+            <div class="signup-terms">
+
+                By creating an account, you agree to use this
+                platform respectfully and in accordance with
+                its community guidelines and privacy policy.
+
+            </div>
+
+
+            <div class="signup-existing-account">
+
+                Already registered?
+
+                <a href="login.html">
+                    Sign in to your account
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="signup-footer">
+
+        <div>
+            © <span id="year"></span>
+            NASFAT YOUTH NETWORK
+        </div>
+
+        <div>
+            Designed by
+            <strong>Akanni The Tech Guy</strong>
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

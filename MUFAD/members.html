@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#168B4B">
+
+    <title>Member Directory | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/members.css">
+</head>
+
+<body class="members-page">
+
+    <header class="members-header">
+
+        <a href="dashboard.html" class="back-link">
+            ← Dashboard
+        </a>
+
+        <div class="members-brand">
+            <img src="images/nasfat-iba-logo.png"
+                 alt="NASFAT IBA Logo">
+
+            <div>
+                <h1>NYW IBA</h1>
+                <p>Member Directory</p>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="members-container">
+
+        <section class="members-intro">
+            <span class="section-label">OUR COMMUNITY</span>
+
+            <h2>Meet Our Members</h2>
+
+            <p>
+                Connect with fellow members of NASFAT Youth Wing,
+                Iba Branch. Discover their skills, education and
+                professional backgrounds.
+            </p>
+        </section>
+
+        <section class="members-search">
+
+            <label for="memberSearch">
+                Search Members
+            </label>
+
+            <input
+                type="search"
+                id="memberSearch"
+                placeholder="Search by name, profession, skill or location..."
+                autocomplete="off"
+            >
+
+        </section>
+
+        <section class="members-results">
+
+            <div class="members-results-heading">
+    <h3>Our Members</h3>
+    
+    <div class="members-results-actions">
+        <span id="memberCount">Loading...</span>
+        
+        <button type="button" id="refreshMembers">
+            ↻ Refresh
+        </button>
+    </div>
+</div>
+
+            <div id="membersGrid" class="members-grid">
+
+                <div class="members-loading">
+                    Loading members...
+                </div>
+
+            </div>
+
+            <p id="membersMessage" class="members-message"></p>
+
+        </section>
+
+    </main>
+
+    <footer class="members-footer">
+
+        <p>
+            © <span id="year"></span> NASFAT Youth Wing Iba Branch
+        </p>
+
+        <p class="developer-credit">
+            Designed by Akanni The Tech Guy
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/members.js"></script>
+
+</body>
+
+</html>

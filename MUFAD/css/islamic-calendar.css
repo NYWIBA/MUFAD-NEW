@@ -1,0 +1,588 @@
+
+:root {
+    --green: #075c3b;
+    --green-dark: #03452d;
+    --green-light: #e8f4ed;
+    --gold: #d5a63c;
+    --text: #20342a;
+    --muted: #718078;
+    --white: #ffffff;
+    --background: #f5f8f5;
+    --border: #e3ebe5;
+    --shadow: 0 8px 28px rgba(5, 75, 47, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.calendar-header {
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.back-link {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-link span {
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+.calendar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-symbol {
+    font-size: 31px;
+    color: var(--gold);
+}
+
+.calendar-brand strong,
+.calendar-brand small {
+    display: block;
+}
+
+.calendar-brand strong {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.calendar-brand small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+}
+
+.calendar-main {
+    width: min(100% - 30px, 850px);
+    margin: 25px auto 45px;
+}
+
+.calendar-hero {
+    background: linear-gradient(135deg, #075c3b, #08734a);
+    color: var(--white);
+    padding: 35px 25px;
+    border-radius: 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.calendar-hero::before,
+.calendar-hero::after {
+    content: "☪";
+    position: absolute;
+    color: rgba(255, 255, 255, 0.07);
+    font-size: 115px;
+}
+
+.calendar-hero::before {
+    top: -35px;
+    left: -15px;
+}
+
+.calendar-hero::after {
+    bottom: -45px;
+    right: -10px;
+}
+
+.hero-label,
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.calendar-hero h1 {
+    font-size: clamp(27px, 6vw, 38px);
+    margin: 7px 0;
+}
+
+.calendar-hero > p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+}
+
+.today-date-card {
+    position: relative;
+    z-index: 1;
+    max-width: 470px;
+    margin: 25px auto 0;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+}
+
+.today-label {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    opacity: 0.85;
+}
+
+.today-date-card h2 {
+    color: #ffe2a0;
+    font-size: clamp(22px, 5vw, 30px);
+    margin: 8px 0 3px;
+}
+
+.today-date-card p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.today-day {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 13px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+.calendar-section,
+.selected-date-card,
+.islamic-events-section,
+.date-converter-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    margin-top: 22px;
+    box-shadow: var(--shadow);
+}
+
+.calendar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendar-heading h2,
+.section-heading h2 {
+    font-size: 21px;
+    margin-top: 4px;
+}
+
+.today-button {
+    border: 1px solid var(--green);
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 30px;
+    padding: 8px 17px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0 20px;
+}
+
+.calendar-navigation > button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    color: var(--green);
+    background: var(--green-light);
+    font-size: 17px;
+}
+
+.month-heading {
+    text-align: center;
+}
+
+.month-heading h3 {
+    font-size: 19px;
+    color: var(--green-dark);
+}
+
+.month-heading p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 7px 0;
+}
+
+.calendar-day,
+.calendar-empty {
+    min-width: 0;
+    min-height: 65px;
+    border-radius: 11px;
+}
+
+.calendar-day {
+    position: relative;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 2px;
+}
+
+.calendar-day .hijri-number {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.calendar-day .gregorian-number {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.calendar-day.is-today {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+}
+
+.calendar-day.is-today .gregorian-number {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.calendar-day.has-event::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: absolute;
+    bottom: 4px;
+}
+
+.calendar-day.is-friday:not(.is-today) {
+    background: #f5faf6;
+    border-color: #d3e7d9;
+}
+
+.calendar-day.is-selected:not(.is-today) {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.calendar-day:focus-visible,
+.calendar-navigation button:focus-visible,
+.today-button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.calendar-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.legend-today {
+    background: var(--green);
+}
+
+.legend-event {
+    background: var(--gold);
+}
+
+.legend-friday {
+    background: #9bc9a8;
+}
+
+.selected-date-card h2 {
+    font-size: 20px;
+    color: var(--green-dark);
+    margin-top: 7px;
+}
+
+.selected-date-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.selected-event {
+    margin-top: 12px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.islamic-events {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.event-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    background: #fbfdfb;
+}
+
+.event-card h3 {
+    color: var(--green-dark);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.event-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.event-card .event-date {
+    color: #a77a1e;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.converter-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    background: #fbfdfb;
+}
+
+.converter-card label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.converter-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7e2d9;
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+
+.converter-card input:focus {
+    border-color: var(--green);
+}
+
+.converter-card button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+}
+
+.conversion-result {
+    margin-top: 15px;
+    padding: 13px;
+    border-radius: 10px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 13px;
+    text-align: center;
+}
+
+.calendar-reminder {
+    margin-top: 22px;
+    padding: 25px;
+    border-radius: 18px;
+    background: #fff9eb;
+    border: 1px solid #f0e1b8;
+    text-align: center;
+}
+
+.reminder-icon {
+    font-size: 30px;
+}
+
+.calendar-reminder h3 {
+    font-size: 17px;
+    color: #71531c;
+    margin: 8px 0;
+}
+
+.calendar-reminder p {
+    color: #746b58;
+    font-size: 12px;
+}
+
+.arabic-reminder {
+    margin-top: 18px;
+    color: var(--green-dark) !important;
+    font-size: 21px !important;
+    line-height: 2;
+}
+
+.calendar-reminder small {
+    display: block;
+    color: #8b6c2c;
+    margin-top: 5px;
+}
+
+.calendar-loading {
+    grid-column: 1 / -1;
+    padding: 25px 10px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.calendar-footer {
+    padding: 22px 15px;
+    text-align: center;
+    background: var(--green-dark);
+    color: white;
+}
+
+.calendar-footer p {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-footer small {
+    display: block;
+    margin-top: 5px;
+    color: #d9e8df;
+    font-size: 10px;
+}
+
+@media (max-width: 520px) {
+    .calendar-header {
+        padding: 13px 15px;
+    }
+
+    .calendar-main {
+        width: calc(100% - 22px);
+        margin-top: 15px;
+    }
+
+    .calendar-hero {
+        padding: 28px 17px;
+        border-radius: 17px;
+    }
+
+    .calendar-section,
+    .selected-date-card,
+    .islamic-events-section,
+    .date-converter-section {
+        padding: 16px 12px;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+        min-height: 54px;
+        border-radius: 8px;
+    }
+
+    .calendar-day .hijri-number {
+        font-size: 14px;
+    }
+
+    .calendar-day .gregorian-number {
+        font-size: 9px;
+    }
+
+    .calendar-weekdays span {
+        font-size: 9px;
+    }
+
+    .calendar-weekdays,
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .islamic-events {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+        font-size: 9px;
+    }
+}

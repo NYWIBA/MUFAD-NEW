@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+    <meta name="description" content="Join your community on MUFAD">
+    <title>MUFAD | Community Membership</title>
+
+    <style>
+        :root {
+            --green:#075C35;
+            --emerald:#168B4B;
+            --blue:#2475C7;
+            --ivory:#F7F5ED;
+            --white:#FFFFFF;
+            --ink:#17251D;
+            --muted:#718078;
+            --border:#E5ECE6;
+            --red:#C43D3D;
+            --orange:#B87516;
+            --shadow:0 8px 25px rgba(20,55,35,.06);
+        }
+
+        * { box-sizing:border-box; margin:0; padding:0; }
+
+        body {
+            font-family:Arial,Helvetica,sans-serif;
+            background:var(--ivory);
+            color:var(--ink);
+            line-height:1.6;
+        }
+
+        button,input,select,textarea { font:inherit; }
+        button { cursor:pointer; }
+
+        .topbar {
+            background:var(--green);
+            color:white;
+            padding:16px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            flex-wrap:wrap;
+        }
+
+        .brand {
+            font-size:21px;
+            font-weight:800;
+            letter-spacing:.5px;
+        }
+
+        .brand small {
+            display:block;
+            font-size:11px;
+            font-weight:400;
+            opacity:.8;
+            letter-spacing:1px;
+        }
+
+        .top-actions {
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+        }
+
+        .top-button {
+            border:1px solid rgba(255,255,255,.4);
+            background:transparent;
+            color:white;
+            padding:9px 13px;
+            border-radius:9px;
+            font-size:12px;
+            font-weight:700;
+        }
+
+        .container {
+            width:min(950px,92%);
+            margin:28px auto 50px;
+        }
+
+        .heading { margin-bottom:22px; }
+
+        .heading h1 {
+            color:var(--green);
+            font-size:clamp(24px,5vw,33px);
+            line-height:1.25;
+        }
+
+        .heading p {
+            color:var(--muted);
+            margin-top:8px;
+            font-size:14px;
+        }
+
+        .notice {
+            background:#EAF4ED;
+            border:1px solid #CDE3D2;
+            color:#245A35;
+            padding:14px;
+            border-radius:11px;
+            margin-bottom:20px;
+            font-size:13px;
+        }
+
+        .section {
+            background:white;
+            border:1px solid var(--border);
+            border-radius:15px;
+            padding:20px;
+            margin-bottom:20px;
+            box-shadow:var(--shadow);
+        }
+
+        .section h2 {
+            color:var(--green);
+            font-size:19px;
+            margin-bottom:6px;
+        }
+
+        .section-description {
+            color:var(--muted);
+            font-size:13px;
+            margin-bottom:16px;
+        }
+
+        .nasfat-card {
+            border:2px solid var(--green);
+            background:#F5FAF6;
+            border-radius:13px;
+            padding:18px;
+        }
+
+        .nasfat-card h3 {
+            color:var(--green);
+            font-size:18px;
+        }
+
+        .nasfat-card p {
+            color:var(--muted);
+            font-size:13px;
+            margin:6px 0 13px;
+        }
+
+        .nasfat-label {
+            display:inline-block;
+            background:#DCEFE1;
+            color:var(--green);
+            padding:4px 9px;
+            border-radius:20px;
+            font-size:10px;
+            font-weight:800;
+            margin-bottom:9px;
+        }
+
+        .button {
+            border:0;
+            border-radius:9px;
+            padding:11px 15px;
+            font-size:13px;
+            font-weight:700;
+            background:var(--green);
+            color:white;
+        }
+
+        .button:hover { background:var(--emerald); }
+        .button:disabled { opacity:.55; cursor:not-allowed; }
+        .button.secondary { background:#EAF1EC; color:var(--green); }
+        .button.blue { background:var(--blue); }
+
+        .filter-row {
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-bottom:15px;
+        }
+
+        .filter-row input,
+        .filter-row select,
+        .form-control {
+            width:100%;
+            min-width:0;
+            border:1px solid var(--border);
+            background:white;
+            color:var(--ink);
+            border-radius:9px;
+            padding:12px;
+            outline:none;
+        }
+
+        .filter-row input { flex:1 1 220px; }
+        .filter-row select { flex:0 1 170px; }
+
+        .form-control:focus,
+        .filter-row input:focus,
+        .filter-row select:focus {
+            border-color:var(--emerald);
+            box-shadow:0 0 0 3px rgba(22,139,75,.1);
+        }
+
+        .unit-list {
+            display:grid;
+            gap:12px;
+        }
+
+        .unit-card {
+            border:1px solid var(--border);
+            border-radius:12px;
+            padding:16px;
+            background:#FEFFFE;
+        }
+
+        .unit-card h3 {
+            color:var(--green);
+            font-size:16px;
+            overflow-wrap:anywhere;
+        }
+
+        .unit-card p {
+            color:var(--muted);
+            font-size:13px;
+            margin-top:5px;
+        }
+
+        .unit-meta {
+            display:flex;
+            flex-wrap:wrap;
+            gap:7px;
+            margin:10px 0 13px;
+        }
+
+        .tag {
+            display:inline-block;
+            background:#EFF4F0;
+            color:#45604D;
+            padding:4px 8px;
+            border-radius:20px;
+            font-size:11px;
+            font-weight:700;
+        }
+
+        .status {
+            display:inline-block;
+            padding:4px 9px;
+            border-radius:20px;
+            font-size:11px;
+            font-weight:800;
+            text-transform:capitalize;
+            background:#F0F1F0;
+            color:#59635D;
+        }
+
+        .status.pending { background:#FFF2D9; color:#94600D; }
+        .status.approved { background:#E1F3E6; color:#176A35; }
+        .status.rejected { background:#FCE7E7; color:#A52D2D; }
+        .status.suspended { background:#FCE7E7; color:#A52D2D; }
+
+        .message {
+            color:var(--muted);
+            font-size:13px;
+            margin:10px 0;
+            overflow-wrap:anywhere;
+        }
+
+        .message.error { color:var(--red); }
+        .message.success { color:var(--emerald); }
+
+        .empty-state {
+            border:1px dashed var(--border);
+            border-radius:10px;
+            padding:20px;
+            color:var(--muted);
+            font-size:13px;
+            text-align:center;
+        }
+
+        .form-grid {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:13px;
+        }
+
+        .field { min-width:0; }
+
+        .field.full { grid-column:1/-1; }
+
+        .field label {
+            display:block;
+            font-size:12px;
+            font-weight:700;
+            color:var(--ink);
+            margin-bottom:6px;
+        }
+
+        textarea.form-control {
+            min-height:100px;
+            resize:vertical;
+        }
+
+        .form-actions {
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-top:15px;
+        }
+
+        .hidden { display:none !important; }
+
+        .footer {
+            text-align:center;
+            color:var(--muted);
+            font-size:11px;
+            padding:20px;
+        }
+
+        @media(max-width:650px) {
+            .form-grid { grid-template-columns:1fr; }
+            .field.full { grid-column:auto; }
+            .section { padding:16px; }
+            .topbar { padding:14px 4%; }
+        }
+    </style>
+    <link rel="stylesheet" href="css/mufad-premium.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        MUFAD
+        <small>YOUR FAITH. YOUR GROWTH. YOUR COMMUNITY.</small>
+    </div>
+
+    <div class="top-actions">
+        <button class="top-button" id="backButton" type="button">
+            Back to Dashboard
+        </button>
+        <button class="top-button" id="logoutButton" type="button">
+            Log Out
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>Community Membership Centre</h1>
+        <p>
+            Join your existing branch or group, or submit a registration
+            application if your community is not yet on MUFAD.
+        </p>
+    </section>
+
+    <div class="notice">
+        Select the community you genuinely belong to. Membership requests
+        are subject to approval by the appropriate community administrators.
+        Register a new community only if it is not already listed.
+    </div>
+
+    <p class="message" id="pageMessage" aria-live="polite">
+        Connecting to MUFAD...
+    </p>
+
+    <!-- NASFAT IBA DEDICATED MEMBERSHIP -->
+
+    <section class="section">
+        <h2>NASFAT IBA Branch</h2>
+        <p class="section-description">
+            Dedicated membership access for the existing NASFAT IBA community.
+        </p>
+
+        <div class="nasfat-card">
+            <span class="nasfat-label">EXISTING COMMUNITY</span>
+            <h3>NASFAT IBA</h3>
+            <p>
+                Iba, Lagos State, Nigeria. Select this option if you are
+                a member of NASFAT IBA Branch.
+            </p>
+
+            <button
+                class="button"
+                id="joinNasfatButton"
+                type="button"
+                disabled
+            >
+                Join NASFAT IBA
+            </button>
+
+            <p class="message" id="nasfatMessage" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <!-- EXISTING COMMUNITY DIRECTORY -->
+
+    <section class="section">
+        <h2>Find Your Community</h2>
+        <p class="section-description">
+            Search approved branches and groups already registered on MUFAD.
+            NASFAT IBA is handled separately above.
+        </p>
+
+        <div class="filter-row">
+            <input
+                type="search"
+                id="communitySearch"
+                placeholder="Search by community name, city or state"
+                autocomplete="off"
+            >
+
+            <select id="communityTypeFilter">
+                <option value="all">All communities</option>
+                <option value="branch">Branches</option>
+                <option value="group">Groups</option>
+            </select>
+        </div>
+
+        <p class="message" id="directoryMessage" aria-live="polite">
+            Loading approved communities...
+        </p>
+
+        <div class="unit-list" id="communityList">
+            <div class="empty-state">Loading communities...</div>
+        </div>
+    </section>
+
+    <!-- USER'S MEMBERSHIP REQUESTS -->
+
+    <section class="section">
+        <h2>My Community Membership</h2>
+        <p class="section-description">
+            Check the status of your existing community membership requests.
+        </p>
+
+        <p class="message" id="myMembershipMessage" aria-live="polite">
+            Loading your membership records...
+        </p>
+
+        <div class="unit-list" id="myMembershipList">
+            <div class="empty-state">Loading membership records...</div>
+        </div>
+    </section>
+
+    <!-- REGISTER A COMMUNITY -->
+
+    <section class="section">
+        <h2>Register a New Community</h2>
+        <p class="section-description">
+            If your branch or group is not listed above, you may submit it
+            for central administration review. Existing communities cannot
+            be registered again.
+        </p>
+
+        <form id="registrationForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="unitType">Community type *</label>
+                    <select class="form-control" id="unitType" required>
+                        <option value="">Choose type</option>
+                        <option value="branch">Branch</option>
+                        <option value="group">Group</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="unitName">Community name *</label>
+                    <input
+                        class="form-control"
+                        id="unitName"
+                        type="text"
+                        maxlength="120"
+                        placeholder="Enter official community name"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="country">Country *</label>
+                    <input
+                        class="form-control"
+                        id="country"
+                        type="text"
+                        value="Nigeria"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="state">State *</label>
+                    <input
+                        class="form-control"
+                        id="state"
+                        type="text"
+                        placeholder="Enter state"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="city">City / Locality *</label>
+                    <input
+                        class="form-control"
+                        id="city"
+                        type="text"
+                        placeholder="Enter city or locality"
+                        required
+                    >
+                </div>
+
+                <div class="field full">
+                    <label for="description">Description (optional)</label>
+                    <textarea
+                        class="form-control"
+                        id="description"
+                        maxlength="1000"
+                        placeholder="Briefly describe this community"
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <p class="message" id="registrationMessage" aria-live="polite"></p>
+
+            <div class="form-actions">
+                <button class="button" id="registerButton" type="submit">
+                    Submit Registration
+                </button>
+
+                <button class="button secondary" id="clearFormButton" type="reset">
+                    Clear Form
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    MUFAD Community Membership Centre
+    <br>
+    Your Faith. Your Growth. Your Community.
+    <br>
+    Powered by NYW IBA
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/community-membership.js"></script>
+
+</body>
+</html>

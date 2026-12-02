@@ -1,0 +1,674 @@
+
+/* =========================================================
+   NYW IBA — 99 NAMES OF ALLAH
+   Complete standalone stylesheet
+   ========================================================= */
+
+.names-header {
+    background: #075c38;
+    color: #fff;
+    padding: 14px 5%;
+    position: relative;
+    z-index: 10;
+}
+
+.names-header-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.names-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.names-brand-mark {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #e9bd55;
+    color: #075c38;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.names-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.names-brand-text strong {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.names-brand-text span {
+    font-size: 11px;
+    opacity: .8;
+    letter-spacing: 1.5px;
+}
+
+.back-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 13px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 9px;
+    transition: .25s ease;
+}
+
+.back-link:hover {
+    background: rgba(255,255,255,.12);
+}
+
+.back-link span {
+    margin-right: 5px;
+}
+
+.names-main {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+}
+
+.names-hero {
+    margin-top: 28px;
+    padding: 65px 25px;
+    text-align: center;
+    color: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(233,189,85,.18), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(255,255,255,.08), transparent 35%),
+        linear-gradient(135deg, #06482e, #087747 55%, #075637);
+    box-shadow: 0 15px 40px rgba(5,75,45,.15);
+}
+
+.names-hero::before,
+.names-hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(233,189,85,.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.names-hero::before {
+    top: -100px;
+    left: -65px;
+}
+
+.names-hero::after {
+    bottom: -110px;
+    right: -65px;
+}
+
+.names-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: auto;
+}
+
+.names-eyebrow,
+.section-eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.names-eyebrow {
+    color: #f0cd79;
+}
+
+.names-hero h1 {
+    margin: 15px 0 8px;
+    font-size: clamp(30px, 6vw, 48px);
+    line-height: 1.15;
+    color: #fff;
+}
+
+.names-arabic-heading {
+    font-family: "Amiri", "Noto Naskh Arabic", serif;
+    font-size: clamp(30px, 7vw, 47px);
+    color: #f1d48d;
+    margin: 18px 0;
+    line-height: 1.8;
+}
+
+.names-intro {
+    max-width: 590px;
+    margin: 0 auto;
+    color: rgba(255,255,255,.87);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.names-bismillah {
+    margin-top: 26px;
+    font-family: "Amiri", "Noto Naskh Arabic", serif;
+    font-size: 24px;
+    color: #f0cd79;
+    line-height: 1.9;
+}
+
+.names-progress-section {
+    margin-top: 28px;
+}
+
+.names-progress-card {
+    background: #fff;
+    border: 1px solid #e8eee9;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.035);
+}
+
+.names-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.names-progress-card .section-eyebrow,
+.names-section-heading .section-eyebrow,
+.reflection-card .section-eyebrow {
+    color: #b18a35;
+}
+
+.names-progress-card h2 {
+    margin: 7px 0 0;
+    font-size: 19px;
+    color: #174b32;
+}
+
+.names-progress-count {
+    white-space: nowrap;
+    color: #64746a;
+    font-size: 14px;
+}
+
+.names-progress-count strong {
+    font-size: 28px;
+    color: #087443;
+}
+
+.names-progress-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e9f0eb;
+    margin-top: 19px;
+}
+
+.names-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #087443, #c69b43);
+    transition: width .35s ease;
+}
+
+#namesProgressText {
+    color: #77837b;
+    font-size: 12px;
+    margin: 11px 0 0;
+}
+
+.names-tools-section {
+    margin-top: 48px;
+}
+
+.names-section-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.names-section-heading h2 {
+    color: #164d32;
+    font-size: clamp(24px, 4vw, 30px);
+    margin: 9px 0;
+}
+
+.names-section-heading p {
+    color: #748078;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.names-search-wrapper {
+    max-width: 650px;
+    margin: auto;
+    position: relative;
+}
+
+.names-search-wrapper .search-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #728078;
+    font-size: 24px;
+    pointer-events: none;
+}
+
+.names-search-wrapper input {
+    width: 100%;
+    min-height: 53px;
+    border: 1px solid #dce7df;
+    border-radius: 12px;
+    padding: 13px 17px 13px 48px;
+    background: #fff;
+    color: #183d2b;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.names-search-wrapper input:focus {
+    border-color: #0b8750;
+    box-shadow: 0 0 0 3px rgba(8,116,67,.1);
+}
+
+.names-filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 19px;
+}
+
+.names-filter {
+    border: 1px solid #dce7df;
+    background: #fff;
+    color: #52645a;
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.names-filter:hover {
+    border-color: #087443;
+    color: #087443;
+}
+
+.names-filter.active {
+    color: #fff;
+    border-color: #087443;
+    background: #087443;
+}
+
+.names-results-heading {
+    max-width: 100%;
+    margin: 27px 0 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #77847b;
+    font-size: 11px;
+}
+
+.names-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.name-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e5ece6;
+    border-radius: 15px;
+    padding: 19px;
+    min-width: 0;
+    box-shadow: 0 5px 18px rgba(0,0,0,.025);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.name-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.07);
+}
+
+.name-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.name-number {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf5ef;
+    color: #087443;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.name-card-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.name-action {
+    width: 33px;
+    height: 33px;
+    border: 1px solid #e4ebe5;
+    border-radius: 9px;
+    background: #fff;
+    color: #728078;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .2s ease;
+}
+
+.name-action:hover {
+    color: #087443;
+    border-color: #087443;
+}
+
+.name-action.is-favourite {
+    color: #c24e54;
+    background: #fff3f3;
+    border-color: #f1d5d5;
+}
+
+.name-action.is-learned {
+    color: #087443;
+    background: #edf7f0;
+    border-color: #cce7d3;
+}
+
+.name-arabic {
+    color: #075d38;
+    font-family: "Amiri", "Noto Naskh Arabic", serif;
+    font-size: 36px;
+    line-height: 1.8;
+    text-align: center;
+    margin: 17px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.name-transliteration {
+    text-align: center;
+    color: #174b32;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 7px 0;
+}
+
+.name-meaning {
+    text-align: center;
+    color: #b18a35;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 6px 0 12px;
+}
+
+.name-description {
+    color: #758078;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+    margin: 0;
+}
+
+.name-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #edf0ed;
+    padding-top: 13px;
+    margin-top: 16px;
+}
+
+.name-detail-button {
+    border: 0;
+    background: transparent;
+    color: #087443;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.name-detail-button:hover {
+    color: #b18a35;
+}
+
+.name-status {
+    color: #89938c;
+    font-size: 10px;
+}
+
+.name-status.learned {
+    color: #087443;
+    font-weight: 800;
+}
+
+.names-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 15px;
+    color: #77847b;
+    font-size: 13px;
+}
+
+.names-loader {
+    width: 33px;
+    height: 33px;
+    margin: 0 auto 13px;
+    border: 3px solid #e4eee7;
+    border-top-color: #087443;
+    border-radius: 50%;
+    animation: names-spin .8s linear infinite;
+}
+
+@keyframes names-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.names-empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: #77847b;
+}
+
+.names-empty-state[hidden] {
+    display: none;
+}
+
+.empty-icon {
+    font-size: 35px;
+    color: #c69b43;
+}
+
+.names-empty-state h3 {
+    color: #174b32;
+    margin: 10px 0;
+}
+
+.names-empty-state p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.names-reflection-section {
+    margin: 55px 0 40px;
+}
+
+.reflection-card {
+    padding: 34px 22px;
+    text-align: center;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f4f8f4, #fffaf0);
+    border: 1px solid #e9e6d8;
+}
+
+.reflection-arabic {
+    font-family: "Amiri", "Noto Naskh Arabic", serif;
+    color: #075d38;
+    font-size: clamp(24px, 5vw, 34px);
+    line-height: 2;
+    margin: 17px 0;
+}
+
+.reflection-translation {
+    color: #46574c;
+    font-size: 14px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.reflection-reference {
+    display: inline-block;
+    color: #a17b2f;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.names-footer {
+    background: #06472d;
+    color: #fff;
+    text-align: center;
+    padding: 27px 15px;
+    margin-top: 35px;
+}
+
+.names-footer strong {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.names-footer p {
+    color: rgba(255,255,255,.75);
+    font-size: 12px;
+    margin: 9px 0;
+}
+
+.developer-credit {
+    display: inline-block;
+    color: #e8c56f;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 850px) {
+    .names-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .names-header {
+        padding: 12px 4%;
+    }
+
+    .names-brand-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .names-brand-text strong {
+        font-size: 12px;
+    }
+
+    .back-link {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .names-main {
+        width: 92%;
+    }
+
+    .names-hero {
+        margin-top: 17px;
+        padding: 43px 17px;
+        border-radius: 17px;
+    }
+
+    .names-intro {
+        font-size: 13px;
+    }
+
+    .names-progress-card {
+        padding: 17px;
+    }
+
+    .names-progress-card h2 {
+        font-size: 16px;
+    }
+
+    .names-progress-count strong {
+        font-size: 23px;
+    }
+
+    .names-tools-section {
+        margin-top: 37px;
+    }
+
+    .names-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .name-card {
+        padding: 17px;
+    }
+
+    .name-arabic {
+        font-size: 34px;
+    }
+
+    .names-results-heading {
+        font-size: 10px;
+    }
+
+    .reflection-card {
+        padding: 27px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .name-card,
+    .names-filter,
+    .names-progress-fill {
+        transition: none;
+    }
+
+    .names-loader {
+        animation: none;
+    }
+}

@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075b36">
+    <title>Digital Tasbih | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/tasbih.css">
+</head>
+<body>
+
+    <header class="tasbih-header">
+        <a href="islamic-centre.html" class="back-link">
+            ← Islamic Centre
+        </a>
+
+        <div class="header-brand">
+            <span class="brand-mark">☪</span>
+            <div>
+                <strong>NYW IBA</strong>
+                <small>Digital Tasbih</small>
+            </div>
+        </div>
+    </header>
+
+    <main class="tasbih-main">
+
+        <section class="tasbih-hero">
+            <span class="hero-label">YOUR DAILY DHIKR COMPANION</span>
+            <h1>Digital Tasbih</h1>
+            <p>
+                Remember Allah wherever you are. Keep track of your
+                daily remembrance with ease.
+            </p>
+
+            <div class="arabic-heading" lang="ar" dir="rtl">
+                سُبْحَانَ اللَّهِ وَبِحَمْدِهِ
+            </div>
+        </section>
+
+        <section class="dhikr-selection">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">CHOOSE YOUR DHIKR</span>
+                    <h2>What would you like to recite?</h2>
+                </div>
+            </div>
+
+            <div class="dhikr-options" id="dhikrOptions">
+
+                <button class="dhikr-option active"
+                    type="button"
+                    data-dhikr="subhanallah">
+                    <span class="dhikr-arabic" lang="ar" dir="rtl">
+                        سُبْحَانَ اللَّهِ
+                    </span>
+                    <strong>SubhanAllah</strong>
+                    <small>Glory be to Allah</small>
+                </button>
+
+                <button class="dhikr-option"
+                    type="button"
+                    data-dhikr="alhamdulillah">
+                    <span class="dhikr-arabic" lang="ar" dir="rtl">
+                        الْحَمْدُ لِلَّهِ
+                    </span>
+                    <strong>Alhamdulillah</strong>
+                    <small>All praise is for Allah</small>
+                </button>
+
+                <button class="dhikr-option"
+                    type="button"
+                    data-dhikr="allahuakbar">
+                    <span class="dhikr-arabic" lang="ar" dir="rtl">
+                        اللَّهُ أَكْبَرُ
+                    </span>
+                    <strong>Allahu Akbar</strong>
+                    <small>Allah is the Greatest</small>
+                </button>
+
+                <button class="dhikr-option"
+                    type="button"
+                    data-dhikr="custom">
+                    <span class="dhikr-arabic custom-symbol">
+                        ✦
+                    </span>
+                    <strong>Custom Dhikr</strong>
+                    <small>Choose your own remembrance</small>
+                </button>
+
+            </div>
+
+            <div class="custom-dhikr-box" id="customDhikrBox" hidden>
+                <label for="customDhikrInput">Enter your Dhikr</label>
+                <input
+                    type="text"
+                    id="customDhikrInput"
+                    maxlength="100"
+                    placeholder="Enter your preferred Dhikr"
+                >
+                <button type="button" id="saveCustomDhikr">
+                    Use This Dhikr
+                </button>
+            </div>
+        </section>
+
+        <section class="counter-card">
+
+            <div class="counter-top">
+                <span class="section-label">CURRENT RECITATION</span>
+                <span class="counter-status" id="counterStatus">
+                    Ready
+                </span>
+            </div>
+
+            <div class="current-dhikr">
+                <h2 id="currentDhikr">SubhanAllah</h2>
+                <p id="currentDhikrArabic" lang="ar" dir="rtl">
+                    سُبْحَانَ اللَّهِ
+                </p>
+            </div>
+
+            <div class="counter-display">
+                <span id="countDisplay">0</span>
+                <small>RECITATIONS</small>
+            </div>
+
+            <div class="target-progress">
+                <div class="progress-label">
+                    <span>Progress</span>
+                    <strong id="progressText">0 / 33</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <button type="button" class="count-button" id="countButton">
+                <span>✦</span>
+                TAP TO COUNT
+            </button>
+
+            <div class="counter-actions">
+                <button type="button" id="undoButton">
+                    ↶ Undo
+                </button>
+
+                <button type="button" id="resetButton">
+                    ↻ Reset
+                </button>
+            </div>
+
+        </section>
+
+        <section class="target-card">
+            <span class="section-label">SET YOUR TARGET</span>
+            <h2>Choose your recitation goal</h2>
+
+            <div class="target-options" id="targetOptions">
+                <button type="button" data-target="33" class="active">
+                    33
+                </button>
+
+                <button type="button" data-target="99">
+                    99
+                </button>
+
+                <button type="button" data-target="100">
+                    100
+                </button>
+
+                <button type="button" data-target="0">
+                    No limit
+                </button>
+            </div>
+
+            <p id="targetMessage">
+                Your current target is 33 recitations.
+            </p>
+        </section>
+
+        <section class="tasbih-summary">
+            <div>
+                <span class="summary-icon">📿</span>
+                <strong id="sessionTotal">0</strong>
+                <small>This session</small>
+            </div>
+
+            <div>
+                <span class="summary-icon">🏆</span>
+                <strong id="completedTargets">0</strong>
+                <small>Targets completed</small>
+            </div>
+
+            <div>
+                <span class="summary-icon">✨</span>
+                <strong id="allTimeTotal">0</strong>
+                <small>All-time recitations</small>
+            </div>
+        </section>
+
+        <section class="tasbih-settings">
+            <h2>Counting preferences</h2>
+
+            <label class="setting-row" for="vibrationToggle">
+                <span>
+                    <strong>Vibration feedback</strong>
+                    <small>Vibrate after each count where supported.</small>
+                </span>
+
+                <input
+                    type="checkbox"
+                    id="vibrationToggle"
+                    checked
+                >
+            </label>
+
+            <label class="setting-row" for="soundToggle">
+                <span>
+                    <strong>Sound feedback</strong>
+                    <small>Play a soft sound after each count.</small>
+                </span>
+
+                <input
+                    type="checkbox"
+                    id="soundToggle"
+                >
+            </label>
+        </section>
+
+        <section class="tasbih-reminder">
+            <h3>Remember Allah often</h3>
+            <p>
+                “O you who believe! Remember Allah with much remembrance.”
+            </p>
+            <small>Qur'an 33:41</small>
+        </section>
+
+    </main>
+
+    <footer class="tasbih-footer">
+        <p>May Allah keep your tongue moist with His remembrance.</p>
+        <small>Designed by Akanni The Tech Guy</small>
+    </footer>
+
+    <script src="js/tasbih.js"></script>
+
+</body>
+</html>

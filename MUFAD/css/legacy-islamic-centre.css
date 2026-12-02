@@ -1,0 +1,277 @@
+
+/* =================================
+   NYW IBA ISLAMIC WORSHIP CENTRE
+================================= */
+
+.islamic-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 6%;
+    background: #075C35;
+    color: #FFFFFF;
+}
+
+.islamic-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.islamic-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.islamic-brand h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.islamic-brand p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.islamic-back-link {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.islamic-back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* MAIN CONTAINER */
+
+.islamic-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+
+/* WELCOME SECTION */
+
+.islamic-welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 45px 35px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        #075C35,
+        #168B4B,
+        #0B7040
+    );
+    color: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.islamic-welcome::after {
+    content: "☪";
+    position: absolute;
+    right: 25px;
+    bottom: -55px;
+    font-size: 190px;
+    color: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.islamic-welcome-label {
+    display: inline-block;
+    margin-bottom: 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #D5F5DF;
+}
+
+.islamic-welcome h2 {
+    max-width: 600px;
+    margin: 0 0 12px;
+    font-size: clamp(25px, 5vw, 38px);
+    line-height: 1.25;
+}
+
+.islamic-welcome > p {
+    max-width: 600px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #E7F8ED;
+}
+
+.islamic-greeting {
+    position: relative;
+    z-index: 1;
+    margin-top: 25px;
+    font-size: clamp(22px, 4vw, 32px);
+    line-height: 1.8;
+    direction: rtl;
+}
+
+
+/* SECTION HEADING */
+
+.islamic-section {
+    margin-top: 45px;
+}
+
+.islamic-section-heading {
+    margin-bottom: 22px;
+}
+
+.islamic-section-heading h2 {
+    margin-bottom: 7px;
+    color: #075C35;
+    font-size: 25px;
+}
+
+.islamic-section-heading p {
+    color: #666666;
+    font-size: 14px;
+}
+
+
+/* FEATURES GRID */
+
+.islamic-features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.islamic-feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #E4EEE7;
+    border-radius: 15px;
+    background: #FFFFFF;
+    color: #111111;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.islamic-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #168B4B;
+    box-shadow: 0 10px 25px rgba(7, 92, 53, 0.12);
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    background: #EAF7EE;
+    font-size: 27px;
+}
+
+.islamic-feature-card h3 {
+    margin: 0 0 9px;
+    color: #075C35;
+    font-size: 17px;
+}
+
+.islamic-feature-card p {
+    margin: 0 0 17px;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.feature-link {
+    margin-top: auto;
+    color: #168B4B;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* FOOTER */
+
+.islamic-footer {
+    margin-top: 55px;
+    padding: 25px 15px;
+    background: #075C35;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.islamic-footer p {
+    margin: 6px 0;
+    font-size: 12px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .islamic-header {
+        padding: 14px 5%;
+    }
+
+    .islamic-brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .islamic-brand h1 {
+        font-size: 17px;
+    }
+
+    .islamic-brand p {
+        font-size: 10px;
+    }
+
+    .islamic-back-link {
+        font-size: 12px;
+    }
+
+    .islamic-container {
+        width: 92%;
+        margin: 22px auto;
+    }
+
+    .islamic-welcome {
+        padding: 30px 22px;
+        border-radius: 15px;
+    }
+
+    .islamic-welcome::after {
+        right: 5px;
+        font-size: 130px;
+    }
+
+    .islamic-features-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .islamic-feature-card {
+        padding: 20px;
+    }
+
+    .islamic-section-heading h2 {
+        font-size: 22px;
+    }
+
+}

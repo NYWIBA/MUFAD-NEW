@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087443">
+
+    <title>99 Names of Allah | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/99-names.css">
+</head>
+
+<body>
+
+    <header class="names-header">
+        <div class="names-header-inner">
+
+            <a href="islamic-centre.html" class="names-brand">
+                <div class="names-brand-mark">﷽</div>
+
+                <div class="names-brand-text">
+                    <strong>NASFAT IBA</strong>
+                    <span>NYW IBA</span>
+                </div>
+            </a>
+
+            <a href="islamic-centre.html" class="back-link">
+                <span>←</span> Islamic Centre
+            </a>
+
+        </div>
+    </header>
+
+    <main class="names-main">
+
+        <section class="names-hero">
+
+            <div class="names-hero-content">
+
+                <span class="names-eyebrow">
+                    YOUR DAILY ISLAMIC COMPANION
+                </span>
+
+                <h1>99 Names of Allah</h1>
+
+                <p class="names-arabic-heading" lang="ar" dir="rtl">
+                    أَسْمَاءُ اللَّهِ الْحُسْنَى
+                </p>
+
+                <p class="names-intro">
+                    Discover, understand and reflect upon the beautiful
+                    names and attributes of Allah. Learn their meanings
+                    and strengthen your connection with your Creator.
+                </p>
+
+                <div class="names-bismillah" lang="ar" dir="rtl">
+                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="names-progress-section">
+
+            <div class="names-progress-card">
+
+                <div class="names-progress-top">
+                    <div>
+                        <span class="section-eyebrow">YOUR LEARNING JOURNEY</span>
+                        <h2>Explore the Beautiful Names</h2>
+                    </div>
+
+                    <div class="names-progress-count">
+                        <strong id="namesLearnedCount">0</strong>
+                        <span>/ 99</span>
+                    </div>
+                </div>
+
+                <div class="names-progress-track">
+                    <div
+                        class="names-progress-fill"
+                        id="namesProgressFill">
+                    </div>
+                </div>
+
+                <p id="namesProgressText">
+                    Begin exploring the 99 beautiful names of Allah.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="names-tools-section">
+
+            <div class="names-section-heading">
+                <span class="section-eyebrow">ASMA UL HUSNA</span>
+                <h2>Explore the Names</h2>
+                <p>
+                    Search by Arabic name, transliteration or English meaning.
+                </p>
+            </div>
+
+            <div class="names-search-wrapper">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="namesSearch"
+                    placeholder="Search the 99 Names..."
+                    autocomplete="off"
+                    aria-label="Search the 99 Names of Allah">
+
+            </div>
+
+            <div class="names-filter-buttons">
+
+                <button
+                    type="button"
+                    class="names-filter active"
+                    data-filter="all">
+                    All Names
+                </button>
+
+                <button
+                    type="button"
+                    class="names-filter"
+                    data-filter="favourites">
+                    ♥ Favourites
+                </button>
+
+                <button
+                    type="button"
+                    class="names-filter"
+                    data-filter="learned">
+                    ✓ Learned
+                </button>
+
+            </div>
+
+            <div class="names-results-heading">
+                <span id="namesResultsCount">Loading names...</span>
+                <span>99 Beautiful Names</span>
+            </div>
+
+        </section>
+
+        <section class="names-grid-section">
+
+            <div
+                class="names-grid"
+                id="namesGrid"
+                aria-live="polite">
+
+                <div class="names-loading">
+                    <div class="names-loader"></div>
+                    <p>Preparing the beautiful names of Allah...</p>
+                </div>
+
+            </div>
+
+            <div
+                class="names-empty-state"
+                id="namesEmptyState"
+                hidden>
+
+                <div class="empty-icon">✦</div>
+
+                <h3>No names found</h3>
+
+                <p>
+                    Try another search or select a different category.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="names-reflection-section">
+
+            <div class="reflection-card">
+
+                <span class="section-eyebrow">A MOMENT OF REFLECTION</span>
+
+                <p class="reflection-arabic" lang="ar" dir="rtl">
+                    وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا
+                </p>
+
+                <p class="reflection-translation">
+                    "And to Allah belong the best names, so invoke Him by them."
+                </p>
+
+                <span class="reflection-reference">
+                    Qur'an 7:180
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="names-footer">
+
+        <strong>NASFAT YOUTH WING IBA BRANCH</strong>
+
+        <p>
+            Learning, worship and growing together.
+        </p>
+
+        <span class="developer-credit">
+            Designed by Akanni The Tech Guy
+        </span>
+
+    </footer>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
+    <!-- 99 Names Feature -->
+    <script src="js/99-names.js"></script>
+
+</body>
+</html>

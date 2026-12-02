@@ -1,0 +1,585 @@
+
+/* =========================================================
+   NYW IBA — SOLAT TIMES
+   Independent stylesheet
+   ========================================================= */
+
+.solat-page {
+    background: #f4f8f5;
+    color: #20352a;
+    min-height: 100vh;
+}
+
+.solat-header {
+    background: #075c35;
+    color: #ffffff;
+    padding: 16px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+}
+
+.solat-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.solat-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.solat-brand h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.solat-brand p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+.solat-back-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 9px;
+}
+
+.solat-back-link:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.solat-container {
+    width: min(1100px, 92%);
+    margin: 30px auto 50px;
+}
+
+.solat-welcome {
+    text-align: center;
+    background: linear-gradient(135deg, #075c35, #0b7548);
+    color: #ffffff;
+    padding: 48px 24px;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(7, 92, 53, 0.16);
+}
+
+.solat-eyebrow,
+.solat-small-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.solat-eyebrow {
+    color: #e7d18a;
+}
+
+.solat-welcome h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin: 14px 0;
+}
+
+.solat-welcome > p {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #e8f3ec;
+}
+
+.solat-bismillah {
+    font-size: clamp(23px, 4vw, 32px);
+    margin-top: 28px;
+    color: #f2dda0;
+    line-height: 1.8;
+}
+
+.solat-location-card,
+.solat-date-card,
+.next-prayer-card,
+.solat-settings-card,
+.solat-manual-location,
+.solat-information {
+    background: #ffffff;
+    border: 1px solid #e3ece5;
+    border-radius: 16px;
+    padding: 23px;
+    margin-top: 22px;
+    box-shadow: 0 5px 18px rgba(20, 60, 35, 0.045);
+}
+
+.solat-location-card,
+.solat-date-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.solat-small-label {
+    color: #8a7440;
+}
+
+.solat-location-card h2,
+.solat-date-card h2 {
+    font-size: 21px;
+    margin: 8px 0;
+    color: #075c35;
+}
+
+.solat-location-card p,
+.solat-date-card p {
+    color: #68776d;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+#detectLocationButton,
+#manualLocationButton,
+#refreshPrayerTimes {
+    background: #075c35;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#detectLocationButton:hover,
+#manualLocationButton:hover,
+#refreshPrayerTimes:hover {
+    background: #064629;
+    transform: translateY(-1px);
+}
+
+.solat-manual-location h3 {
+    color: #075c35;
+    margin: 0 0 18px;
+}
+
+.solat-location-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.solat-location-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.solat-location-form input,
+.solat-setting-row select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d6e2d9;
+    border-radius: 9px;
+    padding: 12px;
+    background: #fbfdfb;
+    color: #20352a;
+    font: inherit;
+    outline: none;
+}
+
+.solat-location-form input:focus,
+.solat-setting-row select:focus {
+    border-color: #075c35;
+    box-shadow: 0 0 0 3px rgba(7, 92, 53, 0.09);
+}
+
+.solat-date-icon {
+    font-size: 38px;
+}
+
+.next-prayer-card {
+    text-align: center;
+    background: linear-gradient(135deg, #fdf9ec, #fffdf6);
+    border-color: #eee2bd;
+    padding: 30px 20px;
+}
+
+.next-prayer-card h2 {
+    color: #075c35;
+    font-size: 26px;
+    margin: 12px 0;
+}
+
+.solat-countdown {
+    font-size: clamp(34px, 8vw, 48px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #a37b24;
+    font-variant-numeric: tabular-nums;
+}
+
+.next-prayer-card > p {
+    color: #6e7167;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.solat-prayer-section {
+    margin-top: 34px;
+}
+
+.solat-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.solat-section-heading h2 {
+    color: #075c35;
+    margin: 0 0 6px;
+    font-size: 23px;
+}
+
+.solat-section-heading p {
+    color: #718076;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.solat-prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.solat-prayer-card {
+    background: #ffffff;
+    border: 1px solid #e1ebe3;
+    border-radius: 14px;
+    padding: 22px 12px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.solat-prayer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(7, 92, 53, 0.08);
+}
+
+.solat-prayer-card.active {
+    border: 2px solid #b18b36;
+    background: #fffaf0;
+}
+
+.solat-prayer-icon {
+    font-size: 27px;
+}
+
+.solat-prayer-card h3 {
+    color: #075c35;
+    margin: 12px 0 7px;
+    font-size: 16px;
+}
+
+.solat-prayer-card p {
+    color: #9a772c;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.solat-message {
+    color: #68776d;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 15px;
+}
+
+.solat-settings-card {
+    margin-top: 35px;
+}
+
+.solat-settings-icon {
+    font-size: 25px;
+}
+
+.solat-setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 19px 0;
+    border-top: 1px solid #edf1ed;
+}
+
+.solat-setting-row h3 {
+    color: #075c35;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.solat-setting-row p {
+    color: #718076;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 520px;
+}
+
+.solat-setting-row select {
+    max-width: 310px;
+}
+
+.solat-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    min-width: 48px;
+    height: 26px;
+}
+
+.solat-switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.solat-switch span {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: #cbd5ce;
+    border-radius: 30px;
+    transition: 0.25s;
+}
+
+.solat-switch span::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: 0.25s;
+}
+
+.solat-switch input:checked + span {
+    background: #075c35;
+}
+
+.solat-switch input:checked + span::before {
+    transform: translateX(22px);
+}
+
+.solat-switch input:focus-visible + span {
+    outline: 3px solid #d9bd73;
+    outline-offset: 3px;
+}
+
+.solat-reminder-heading {
+    color: #075c35;
+    margin: 22px 0 12px;
+    font-size: 16px;
+}
+
+.solat-reminder-list {
+    border-top: 1px solid #edf1ed;
+}
+
+.solat-reminder-list label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 3px;
+    border-bottom: 1px solid #edf1ed;
+    color: #344c3c;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.solat-reminder-list input {
+    width: 19px;
+    height: 19px;
+    accent-color: #075c35;
+}
+
+.solat-save-button {
+    display: block;
+    width: 100%;
+    background: #075c35;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 22px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.solat-save-button:hover {
+    background: #064629;
+}
+
+.solat-information {
+    background: #fdfaf0;
+    border-color: #eee4c7;
+}
+
+.solat-information h3 {
+    color: #846622;
+    margin-top: 0;
+}
+
+.solat-information p {
+    color: #6e7167;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.solat-footer {
+    text-align: center;
+    padding: 24px 15px;
+    background: #064629;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.solat-footer p {
+    margin: 3px 0;
+}
+
+.solat-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.solat-page [hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .solat-header {
+        padding: 13px 4%;
+    }
+
+    .solat-brand img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .solat-brand h1 {
+        font-size: 17px;
+    }
+
+    .solat-back-link {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .solat-container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .solat-welcome {
+        padding: 36px 17px;
+        border-radius: 15px;
+    }
+
+    .solat-location-card,
+    .solat-date-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .solat-location-card button {
+        width: 100%;
+    }
+
+    .solat-location-form {
+        grid-template-columns: 1fr;
+    }
+
+    .solat-location-form button {
+        width: 100%;
+    }
+
+    .solat-prayer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+    }
+
+    .solat-prayer-card {
+        padding: 19px 8px;
+    }
+
+    .solat-section-heading {
+        align-items: flex-start;
+    }
+
+    .solat-section-heading h2 {
+        font-size: 20px;
+    }
+
+    .solat-setting-row {
+        align-items: flex-start;
+    }
+
+    .solat-setting-row select {
+        max-width: 55%;
+        font-size: 12px;
+    }
+
+    .solat-settings-card,
+    .solat-manual-location,
+    .solat-information {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .solat-prayer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .solat-prayer-card p {
+        font-size: 19px;
+    }
+
+    .solat-setting-row {
+        flex-direction: column;
+    }
+
+    .solat-setting-row select {
+        max-width: 100%;
+        width: 100%;
+    }
+}

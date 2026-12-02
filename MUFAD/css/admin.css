@@ -1,0 +1,490 @@
+
+/* NYW IBA ADMINISTRATOR DASHBOARD */
+
+.admin-page {
+    min-height: 100vh;
+    background: #f4f8f5;
+    color: #111111;
+}
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 7%;
+    background: #075C35;
+    color: #ffffff;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-brand img {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.admin-brand h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.admin-brand p {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 5px 0 0;
+    opacity: 0.85;
+}
+
+.admin-logout-button {
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    padding: 10px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.admin-logout-button:hover {
+    background: #ffffff;
+    color: #075C35;
+}
+
+.admin-container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+.admin-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 35px;
+    border-radius: 16px;
+    background: linear-gradient(125deg, #075C35, #168B4B);
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(7, 92, 53, 0.13);
+}
+
+.admin-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.admin-welcome h1 {
+    font-size: clamp(23px, 4vw, 32px);
+    margin: 12px 0;
+}
+
+.admin-welcome p {
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+.admin-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #8cffae;
+}
+
+.admin-overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin: 28px 0 40px;
+}
+
+.admin-stat-card {
+    padding: 23px;
+    border: 1px solid #e4ece5;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.admin-stat-card span {
+    color: #777777;
+    font-size: 12px;
+}
+
+.admin-stat-card h2 {
+    color: #075C35;
+    font-size: 29px;
+    margin: 12px 0 0;
+}
+
+.admin-section {
+    margin: 38px 0;
+    scroll-margin-top: 20px;
+}
+
+.admin-section-heading {
+    margin-bottom: 18px;
+}
+
+.admin-section-heading h2 {
+    color: #075C35;
+    font-size: 21px;
+    margin: 0 0 7px;
+}
+
+.admin-section-heading p {
+    color: #777777;
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-management-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.admin-management-card {
+    display: block;
+    padding: 24px 20px;
+    border: 1px solid #e4ece5;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.admin-management-card:hover {
+    transform: translateY(-5px);
+    border-color: #168B4B;
+    box-shadow: 0 9px 22px rgba(7,92,53,0.09);
+}
+
+.admin-card-icon {
+    font-size: 27px;
+}
+
+.admin-management-card h3 {
+    color: #075C35;
+    font-size: 15px;
+    margin: 15px 0 8px;
+}
+
+.admin-management-card p {
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.admin-content-card {
+    padding: 25px;
+    border: 1px solid #e4ece5;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+#announcementForm {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#announcementForm label {
+    color: #333333;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+#announcementForm input[type="text"],
+#announcementForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #dce6de;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+#announcementForm input:focus,
+#announcementForm textarea:focus {
+    border-color: #168B4B;
+    box-shadow: 0 0 0 3px rgba(22,139,75,0.08);
+}
+
+#announcementForm textarea {
+    resize: vertical;
+}
+
+#announcementForm .publish-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 500;
+}
+
+#announcementForm button {
+    width: fit-content;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    background: #075C35;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#announcementForm button:hover {
+    background: #168B4B;
+}
+
+#announcementForm button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#announcementMessage {
+    font-size: 13px;
+}
+
+#announcementsList {
+    margin-top: 25px;
+}
+
+.admin-announcement-item {
+    padding: 17px;
+    margin-top: 13px;
+    border: 1px solid #e5ece6;
+    border-radius: 10px;
+}
+
+.admin-announcement-item h3 {
+    color: #075C35;
+    font-size: 16px;
+}
+
+.admin-announcement-item p {
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.admin-footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #777777;
+    font-size: 12px;
+}
+
+.admin-footer p:last-child {
+    color: #075C35;
+    font-weight: 700;
+}
+
+@media (max-width: 850px) {
+    .admin-overview,
+    .admin-management-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-header {
+        padding: 14px 5%;
+    }
+
+    .admin-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .admin-brand h2 {
+        font-size: 16px;
+    }
+
+    .admin-brand p {
+        font-size: 8px;
+    }
+
+    .admin-logout-button {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .admin-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .admin-welcome {
+        padding: 23px;
+    }
+
+    .admin-overview {
+        gap: 11px;
+    }
+
+    .admin-stat-card {
+        padding: 17px;
+    }
+
+    .admin-stat-card h2 {
+        font-size: 24px;
+    }
+
+    .admin-management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-content-card {
+        padding: 17px;
+    }
+}
+
+/* ADMIN MEMBER MANAGEMENT */
+
+.member-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.member-management-header h3 {
+    color: #075C35;
+    margin-bottom: 6px;
+}
+
+.member-management-header p {
+    color: #68756c;
+    font-size: 14px;
+}
+
+.member-management-search {
+    margin: 20px 0;
+}
+
+.member-management-search input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #d8e3da;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.member-management-search input:focus {
+    border-color: #168B4B;
+    box-shadow: 0 0 0 3px rgba(22, 139, 75, 0.1);
+}
+
+.admin-members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.admin-member-card {
+    background: #ffffff;
+    border: 1px solid #e1e9e2;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-wrap: anywhere;
+}
+
+.admin-member-card img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e2f2e7;
+    margin-bottom: 12px;
+}
+
+.admin-member-card h4 {
+    color: #075C35;
+    margin-bottom: 10px;
+}
+
+.admin-member-card p {
+    color: #555555;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 5px 0;
+}
+
+.admin-message {
+    color: #68756c;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .admin-members-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-management-header {
+        align-items: flex-start;
+    }
+}
+
+/* MEMBER DELETION BUTTONS */
+
+.admin-delete-button {
+    background: #b42318;
+    color: #ffffff;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    margin-right: 8px;
+    transition: background 0.2s ease;
+}
+
+.admin-delete-button:hover {
+    background: #8f1d14;
+}
+
+.admin-delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

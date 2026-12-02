@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+    <title>Choose Account Type | MUFAD</title>
+
+    <style>
+        :root {
+            --green: #075C35;
+            --emerald: #168B4B;
+            --ivory: #F7F5ED;
+            --ink: #183326;
+            --muted: #77847B;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 28px 18px 40px;
+            background:
+                radial-gradient(circle at top right,
+                    rgba(22,139,75,.10), transparent 35%),
+                var(--ivory);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .top {
+            text-align: center;
+            margin: 12px 0 30px;
+        }
+
+        .emblem {
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            border-radius: 19px;
+            background: var(--green);
+            color: var(--ivory);
+            font-size: 29px;
+            font-weight: 800;
+            box-shadow: 0 8px 22px rgba(7,92,53,.17);
+        }
+
+        .brand {
+            color: var(--green);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .powered {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .7px;
+        }
+
+        .heading {
+            margin-bottom: 23px;
+        }
+
+        .heading h1 {
+            color: var(--green);
+            font-size: clamp(25px, 6vw, 31px);
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .choices {
+            display: grid;
+            gap: 13px;
+        }
+
+        .choice {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 15px;
+            text-align: left;
+            border: 1.5px solid #E4E9E2;
+            border-radius: 19px;
+            background: var(--white);
+            color: var(--ink);
+            cursor: pointer;
+            transition: border-color .2s, background .2s,
+                        transform .2s, box-shadow .2s;
+        }
+
+        .choice:active {
+            transform: scale(.985);
+        }
+
+        .choice.selected {
+            border-color: var(--emerald);
+            background: #F1F8F2;
+            box-shadow: 0 7px 20px rgba(7,92,53,.08);
+        }
+
+        .choice-icon {
+            flex: 0 0 49px;
+            width: 49px;
+            height: 49px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: #EAF3EC;
+            color: var(--green);
+            font-size: 23px;
+        }
+
+        .choice-copy {
+            flex: 1;
+        }
+
+        .choice-copy h2 {
+            margin-bottom: 5px;
+            color: var(--green);
+            font-size: 15px;
+        }
+
+        .choice-copy p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .radio {
+            flex: 0 0 21px;
+            width: 21px;
+            height: 21px;
+            display: grid;
+            place-items: center;
+            border: 1.5px solid #C8D2C9;
+            border-radius: 50%;
+        }
+
+        .choice.selected .radio {
+            border: 6px solid var(--emerald);
+        }
+
+        .continue {
+            width: 100%;
+            min-height: 54px;
+            margin-top: 25px;
+            border: 0;
+            border-radius: 16px;
+            background: var(--green);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 9px 20px rgba(7,92,53,.17);
+        }
+
+        .continue:disabled {
+            background: #AAB9AE;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            margin-top: 17px;
+            padding: 13px 14px;
+            border: 1px solid #E4E9E2;
+            border-radius: 13px;
+            background: #FFFFFF;
+            color: #647268;
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #FCEEEE;
+            color: #9B2929;
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .footer {
+            margin-top: 28px;
+            color: #89938B;
+            font-size: 11px;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="css/mufad-premium.css">
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="top">
+        <div class="emblem">M</div>
+        <div class="brand">MUFAD</div>
+        <p class="powered">POWERED BY NYW IBA</p>
+    </header>
+
+    <section class="heading">
+        <h1>Choose your account type</h1>
+        <p>
+            Welcome to MUFAD. Select the option that best describes
+            how you want to use the platform.
+        </p>
+    </section>
+
+    <section class="choices" aria-label="Account categories">
+
+        <button class="choice" type="button"
+            data-account-type="nasfat_member"
+            aria-pressed="false">
+
+            <span class="choice-icon">🕌</span>
+
+            <span class="choice-copy">
+                <h2>NASFAT Member</h2>
+                <p>
+                    I am a NASFAT member and want to join or access
+                    my NASFAT community membership and services.
+                </p>
+            </span>
+
+            <span class="radio"></span>
+        </button>
+
+        <button class="choice" type="button"
+            data-account-type="general_muslim"
+            aria-pressed="false">
+
+            <span class="choice-icon">📖</span>
+
+            <span class="choice-copy">
+                <h2>General Muslim</h2>
+                <p>
+                    I want to explore Islamic learning, Qur’an,
+                    worship tools and general community features.
+                </p>
+            </span>
+
+            <span class="radio"></span>
+        </button>
+
+    </section>
+
+    <button class="continue" id="continueButton" disabled>
+        Continue
+    </button>
+
+    <div class="message" id="message" role="status"></div>
+
+    <div class="notice">
+        Your account category determines your initial access.
+        Community membership is managed separately and may require
+        approval by the relevant branch, group or administrator.
+    </div>
+
+    <footer class="footer">
+        MUFAD · Your Faith. Your Growth. Your Community.
+    </footer>
+
+</main>
+
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const choices = document.querySelectorAll(".choice");
+    const continueButton = document.getElementById("continueButton");
+    const message = document.getElementById("message");
+
+    const ACCOUNT_TYPE_KEY = "mufad_pending_account_type";
+
+    let selectedType = "";
+
+    choices.forEach(function (choice) {
+
+        choice.addEventListener("click", function () {
+
+            choices.forEach(function (item) {
+                item.classList.remove("selected");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            choice.classList.add("selected");
+            choice.setAttribute("aria-pressed", "true");
+
+            selectedType = choice.dataset.accountType;
+
+            continueButton.disabled = false;
+            message.classList.remove("show");
+
+        });
+
+    });
+
+    continueButton.addEventListener("click", function () {
+
+        if (!selectedType) return;
+
+        continueButton.disabled = true;
+        continueButton.textContent = "Please wait...";
+
+        try {
+
+            if (
+                selectedType !== "nasfat_member" &&
+                selectedType !== "general_muslim"
+            ) {
+                throw new Error("Invalid account selection.");
+            }
+
+            localStorage.setItem(
+                ACCOUNT_TYPE_KEY,
+                selectedType
+            );
+
+            window.location.replace("auth-callback.html");
+
+        } catch (error) {
+
+            console.error("MUFAD account selection error:", error);
+
+            message.textContent =
+                "We couldn't save your selection. Please try again.";
+
+            message.classList.add("show");
+
+            continueButton.disabled = false;
+            continueButton.textContent = "Continue";
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

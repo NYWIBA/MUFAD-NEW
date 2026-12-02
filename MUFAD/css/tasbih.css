@@ -1,0 +1,532 @@
+
+.tasbih-header {
+    min-height: 75px;
+    padding: 14px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #075b36;
+    color: #fff;
+}
+
+.tasbih-header a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-mark {
+    font-size: 28px;
+    color: #e8c66a;
+}
+
+.header-brand strong,
+.header-brand small {
+    display: block;
+}
+
+.header-brand small {
+    margin-top: 3px;
+    opacity: .8;
+}
+
+.tasbih-main {
+    width: min(100% - 28px, 760px);
+    margin: 25px auto 45px;
+}
+
+.tasbih-hero {
+    background: linear-gradient(135deg, #075b36, #0c8050);
+    color: #fff;
+    padding: 38px 22px;
+    text-align: center;
+    border-radius: 22px;
+}
+
+.hero-label,
+.section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-label {
+    color: #f1d88e;
+}
+
+.tasbih-hero h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    margin: 14px 0 10px;
+}
+
+.tasbih-hero p {
+    max-width: 440px;
+    margin: auto;
+    line-height: 1.7;
+    opacity: .9;
+}
+
+.arabic-heading {
+    margin-top: 20px;
+    font-size: 27px;
+    color: #f1d88e;
+}
+
+.dhikr-selection,
+.target-card,
+.tasbih-settings,
+.tasbih-reminder {
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #202820);
+    border: 1px solid var(--border-color, #e7ece8);
+    border-radius: 20px;
+    padding: 22px;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .04);
+}
+
+.section-label {
+    color: #16834d;
+}
+
+.section-heading h2,
+.target-card h2 {
+    font-size: 20px;
+    margin: 8px 0 18px;
+}
+
+.dhikr-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dhikr-option {
+    border: 1px solid var(--border-color, #e2eae4);
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #202820);
+    padding: 17px 10px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-height: 125px;
+    transition: .2s ease;
+}
+
+.dhikr-option.active {
+    border: 2px solid #16834d;
+    background: #edf7f0;
+}
+
+.dhikr-arabic {
+    color: #075b36;
+    font-size: 24px;
+    min-height: 34px;
+}
+
+.custom-symbol {
+    font-size: 28px;
+}
+
+.dhikr-option strong {
+    font-size: 14px;
+}
+
+.dhikr-option small {
+    font-size: 11px;
+    color: var(--muted-color, #758078);
+}
+
+.custom-dhikr-box {
+    margin-top: 17px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color, #e7ece8);
+}
+
+.custom-dhikr-box label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.custom-dhikr-box input {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px;
+    border: 1px solid #dce6df;
+    border-radius: 10px;
+    font: inherit;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #202820);
+}
+
+.custom-dhikr-box button {
+    width: 100%;
+    margin-top: 10px;
+    min-height: 43px;
+    border: 0;
+    border-radius: 10px;
+    background: #075b36;
+    color: #fff;
+    font-weight: 700;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.counter-card {
+    background: linear-gradient(150deg, #075b36, #06462c);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px 20px;
+    margin-top: 20px;
+    box-shadow: 0 12px 30px rgba(0, 65, 35, .18);
+}
+
+.counter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.counter-top .section-label {
+    color: #d5e9dc;
+}
+
+.counter-status {
+    font-size: 11px;
+    color: #f1d88e;
+    font-weight: 700;
+}
+
+.current-dhikr {
+    text-align: center;
+    margin: 24px 0 8px;
+}
+
+.current-dhikr h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.current-dhikr p {
+    color: #f1d88e;
+    font-size: 25px;
+    margin: 10px 0 0;
+}
+
+.counter-display {
+    text-align: center;
+    padding: 17px 0 20px;
+}
+
+.counter-display > span {
+    display: block;
+    font-size: clamp(70px, 18vw, 100px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+.counter-display small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d5e9dc;
+    font-weight: 800;
+}
+
+.target-progress {
+    margin: 10px 0 24px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 9px;
+    color: #e1eee5;
+}
+
+.progress-track {
+    height: 9px;
+    background: rgba(255, 255, 255, .18);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #e8c66a;
+    border-radius: inherit;
+    transition: width .25s ease;
+}
+
+.count-button {
+    width: min(100%, 260px);
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: auto;
+    border: 3px solid #f1d88e;
+    border-radius: 18px;
+    background: #e8c66a;
+    color: #164a30;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #b28c35;
+    transition: transform .1s ease, box-shadow .1s ease;
+    touch-action: manipulation;
+}
+
+.count-button span {
+    font-size: 22px;
+}
+
+.count-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #b28c35;
+}
+
+.counter-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.counter-actions button {
+    min-width: 105px;
+    min-height: 42px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.counter-actions button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.target-card h2 {
+    margin-bottom: 16px;
+}
+
+.target-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.target-options button {
+    min-height: 46px;
+    border: 1px solid #dce6df;
+    border-radius: 11px;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #202820);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.target-options button.active {
+    background: #075b36;
+    color: #fff;
+    border-color: #075b36;
+}
+
+.target-card > p {
+    margin: 14px 0 0;
+    color: var(--muted-color, #758078);
+    font-size: 12px;
+}
+
+.tasbih-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tasbih-summary > div {
+    min-width: 0;
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, #e7ece8);
+    border-radius: 15px;
+    padding: 16px 8px;
+    text-align: center;
+}
+
+.summary-icon {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.tasbih-summary strong,
+.tasbih-summary small {
+    display: block;
+}
+
+.tasbih-summary strong {
+    font-size: 22px;
+    color: #075b36;
+    font-variant-numeric: tabular-nums;
+}
+
+.tasbih-summary small {
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--muted-color, #758078);
+}
+
+.tasbih-settings h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border-color, #e7ece8);
+    cursor: pointer;
+}
+
+.setting-row strong,
+.setting-row small {
+    display: block;
+}
+
+.setting-row strong {
+    font-size: 13px;
+}
+
+.setting-row small {
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted-color, #758078);
+    line-height: 1.5;
+}
+
+.setting-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: #075b36;
+    flex-shrink: 0;
+}
+
+.tasbih-reminder {
+    border-left: 4px solid #d5a52f;
+}
+
+.tasbih-reminder h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.tasbih-reminder p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 8px;
+}
+
+.tasbih-reminder small {
+    color: #16834d;
+    font-weight: 700;
+}
+
+.tasbih-footer {
+    padding: 25px 15px;
+    text-align: center;
+    color: var(--muted-color, #758078);
+}
+
+.tasbih-footer p {
+    color: #075b36;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.tasbih-footer small {
+    font-size: 11px;
+}
+
+@media (max-width: 480px) {
+    .tasbih-header {
+        padding: 13px 14px;
+    }
+
+    .tasbih-header a {
+        font-size: 12px;
+    }
+
+    .tasbih-main {
+        width: calc(100% - 22px);
+        margin-top: 15px;
+    }
+
+    .tasbih-hero {
+        padding: 30px 16px;
+    }
+
+    .dhikr-selection,
+    .target-card,
+    .tasbih-settings,
+    .tasbih-reminder {
+        padding: 17px;
+    }
+
+    .counter-card {
+        padding: 20px 15px;
+    }
+
+    .dhikr-options {
+        gap: 9px;
+    }
+
+    .dhikr-option {
+        min-height: 120px;
+        padding: 13px 7px;
+    }
+
+    .tasbih-summary {
+        gap: 6px;
+    }
+
+    .tasbih-summary > div {
+        padding: 13px 5px;
+    }
+
+    .tasbih-summary strong {
+        font-size: 19px;
+    }
+
+    .tasbih-summary small {
+        font-size: 9px;
+    }
+}

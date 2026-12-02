@@ -1,0 +1,329 @@
+
+.quran-page {
+    background: #f5f8f5;
+    color: #111;
+}
+
+.quran-header {
+    background: #075C35;
+    color: #fff;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.quran-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quran-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.quran-brand h1 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.quran-brand p {
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+.quran-back-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.quran-container {
+    width: 92%;
+    max-width: 1050px;
+    margin: 25px auto;
+}
+
+.quran-welcome {
+    background: linear-gradient(135deg, #075C35, #168B4B);
+    color: #fff;
+    padding: 35px 25px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.quran-welcome > span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.quran-welcome h2 {
+    font-size: 25px;
+    margin: 15px 0 10px;
+}
+
+.quran-welcome p {
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 14px;
+}
+
+.quran-bismillah {
+    font-size: 27px;
+    direction: rtl;
+    margin-top: 25px;
+    line-height: 1.9;
+}
+
+.quran-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.quran-search-box,
+.quran-select-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quran-controls label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.quran-controls input,
+.quran-controls select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d7e1d9;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.quran-controls input:focus,
+.quran-controls select:focus {
+    border-color: #168B4B;
+}
+
+.quran-progress-card,
+.last-reading-card {
+    background: #fff;
+    border: 1px solid #e3ebe4;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.quran-progress-card h3,
+.last-reading-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.quran-progress-card p,
+.last-reading-card p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.quran-progress-icon {
+    font-size: 30px;
+}
+
+.surah-information {
+    background: #e8f4eb;
+    border: 1px solid #cfe5d4;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.surah-information h2 {
+    font-size: 32px;
+    margin: 0 0 8px;
+    direction: rtl;
+}
+
+.surah-information h3 {
+    margin: 0 0 8px;
+    color: #075C35;
+}
+
+.surah-information p {
+    margin: 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.quran-reading-area {
+    background: #fff;
+    border: 1px solid #e3ebe4;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.quran-reading-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.quran-reading-heading h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+}
+
+.quran-reading-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+#fontIncrease {
+    background: #e8f4eb;
+    color: #075C35;
+    border: 1px solid #cfe5d4;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quran-message {
+    text-align: center;
+    color: #666;
+    padding: 20px 10px;
+    font-size: 14px;
+}
+
+.quran-verses {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quran-verse {
+    border-bottom: 1px solid #e9eee9;
+    padding: 18px 5px;
+}
+
+.quran-verse:last-child {
+    border-bottom: none;
+}
+
+.quran-verse-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e8f4eb;
+    color: #075C35;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.quran-arabic {
+    font-size: 30px;
+    line-height: 2.1;
+    text-align: right;
+    direction: rtl;
+    color: #111;
+    margin: 0 0 15px;
+    font-family: "Traditional Arabic", "Noto Naskh Arabic", serif;
+}
+
+.quran-translation {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.last-reading-card {
+    display: block;
+    margin-top: 25px;
+}
+
+#continueReading {
+    margin-top: 15px;
+    background: #075C35;
+    color: #fff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.quran-footer {
+    background: #075C35;
+    color: #fff;
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+.quran-footer p {
+    margin: 6px 0;
+}
+
+@media (max-width: 650px) {
+
+    .quran-header {
+        padding: 13px 4%;
+    }
+
+    .quran-container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .quran-welcome {
+        padding: 28px 17px;
+    }
+
+    .quran-welcome h2 {
+        font-size: 21px;
+    }
+
+    .quran-bismillah {
+        font-size: 23px;
+    }
+
+    .quran-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .quran-reading-area {
+        padding: 15px;
+    }
+
+    .quran-arabic {
+        font-size: 27px;
+    }
+
+}

@@ -1,0 +1,227 @@
+
+/* ==========================================
+   MUFAD — PREMIUM DESIGN SYSTEM
+   Your Faith. Your Growth. Your Community.
+========================================== */
+
+:root {
+    --mufad-green: #075c3b;
+    --mufad-deep: #043d2a;
+    --mufad-emerald: #15945b;
+    --mufad-mint: #e8f4ed;
+    --mufad-cream: #f7f8f4;
+    --mufad-white: #ffffff;
+    --mufad-ink: #172b21;
+    --mufad-muted: #718078;
+    --mufad-border: #e3ebe5;
+    --mufad-shadow: 0 14px 38px rgba(12,57,35,.075);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--mufad-cream) !important;
+    color: var(--mufad-ink) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    line-height: 1.6;
+}
+
+button, a, input, select, textarea {
+    transition: all .2s ease;
+}
+
+/* Navigation */
+
+.topbar {
+    background: linear-gradient(
+        110deg,
+        var(--mufad-deep),
+        var(--mufad-green),
+        var(--mufad-emerald)
+    ) !important;
+    box-shadow: 0 8px 24px rgba(4,61,42,.13);
+}
+
+.brand {
+    letter-spacing: .7px;
+}
+
+/* Main welcome sections */
+
+.welcome,
+.hero,
+.overview-card {
+    border-radius: 24px !important;
+    box-shadow: 0 18px 42px rgba(4,61,42,.15);
+}
+
+/* Dashboard cards */
+
+.tile,
+.panel,
+.card,
+.stat-card,
+.management-card,
+.directory-card,
+.unit-card,
+.request-card,
+.choice {
+    background: var(--mufad-white) !important;
+    border: 1px solid var(--mufad-border) !important;
+    border-radius: 19px !important;
+    box-shadow: var(--mufad-shadow) !important;
+}
+
+.tile {
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(12,57,35,.12) !important;
+}
+
+.tile-icon,
+.choice-icon,
+.management-icon {
+    border-radius: 15px !important;
+    background: var(--mufad-mint) !important;
+    color: var(--mufad-green) !important;
+}
+
+/* Headings */
+
+.section-heading h2,
+.section-title,
+.page-heading h1 {
+    color: var(--mufad-green);
+    letter-spacing: -.4px;
+}
+
+/* Buttons */
+
+.top-button,
+.button,
+button,
+.google-button {
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.primary,
+.button.primary,
+.button-primary {
+    background: linear-gradient(
+        120deg,
+        var(--mufad-green),
+        var(--mufad-emerald)
+    ) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 7px 17px rgba(7,92,59,.16);
+}
+
+.top-button:hover,
+button:hover {
+    filter: brightness(1.04);
+}
+
+/* Forms */
+
+input,
+select,
+textarea {
+    border: 1px solid #dce7df !important;
+    border-radius: 11px !important;
+    background: white !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: var(--mufad-emerald) !important;
+    box-shadow: 0 0 0 4px rgba(21,148,91,.11) !important;
+}
+
+/* Messages and status labels */
+
+.message,
+.notice,
+.status-pill,
+.account-label,
+.approval-pill {
+    border-radius: 13px;
+}
+
+/* Tables */
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    background: var(--mufad-mint);
+    color: var(--mufad-green);
+}
+
+td, th {
+    border-color: var(--mufad-border);
+}
+
+/* Islamic Centre and Quran pages */
+
+.islamic-tile,
+.islamic-tile-link {
+    border-radius: 18px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.islamic-tile:hover,
+.islamic-tile-link:hover {
+    transform: translateY(-3px);
+}
+
+/* Footer */
+
+footer {
+    color: var(--mufad-muted);
+}
+
+/* Mobile optimisation */
+
+@media (max-width: 700px) {
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .welcome,
+    .hero,
+    .overview-card {
+        border-radius: 20px !important;
+    }
+
+    .tile,
+    .panel,
+    .card {
+        border-radius: 16px !important;
+    }
+}
+
+/* Accessibility */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(21,148,91,.45);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

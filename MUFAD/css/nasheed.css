@@ -1,0 +1,404 @@
+
+/* =====================================
+   NYW IBA NASHEED CENTRE
+===================================== */
+
+.nasheed-page {
+    background: #f5f8f5;
+    color: #24352a;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.nasheed-header {
+    background: #168b4b;
+    color: #ffffff;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.nasheed-back-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.nasheed-back-link:hover {
+    background: #ffffff;
+    color: #168b4b;
+}
+
+.nasheed-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nasheed-brand img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.nasheed-brand h1 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.nasheed-brand p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #e3f5e9;
+}
+
+/* MAIN CONTENT */
+
+.nasheed-main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+/* INTRODUCTION */
+
+.nasheed-intro {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(135deg, #e5f5e9, #ffffff);
+    border-radius: 18px;
+    border-bottom: 4px solid #d5aa38;
+    margin-bottom: 30px;
+}
+
+.nasheed-label {
+    display: inline-block;
+    color: #168b4b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.nasheed-intro h2 {
+    color: #116b39;
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 0 0 12px;
+}
+
+.nasheed-intro p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: #637168;
+}
+
+/* SEARCH AND FILTER */
+
+.nasheed-search-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.nasheed-search-section input,
+.nasheed-search-section select {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #d9e5dc;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #24352a;
+    font-size: 15px;
+    outline: none;
+}
+
+.nasheed-search-section input:focus,
+.nasheed-search-section select:focus {
+    border-color: #168b4b;
+    box-shadow: 0 0 0 3px rgba(22,139,75,0.1);
+}
+
+/* COLLECTION */
+
+.nasheed-library-section,
+.nasheed-player-section,
+.nasheed-favourites-section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.nasheed-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.nasheed-section-heading h2,
+.nasheed-player-section h2,
+.nasheed-favourites-section h2 {
+    color: #116b39;
+    margin: 0 0 7px;
+}
+
+.nasheed-section-heading p {
+    color: #78847c;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* NASHEED GRID */
+
+.nasheed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.nasheed-grid > * {
+    min-width: 0;
+}
+
+.nasheed-card {
+    background: #f8fbf8;
+    border: 1px solid #e1ebe3;
+    border-radius: 13px;
+    padding: 18px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.nasheed-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(22,139,75,0.1);
+}
+
+.nasheed-card h3 {
+    color: #116b39;
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.nasheed-card p {
+    color: #718076;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.nasheed-card button {
+    background: #168b4b;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.nasheed-card button:hover {
+    background: #106b39;
+}
+
+.nasheed-card .nasheed-favourite-button {
+    background: #fff5dc;
+    color: #997018;
+    border: 1px solid #ead59b;
+    margin-left: 6px;
+}
+
+.nasheed-card .nasheed-favourite-button:hover {
+    background: #f5e7bd;
+}
+
+/* PLAYER */
+
+.nasheed-player-section {
+    border-top: 4px solid #d5aa38;
+}
+
+.nasheed-player-section h2 {
+    margin-bottom: 18px;
+}
+
+#nowPlayingTitle {
+    color: #168b4b;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+#nowPlayingArtist {
+    color: #77847a;
+    margin-bottom: 18px;
+}
+
+#nasheedPlayer {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.nasheed-player-section label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #536359;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+#nasheedAutoplay {
+    accent-color: #168b4b;
+    width: 17px;
+    height: 17px;
+}
+
+/* FAVOURITES */
+
+.nasheed-favourites-section {
+    border-left: 4px solid #d5aa38;
+}
+
+#nasheedFavourites {
+    margin-top: 15px;
+    color: #718076;
+    line-height: 1.8;
+}
+
+/* MESSAGES */
+
+#nasheedMessage {
+    color: #168b4b;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+.nasheed-footer {
+    background: #116b39;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+}
+
+.nasheed-footer p {
+    margin: 7px 0;
+    font-size: 13px;
+}
+
+.nasheed-footer p:nth-child(2) {
+    color: #f2d78c;
+    font-weight: 600;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .nasheed-header {
+        padding: 15px 5%;
+    }
+
+    .nasheed-main {
+        width: 92%;
+        margin: 22px auto;
+    }
+
+    .nasheed-search-section {
+        grid-template-columns: 1fr;
+    }
+
+    .nasheed-intro {
+        padding: 35px 16px;
+    }
+
+    .nasheed-library-section,
+    .nasheed-player-section,
+    .nasheed-favourites-section {
+        padding: 18px;
+    }
+
+    .nasheed-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nasheed-brand h1 {
+        font-size: 18px;
+    }
+
+    .nasheed-brand img {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Copyright Review Centre */
+
+.copyright-review-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dce9df;
+    border-left: 5px solid #168b4b;
+    border-radius: 12px;
+}
+
+.copyright-review-section h3 {
+    color: #168b4b;
+    margin-bottom: 10px;
+}
+
+.copyright-review-section p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+#copyrightReviewSummary {
+    margin: 15px 0;
+    padding: 12px;
+    background: #f0f8f2;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+#copyrightReviewList {
+    display: grid;
+    gap: 12px;
+}
+
+.copyright-review-card {
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.copyright-review-card h4 {
+    color: #166534;
+    margin-bottom: 8px;
+}
+
+.copyright-review-card p {
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}

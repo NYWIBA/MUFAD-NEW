@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#168B4B">
+
+    <title>Legacy NASFAT Member Dashboard | MUFAD</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+
+        <div class="dashboard-brand">
+            <img src="images/nasfat-iba-logo.png" alt="NASFAT IBA Logo">
+
+            <div>
+                <h2>NYW IBA</h2>
+                <p>NASFAT YOUTH WING IBA BRANCH</p>
+            </div>
+        </div>
+
+        <button id="logoutButton" class="logout-button">
+            Log Out
+        </button>
+
+    </header>
+
+    <main class="dashboard-main">
+
+        <!-- WELCOME -->
+
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-label">MEMBER DASHBOARD</p>
+
+                <h1>
+                    Assalamu Alaikum,
+                    <span id="memberName">Member</span>
+                </h1>
+
+                <p>Welcome to the NYW IBA members' community.</p>
+            </div>
+
+            <img
+                id="memberPhoto"
+                class="member-photo"
+                src="images/nasfat-iba-logo.png"
+                alt="Member profile picture"
+            >
+
+        </section>
+
+        <!-- OVERVIEW -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-card">
+                <span>Membership</span>
+                <h3>Active Member</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <span>Branch</span>
+                <h3>IBA Branch</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <span>Account</span>
+                <h3 id="accountStatus">Checking...</h3>
+            </div>
+
+        </section>
+
+        <!-- MEMBER DIRECTORY -->
+
+        <section class="dashboard-section" id="memberDirectory">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Member Directory</h2>
+                    <p>Connect with fellow NYW IBA members.</p>
+                </div>
+
+                <a href="members.html" class="edit-profile-link">
+                    Explore Members →
+                </a>
+
+            </div>
+
+            <div class="empty-dashboard-card">
+                <p>
+                    Discover members, their skills, educational
+                    backgrounds and professional experiences.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- MY PROFILE -->
+
+        <section class="dashboard-section" id="myProfile">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Profile</h2>
+                    <p>Your membership information.</p>
+                </div>
+
+                <a href="profile-setup.html" class="edit-profile-link">
+                    Edit Profile
+                </a>
+
+            </div>
+
+            <div class="profile-details">
+
+                <div>
+                    <span>Full Name</span>
+                    <strong id="profileFullName">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Phone Number</span>
+                    <strong id="profilePhone">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Date of Birth</span>
+                    <strong id="profileDOB">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Education</span>
+                    <strong id="profileEducation">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Institution</span>
+                    <strong id="profileInstitution">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Profession</span>
+                    <strong id="profileProfession">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Skills</span>
+                    <strong id="profileSkills">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Location</span>
+                    <strong id="profileLocation">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>How I Can Contribute</span>
+                    <strong id="profileContribution">Loading...</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+
+        <section class="dashboard-section" id="announcements">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Announcements</h2>
+                    <p>Important updates from the branch.</p>
+                </div>
+
+            </div>
+
+            <div
+                id="memberAnnouncements"
+                class="member-updates-list"
+                aria-live="polite"
+            >
+                <p>Loading announcements...</p>
+            </div>
+
+        </section>
+
+        <!-- EVENTS -->
+
+        <section class="dashboard-section" id="events">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Events & Programmes</h2>
+                    <p>Stay informed about upcoming activities.</p>
+                </div>
+
+            </div>
+
+            <div
+                id="memberEvents"
+                class="member-updates-list"
+                aria-live="polite"
+            >
+                <p>Loading upcoming events...</p>
+            </div>
+
+        </section>
+
+<!-- ISLAMIC WORSHIP CENTRE -->
+
+<section class="dashboard-section" id="islamicWorship">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Islamic Worship Centre</h2>
+            <p>
+                Strengthen your faith through Qur'an,
+                prayer and Islamic knowledge.
+            </p>
+        </div>
+
+        <a href="islamic-centre.html" class="edit-profile-link">
+            Explore Islamic Centre →
+        </a>
+
+    </div>
+
+    <div class="empty-dashboard-card">
+
+        <p>
+            Read the Holy Qur'an, check daily Solat times,
+            explore the 99 Names of Allah, learn Duas and Adhkar,
+            find the Qibla and access other Islamic resources.
+        </p>
+
+        <a href="islamic-centre.html" class="edit-profile-link">
+            Enter Islamic Worship Centre →
+        </a>
+
+    </div>
+
+</section>
+
+        <!-- ISLAMIC AUDIO LIBRARY -->
+
+        <section class="dashboard-section" id="audioLibrary">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Islamic Audio Library</h2>
+                    <p>
+                        Qur'an recitations, Nasheeds and Islamic lectures.
+                    </p>
+                </div>
+
+                <a href="audio-library.html" class="edit-profile-link">
+                    Explore Audio →
+                </a>
+
+            </div>
+
+            <div class="empty-dashboard-card">
+
+                <p>
+                    Explore Islamic audio resources uploaded
+                    for NYW IBA members.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="dashboard-footer">
+
+        <p>
+            © <span id="year"></span>
+            NASFAT YOUTH WING IBA BRANCH.
+        </p>
+
+        <p>Designed by Akanni The Tech Guy</p>
+
+    </footer>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/legacy-dashboard.js"></script>
+
+</body>
+</html>

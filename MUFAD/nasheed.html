@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#168B4B">
+
+    <title>Nasheed Centre | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/nasheed.css">
+
+</head>
+
+<body class="nasheed-page">
+
+    <!-- HEADER -->
+
+    <header class="nasheed-header">
+
+        <a href="dashboard.html" class="nasheed-back-link">
+            ← Dashboard
+        </a>
+
+        <div class="nasheed-brand">
+
+            <img
+                src="images/nasfat-iba-logo.png"
+                alt="NASFAT IBA Logo"
+            >
+
+            <div>
+                <h1>NYW IBA</h1>
+                <p>Nasheed & Islamic Audio Centre</p>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="nasheed-main">
+
+        <!-- INTRODUCTION -->
+
+        <section class="nasheed-intro">
+
+            <span class="nasheed-label">
+                LISTEN AND REFLECT
+            </span>
+
+            <h2>Nasheed & Islamic Audio Centre</h2>
+
+            <p>
+                Explore inspiring Islamic songs and spiritual
+                reminders in Arabic, English, Yoruba, Hausa,
+                Urdu, Hindi and other languages.
+            </p>
+
+        </section>
+
+
+        <!-- ADMINISTRATOR MANAGEMENT PANEL -->
+
+        <section
+            id="nasheedAdminPanel"
+            class="nasheed-admin-section"
+            hidden
+        >
+
+            <div class="nasheed-section-heading">
+
+                <div>
+                    <h2>Nasheed Management</h2>
+
+                    <p>
+                        Administrator controls for the
+                        Nasheed collection.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ADD / EDIT NASHEED FORM -->
+
+            <form id="nasheedAdminForm">
+
+                <input
+                    type="hidden"
+                    id="nasheedEditId"
+                >
+
+                <h3 id="nasheedFormHeading">
+                    Add New Nasheed
+                </h3>
+
+
+                <label for="adminNasheedTitle">
+                    Nasheed Title
+                </label>
+
+                <input
+                    type="text"
+                    id="adminNasheedTitle"
+                    placeholder="Enter Nasheed title"
+                    maxlength="200"
+                    required
+                >
+
+
+                <label for="adminNasheedArtist">
+                    Artist / Performer
+                </label>
+
+                <input
+                    type="text"
+                    id="adminNasheedArtist"
+                    placeholder="Enter artist name"
+                    maxlength="200"
+                >
+
+
+                <label for="adminNasheedLanguage">
+                    Language
+                </label>
+
+                <select
+                    id="adminNasheedLanguage"
+                    required
+                >
+
+                    <option value="Arabic">Arabic</option>
+                    <option value="English">English</option>
+                    <option value="Yoruba">Yoruba</option>
+                    <option value="Hausa">Hausa</option>
+                    <option value="Urdu">Urdu</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+
+                <label for="adminNasheedDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="adminNasheedDescription"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Write a short description..."
+                ></textarea>
+
+
+                <label for="adminNasheedFile">
+                    Audio Recording
+                </label>
+
+                <input
+                    type="file"
+                    id="adminNasheedFile"
+                    accept="audio/mpeg,audio/mp3,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/x-wav,audio/webm"
+                >
+
+                <p class="nasheed-admin-note">
+                    Supported formats include MP3, WAV, AAC,
+                    OGG and WebM. Select a recording when
+                    adding a new Nasheed.
+                </p>
+
+
+                <label class="nasheed-publish-option">
+
+                    <input
+                        type="checkbox"
+                        id="adminNasheedPublish"
+                    >
+
+                    Publish this Nasheed immediately
+
+                </label>
+
+
+                <div class="nasheed-admin-actions">
+
+                    <button
+                        type="submit"
+                        id="saveNasheedButton"
+                    >
+                        Save Nasheed
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelNasheedEdit"
+                        hidden
+                    >
+                        Cancel Editing
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <p
+                id="nasheedAdminMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- EXTERNAL NASHEED CATALOGUE IMPORT -->
+
+            <div class="nasheed-import-panel">
+
+                <h3>External Nasheed Catalogue</h3>
+
+                <p>
+                    Import the 110 tracks from the
+                    Nasheed Directory catalogue.
+                </p>
+
+                <p class="nasheed-admin-note">
+                    Imported tracks will remain unpublished
+                    until their licensing rights and source
+                    permissions have been reviewed.
+                </p>
+
+                <button
+                    type="button"
+                    id="importNasheedCatalogueButton"
+                >
+                    Import 110 Catalogue Tracks
+                </button>
+
+                <p
+                    id="nasheedImportMessage"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+
+            <!-- ADMIN NASHEED LIST -->
+
+            <div class="nasheed-admin-library">
+<section class="copyright-review-section">
+    <h3>Copyright Review Centre</h3>
+    
+    <p>
+        Review recording licences, source permissions
+        and attribution before publication.
+    </p>
+    
+    <div id="copyrightReviewSummary">
+        Loading copyright review information...
+    </div>
+    
+    <div id="copyrightReviewList"></div>
+
+<div id="copyrightEvidenceEditor" style="display:none;">
+    <h3>Copyright Evidence</h3>
+    <input type="hidden" id="copyrightEvidenceNasheedId">
+
+    <label for="copyrightEvidenceText">
+        Evidence of copyright permission
+    </label>
+
+    <textarea
+        id="copyrightEvidenceText"
+        rows="5"
+        placeholder="Enter the licence details, rights-holder permission, or public-domain evidence..."
+    ></textarea>
+
+    <button type="button" id="saveCopyrightEvidence">
+        Save Copyright Evidence
+    </button>
+
+    <p id="copyrightEvidenceMessage"></p>
+</div>  
+</section>
+                <h3>Manage Existing Nasheeds</h3>
+
+                <p>
+                    Edit details, change publication status
+                    or remove recordings.
+                </p>
+<div class="nasheed-admin-filters">
+
+    <input
+        type="search"
+        id="nasheedAdminSearch"
+        placeholder="Search catalogue by title or artist..."
+        aria-label="Search admin Nasheed catalogue"
+    >
+
+    <select
+        id="nasheedAdminSourceFilter"
+        aria-label="Filter by source"
+    >
+        <option value="all">All Sources</option>
+        <option value="external">Imported Catalogue</option>
+        <option value="supabase">Uploaded Recordings</option>
+    </select>
+
+    <select
+        id="nasheedAdminStatusFilter"
+        aria-label="Filter by publication status"
+    >
+        <option value="all">All Publication Statuses</option>
+        <option value="published">Published</option>
+        <option value="unpublished">Unpublished</option>
+    </select>
+
+    <select
+        id="nasheedAdminRightsFilter"
+        aria-label="Filter by rights verification"
+    >
+        <option value="all">All Rights Statuses</option>
+        <option value="verified">Rights Verified</option>
+        <option value="unverified">Not Verified</option>
+    </select>
+
+</div>
+
+<p id="nasheedAdminFilterCount" role="status">
+    Showing all recordings.
+</p>
+                <div id="nasheedAdminList">
+
+                    Loading management collection...
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <section class="nasheed-search-section">
+
+            <input
+                type="search"
+                id="nasheedSearch"
+                placeholder="Search Nasheeds by title or artist..."
+                aria-label="Search Nasheeds"
+            >
+
+            <select
+                id="nasheedLanguage"
+                aria-label="Filter Nasheeds by language"
+            >
+
+                <option value="all">All Languages</option>
+                <option value="Arabic">Arabic</option>
+                <option value="English">English</option>
+                <option value="Yoruba">Yoruba</option>
+                <option value="Hausa">Hausa</option>
+                <option value="Urdu">Urdu</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+        </section>
+
+
+        <!-- NASHEED COLLECTION -->
+
+        <section class="nasheed-library-section">
+
+            <div class="nasheed-section-heading">
+
+                <div>
+
+                    <h2>Nasheed Collection</h2>
+
+                    <p id="nasheedCount">
+                        Loading collection...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="nasheedList"
+                class="nasheed-grid"
+            >
+
+                <p>Loading Nasheeds...</p>
+
+            </div>
+
+
+            <p
+                id="nasheedMessage"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+        <!-- AUDIO PLAYER -->
+
+        <section class="nasheed-player-section">
+
+            <h2>Now Playing</h2>
+
+            <p id="nowPlayingTitle">
+                No Nasheed selected
+            </p>
+
+            <p id="nowPlayingArtist"></p>
+
+            <audio
+                id="nasheedPlayer"
+                controls
+                preload="none"
+            >
+
+                Your browser does not support audio playback.
+
+            </audio>
+
+
+            <label>
+
+                <input
+                    type="checkbox"
+                    id="nasheedAutoplay"
+                >
+
+                Automatically play the next Nasheed
+
+            </label>
+
+        </section>
+
+
+        <!-- FAVOURITES -->
+
+        <section class="nasheed-favourites-section">
+
+            <h2>My Favourite Nasheeds</h2>
+
+            <div id="nasheedFavourites">
+
+                No favourites added yet.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="nasheed-footer">
+
+        <p>
+            NASFAT YOUTH WING IBA BRANCH
+        </p>
+
+        <p>
+            Designed by Akanni The Tech Guy
+        </p>
+
+        <p>
+            © <span id="year"></span> NYW IBA.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase.js"></script>
+
+    <script src="js/app.js"></script>
+
+    <script src="js/nasheed.js"></script>
+<script src="js/nasheed-import.js"></script>
+</body>
+
+</html>

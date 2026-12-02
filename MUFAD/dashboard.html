@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+    <meta name="description" content="MUFAD Community and Islamic Dashboard">
+    <title>MUFAD | Dashboard</title>
+
+    <style>
+        :root {
+            --green: #075C35;
+            --emerald: #168B4B;
+            --blue: #2475C7;
+            --ivory: #F7F8F3;
+            --ink: #17251D;
+            --muted: #718078;
+            --border: #E5ECE6;
+            --shadow: 0 4px 16px rgba(20,55,35,.055);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--ivory);
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .topbar {
+            background: var(--green);
+            color: white;
+            padding: 13px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: .6px;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: .88;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .top-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid rgba(255,255,255,.4);
+            background: transparent;
+            color: white;
+            padding: 8px 11px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .top-button svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 23px auto 40px;
+        }
+
+        .welcome {
+            background: linear-gradient(115deg,#075C35,#168B4B);
+            color: white;
+            border-radius: 15px;
+            padding: 21px;
+            margin-bottom: 21px;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome h1 {
+            font-size: clamp(22px,4vw,29px);
+            line-height: 1.3;
+        }
+
+        .welcome > p {
+            font-size: 12px;
+            opacity: .92;
+            margin-top: 5px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,.25);
+        }
+
+        .user-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .user-email {
+            font-size: 11px;
+            opacity: .85;
+            overflow-wrap: anywhere;
+        }
+
+        .account-label {
+            display: inline-block;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.3);
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            font-size: 19px;
+        }
+
+        .section-heading h2 svg {
+            width: 21px;
+            height: 21px;
+            color: var(--emerald);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 12px;
+        }
+
+        .tile {
+            position: relative;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(20,55,35,.09);
+        }
+
+        .tile-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #E8F3EC;
+            color: var(--green);
+            margin-bottom: 11px;
+        }
+
+        .tile-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+        }
+
+        .islamic-tile {
+            min-height: 177px;
+            overflow: hidden;
+        }
+
+        .islamic-tile::after {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            right: -32px;
+            top: -32px;
+            background: var(--accent-bg);
+            opacity: .65;
+            pointer-events: none;
+        }
+
+        .islamic-tile .tile-icon {
+            position: relative;
+            z-index: 1;
+            background: var(--accent-bg);
+            color: var(--accent);
+        }
+
+        .islamic-tile h3,
+        .tile h3 {
+            font-size: 14px;
+            color: var(--green);
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+
+        .islamic-tile p,
+        .tile p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .islamic-tile-link {
+            display: flex;
+            flex-direction: column;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .islamic-tile-link:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 4px;
+        }
+
+        .tile-action-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .tile-action-label::after {
+            content: "→";
+            font-size: 16px;
+        }
+
+        .tile-button {
+            margin-top: 11px;
+            width: 100%;
+            border: 0;
+            border-radius: 8px;
+            padding: 9px;
+            background: #EAF1EC;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .tile-button.primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .tile-button.blue {
+            background: #E8F1FC;
+            color: #185B9F;
+        }
+
+        .tile-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel h3 {
+            color: var(--green);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .panel p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .status-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 11px;
+            padding-top: 11px;
+            border-top: 1px solid var(--border);
+        }
+
+        .status-line > span:first-child {
+            font-size: 12px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 5px 9px;
+            background: #FFF2D9;
+            color: #94600D;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-pill.approved {
+            background: #E1F3E6;
+            color: #176A35;
+        }
+
+        .status-pill.rejected,
+        .status-pill.suspended {
+            background: #FCE7E7;
+            color: #A52D2D;
+        }
+
+        .message {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 9px 0 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            color: #B52D2D;
+        }
+
+        .message.success {
+            color: var(--emerald);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .form-actions {
+            margin-top: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+            padding: 18px;
+        }
+
+        @media(max-width:760px) {
+            .grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:480px) {
+            .topbar {
+                padding: 12px 4%;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 18px;
+            }
+
+            .welcome {
+                padding: 17px;
+                border-radius: 13px;
+            }
+
+            .grid {
+                gap: 9px;
+            }
+
+            .tile {
+                padding: 12px;
+                border-radius: 12px;
+            }
+
+            .islamic-tile {
+                min-height: 177px;
+            }
+        }
+
+        @media(max-width:340px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .islamic-tile {
+                min-height: auto;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+
+    </style>
+
+    <!-- MUFAD PREMIUM DESIGN -->
+    <link rel="stylesheet" href="css/mufad-premium.css">
+
+</head>
+
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        MUFAD
+        <small>YOUR FAITH. YOUR GROWTH. YOUR COMMUNITY.</small>
+    </div>
+
+    <div class="top-actions">
+        <button class="top-button" id="membershipButton" type="button">
+            <i data-lucide="users-round"></i>
+            Communities
+        </button>
+
+        <button class="top-button" id="logoutButton" type="button">
+            <i data-lucide="log-out"></i>
+            Log Out
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome to MUFAD</h1>
+        <p>
+            Your Faith. Your Growth. Your Community.
+            A place to strengthen your faith and connect with your community.
+        </p>
+
+        <div class="user-info">
+            <div>
+                <div class="user-name" id="userName">Loading your profile...</div>
+                <div class="user-email" id="userEmail"></div>
+            </div>
+
+            <span class="account-label" id="accountType">
+                Checking account...
+            </span>
+        </div>
+    </section>
+
+    <p class="message" id="dashboardMessage" aria-live="polite">
+        Preparing your dashboard...
+    </p>
+
+    <!-- ISLAMIC CENTRE -->
+
+    <section class="section" id="islamicSection">
+        <div class="section-heading">
+            <h2><i data-lucide="landmark"></i> Islamic Centre</h2>
+            <p>Tools and resources to support your daily Islamic practice.</p>
+        </div>
+
+        <div class="grid">
+
+            <a class="tile islamic-tile islamic-tile-link"
+               href="quran.html"
+               style="--accent:#087443;--accent-bg:#E7F4EB;">
+                <div class="tile-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+                <h3>Qur'an</h3>
+                <p>Read, explore and reflect on the Holy Qur'an.</p>
+                <span class="tile-action-label">Open feature</span>
+            </a>
+
+            <a class="tile islamic-tile islamic-tile-link"
+               href="islamic-centre.html"
+               style="--accent:#2864B8;--accent-bg:#EAF1FC;">
+                <div class="tile-icon">
+                    <i data-lucide="clock-3"></i>
+                </div>
+                <h3>Prayer Times & Adhan</h3>
+                <p>Follow your daily prayers and Adhan reminders.</p>
+                <span class="tile-action-label">Open feature</span>
+            </a>
+
+            <a class="tile islamic-tile islamic-tile-link"
+               href="islamic-centre.html"
+               style="--accent:#7650A6;--accent-bg:#F1EBFA;">
+                <div class="tile-icon">
+                    <i data-lucide="compass"></i>
+                </div>
+                <h3>Qibla Direction</h3>
+                <p>Find the direction of the Holy Ka'bah wherever you are.</p>
+                <span class="tile-action-label">Open feature</span>
+            </a>
+
+            <a class="tile islamic-tile islamic-tile-link"
+               href="islamic-centre.html"
+               style="--accent:#B16B1E;--accent-bg:#FFF2E3;">
+                <div class="tile-icon">
+                    <i data-lucide="calendar-days"></i>
+                </div>
+                <h3>Islamic Calendar</h3>
+                <p>Keep track of Hijri dates and important Islamic occasions.</p>
+                <span class="tile-action-label">Open feature</span>
+            </a>
+
+            <a class="tile islamic-tile islamic-tile-link"
+               href="islamic-centre.html"
+               style="--accent:#087D70;--accent-bg:#E5F5F1;">
+                <div class="tile-icon">
+                    <i data-lucide="hand-heart"></i>
+                </div>
+                <h3>Duas & Adhkar</h3>
+                <p>Access authentic supplications and daily remembrance.</p>
+                <span class="tile-action-label">Open feature</span>
+            </a>
+
+            <a class="tile islamic-tile islamic-tile-link"
+               href="islamic-centre.html"
+               style="--accent:#B34B65;--accent-bg:#FCECF0;">
+                <div class="tile-icon">
+                    <i data-lucide="circle-dot"></i>
+                </div>
+                <h3>Tasbih</h3>
+                <p>Keep track of your daily dhikr and remembrance.</p>
+                <span class="tile-action-label">Open feature</span>
+            </a>
+
+        </div>
+    </section>
+
+
+
+    <!-- MUFAD COMMUNITY CONNECTION -->
+    <section class="section">
+        <div class="section-heading">
+            <h2><i data-lucide="users-round"></i> Community Connection</h2>
+            <p>Take part in programmes and stay connected with the wider MUFAD community.</p>
+        </div>
+        <div class="grid">
+            <a class="tile islamic-tile-link" href="attendance.html">
+                <div class="tile-icon"><i data-lucide="clipboard-check"></i></div>
+                <h3>Attendance</h3>
+                <p>Check in to open programmes and review your participation history.</p>
+                <span class="tile-action-label">Open attendance</span>
+            </a>
+            <a class="tile islamic-tile-link" href="general-chat.html">
+                <div class="tile-icon"><i data-lucide="messages-square"></i></div>
+                <h3>General Chat</h3>
+                <p>Share helpful updates and connect respectfully with MUFAD members.</p>
+                <span class="tile-action-label">Join conversation</span>
+            </a>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- COMMUNITY MEMBERSHIP -->
+
+    <section class="section hidden" id="communitySection">
+        <div class="section-heading">
+            <h2><i data-lucide="building-2"></i> My Community</h2>
+            <p>Connect with your approved branch or group.</p>
+        </div>
+
+        <div class="panel">
+            <h3 id="communityName">Community information</h3>
+            <p id="communityLocation"></p>
+
+            <div class="status-line">
+                <span>Membership status</span>
+                <span class="status-pill" id="membershipStatus">Checking...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY MEMBER FEATURES -->
+
+    <section class="section hidden" id="memberSection">
+        <div class="section-heading">
+            <h2><i data-lucide="users"></i> Community Activities</h2>
+            <p>Information and activities from your approved community.</p>
+        </div>
+
+        <div class="grid">
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="megaphone"></i>
+                </div>
+                <h3>Announcements</h3>
+                <p>Read official community announcements.</p>
+                <button class="tile-button" disabled>Coming Soon</button>
+            </article>
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+                <h3>Events & Programmes</h3>
+                <p>Stay informed about community activities.</p>
+                <button class="tile-button" disabled>Coming Soon</button>
+            </article>
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="contact-round"></i>
+                </div>
+                <h3>Member Directory</h3>
+                <p>Connect with approved community members.</p>
+                <button class="tile-button" disabled>Coming Soon</button>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- COORDINATOR FEATURES -->
+
+    <section class="section hidden" id="coordinatorSection">
+        <div class="section-heading">
+            <h2><i data-lucide="clipboard-list"></i> Community Management</h2>
+            <p>Management tools for your appointed community responsibilities.</p>
+        </div>
+
+        <div class="grid">
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="megaphone"></i>
+                </div>
+                <h3>Manage Announcements</h3>
+                <p>Create and manage your community announcements.</p>
+                <button class="tile-button" disabled>Coming Soon</button>
+            </article>
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="calendar-plus"></i>
+                </div>
+                <h3>Manage Events</h3>
+                <p>Create and update community programmes.</p>
+                <button class="tile-button" disabled>Coming Soon</button>
+            </article>
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="clipboard-check"></i>
+                </div>
+                <h3>Attendance</h3>
+                <p>Record event attendance and participation.</p>
+                <a class="tile-button primary" href="attendance.html">Open Attendance</a>
+            </article>
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="file-chart-column"></i>
+                </div>
+                <h3>Activity Reports</h3>
+                <p>Submit and monitor community activity reports.</p>
+                <button class="tile-button" disabled>Coming Soon</button>
+            </article>
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="wallet"></i>
+                </div>
+                <h3>Financial Reports</h3>
+                <p>Submit community financial summaries.</p>
+                <button class="tile-button" disabled>Coming Soon</button>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CENTRAL ADMINISTRATION -->
+
+    <section class="section hidden" id="adminSection">
+        <div class="section-heading">
+            <h2><i data-lucide="shield-check"></i> Platform Administration</h2>
+            <p>Central monitoring and administration across MUFAD communities.</p>
+        </div>
+
+        <div class="grid">
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="layout-dashboard"></i>
+                </div>
+                <h3>Administrator Command Centre</h3>
+                <p>Monitor registered branches, groups and platform activities.</p>
+                <button class="tile-button primary" id="adminDashboardButton">
+                    Open Admin Centre
+                </button>
+            </article>
+
+            <article class="tile">
+                <div class="tile-icon">
+                    <i data-lucide="users-round"></i>
+                </div>
+                <h3>Community Membership</h3>
+                <p>Review membership and community records.</p>
+                <button class="tile-button blue" id="adminMembershipButton">
+                    Open Membership Centre
+                </button>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- MEMBERSHIP ACTION -->
+
+    <section class="section hidden" id="pendingSection">
+        <div class="panel">
+            <h3>Community Membership Required</h3>
+            <p>
+                Your account is registered, but you do not currently have
+                an approved community membership. You can browse existing
+                communities or submit a membership request.
+            </p>
+
+            <div class="form-actions">
+                <button class="tile-button primary" id="findCommunityButton">
+                    Find a Community
+                </button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    MUFAD — Your Faith. Your Growth. Your Community.
+    <br>
+    Powered by NYW IBA
+</footer>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/dashboard.js"></script>
+
+<script>
+    if (window.lucide) {
+        window.lucide.createIcons();
+    } else {
+        console.error("MUFAD: Lucide icon library failed to load.");
+    }
+</script>
+
+</body>
+</html>

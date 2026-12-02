@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075C35">
+  <meta name="description" content="Read, listen to and reflect on the Holy Qur'an with MUFAD.">
+  <title>Qur'an Reader | MUFAD</title>
+  <link rel="preconnect" href="https://api.alquran.cloud">
+  <link rel="preconnect" href="https://cdn.islamic.network">
+  <link rel="stylesheet" href="css/quran.css">
+  <link rel="stylesheet" href="css/mufad-premium.css">
+</head>
+<body class="quran-page">
+<header class="topbar">
+  <a class="brand" href="dashboard.html" aria-label="MUFAD Dashboard">
+    <span class="brand-mark">م</span>
+    <span>
+      <strong>MUFAD</strong>
+      <small>YOUR FAITH. YOUR GROWTH. YOUR COMMUNITY.</small>
+    </span>
+  </a>
+  <a class="back-link" href="dashboard.html">← Dashboard</a>
+</header>
+
+<main class="page-shell">
+  <section class="hero">
+    <div class="eyebrow">THE NOBLE QUR'AN</div>
+    <h1>Read. Reflect. Remember.</h1>
+    <p>Explore all 114 Surahs with Arabic text, Saheeh International translation and Alafasy recitation.</p>
+    <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  </section>
+
+  <section class="reading-resume card" aria-labelledby="journeyTitle">
+    <div class="resume-icon" aria-hidden="true">۞</div>
+    <div class="resume-copy">
+      <span class="eyebrow dark">YOUR READING JOURNEY</span>
+      <h2 id="journeyTitle">Continue your recitation</h2>
+      <p id="readingProgress">Your reading position will appear here.</p>
+    </div>
+    <button class="button button-light" id="continueReading" type="button" hidden>Continue reading</button>
+  </section>
+
+  <section class="reader-tools card">
+    <div class="field">
+      <label for="surahSearch">Find a Surah</label>
+      <input id="surahSearch" type="search" placeholder="Search by name or number" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="surahSelect">Select Surah</label>
+      <select id="surahSelect" disabled>
+        <option>Loading Surahs…</option>
+      </select>
+    </div>
+    <div class="field field-action">
+      <label class="visually-hidden" for="playSelectedSurah">Audio</label>
+      <button class="button button-primary" id="playSelectedSurah" type="button" disabled>▶ Play selected Surah</button>
+    </div>
+  </section>
+
+  <div id="quranMessage" class="notice" role="status" aria-live="polite">Preparing the Qur'an reader…</div>
+
+  <section id="surahInformation" class="surah-banner" hidden>
+    <div class="surah-banner-top">
+      <div>
+        <span class="eyebrow dark">NOW READING</span>
+        <h2 id="surahEnglishName"></h2>
+        <p id="surahDetails"></p>
+      </div>
+      <div class="surah-arabic-name" id="surahArabicName" lang="ar" dir="rtl"></div>
+    </div>
+    <div class="surah-controls">
+      <button class="button button-primary" id="playFullSurah" type="button">▶ Play full Surah</button>
+      <div class="font-controls" aria-label="Arabic text size">
+        <span>Text size</span>
+        <button id="fontDecrease" type="button" aria-label="Decrease Arabic text size">A−</button>
+        <button id="fontIncrease" type="button" aria-label="Increase Arabic text size">A+</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="reader-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow dark">THE WORDS OF ALLAH</span>
+        <h2>Qur'an verses</h2>
+      </div>
+      <span class="translation-label">Saheeh International</span>
+    </div>
+    <div id="quranVerses" class="verse-list">
+      <div class="empty-state">Select a Surah to begin reading.</div>
+    </div>
+  </section>
+
+  <section class="bookmarks-section card">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow dark">SAVED AYahs</span>
+        <h2>My bookmarks</h2>
+      </div>
+      <span id="bookmarkCount" class="count-pill">0 saved</span>
+    </div>
+    <p class="section-intro">Keep meaningful verses close and return to them whenever you wish.</p>
+    <div id="quranBookmarks" class="bookmark-list">
+      <div class="empty-state">You haven't bookmarked any Ayahs yet.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  MUFAD — Your Faith. Your Growth. Your Community.
+  <span>Powered by NYW IBA</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/mufad-audio.js"></script>
+<script src="js/quran.js"></script>
+</body>
+</html>

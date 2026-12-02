@@ -1,0 +1,353 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #168B4B;
+    --dark-green: #075C35;
+    --black: #111111;
+    --white: #FFFFFF;
+    --blue: #1265B7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f8fff9;
+    color: var(--black);
+    font-family: 'Inter', Arial, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: 0.15;
+    animation: float 9s ease-in-out infinite alternate;
+}
+
+.orb-one {
+    width: 260px;
+    height: 260px;
+    background: var(--green);
+    top: 10%;
+    left: -100px;
+}
+
+.orb-two {
+    width: 220px;
+    height: 220px;
+    background: var(--blue);
+    right: -80px;
+    top: 45%;
+    animation-delay: 2s;
+}
+
+.orb-three {
+    width: 180px;
+    height: 180px;
+    background: #5ACB85;
+    bottom: -80px;
+    left: 40%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(35px, -35px) scale(1.2);
+    }
+}
+
+.topbar {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand b {
+    color: var(--green);
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--green);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.branch-label {
+    color: var(--dark-green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero {
+    min-height: 78vh;
+    padding: 35px 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.logo-container {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 35px;
+    animation: appear 1.2s ease both;
+}
+
+.logo-card {
+    width: 125px;
+    height: 125px;
+    background: white;
+    border: 3px solid var(--green);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    z-index: 2;
+    box-shadow: 0 8px 35px #168b4b30;
+}
+
+.logo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* WELCOME PAGE ROTATING RINGS */
+
+.ring {
+    position: absolute;
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    animation: rotate 8s linear infinite;
+    pointer-events: none;
+}
+
+.ring-one {
+    inset: 0;
+    border-left-color: transparent;
+}
+
+.ring-two {
+    inset: 12px;
+    border-right-color: transparent;
+    animation-direction: reverse;
+    animation-duration: 6s;
+}
+
+.ring-three {
+    inset: 24px;
+    border-top-color: transparent;
+    animation-duration: 10s;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-tag {
+    display: inline-block;
+    color: var(--dark-green);
+    background: #168b4b12;
+    border: 1px solid #168b4b35;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 68px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: var(--green);
+}
+
+.subtitle {
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-top: 17px;
+    font-weight: 600;
+}
+
+.subtitle strong {
+    color: var(--green);
+}
+
+.description {
+    max-width: 470px;
+    margin: 20px auto 28px;
+    color: #626b64;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 23px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    color: white;
+    background: var(--green);
+    box-shadow: 0 8px 22px #168b4b35;
+}
+
+.btn-primary span {
+    margin-left: 10px;
+}
+
+.btn-primary:hover {
+    background: var(--dark-green);
+    transform: translateY(-4px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--green);
+    color: var(--dark-green);
+    background: white;
+}
+
+.btn-secondary:hover {
+    background: #eaf7ed;
+    transform: translateY(-4px);
+}
+
+.scroll-indicator {
+    margin-top: 65px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #778078;
+    font-weight: 700;
+}
+
+.scroll-indicator span {
+    display: block;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.3;
+        transform: scale(1.8);
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 22px 12px;
+    font-size: 11px;
+    color: #69736c;
+    line-height: 2;
+    border-top: 1px solid #168b4b18;
+}
+
+.developer strong {
+    color: var(--green);
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        padding: 16px 5%;
+    }
+
+    .branch-label {
+        font-size: 9px;
+    }
+
+    .logo-container {
+        transform: scale(0.9);
+        margin-bottom: 20px;
+    }
+
+    .hero {
+        padding-top: 20px;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        flex-direction: column;
+        padding: 0 15px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075C35">
+
+    <title>Al-Qur'an Reader | NYW IBA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/legacy-quran.css">
+</head>
+
+<body class="quran-page">
+
+    <header class="quran-header">
+
+        <div class="quran-brand">
+            <img src="images/nasfat-iba-logo.png"
+                 alt="NASFAT IBA Logo">
+
+            <div>
+                <h1>NYW IBA</h1>
+                <p>Al-Qur'an Reader</p>
+            </div>
+        </div>
+
+        <a href="islamic-centre.html" class="quran-back-link">
+            ← Islamic Centre
+        </a>
+
+    </header>
+
+
+    <main class="quran-container">
+
+        <section class="quran-welcome">
+
+            <span>THE NOBLE QUR'AN</span>
+
+            <h2>Read, Reflect and Remember Allah</h2>
+
+            <p>
+                Explore all 114 Surahs of the Holy Qur'an.
+                Read Arabic verses and their English meanings.
+            </p>
+
+            <div class="quran-bismillah">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+        </section>
+
+
+        <!-- READING CONTROLS -->
+
+        <section class="quran-controls">
+
+            <div class="quran-search-box">
+                <label for="surahSearch">Find a Surah</label>
+
+                <input
+                    type="search"
+                    id="surahSearch"
+                    placeholder="Search Surah by name or number..."
+                >
+            </div>
+
+            <div class="quran-select-box">
+
+                <label for="surahSelect">Select Surah</label>
+
+                <select id="surahSelect">
+                    <option value="">Loading Surahs...</option>
+                </select>
+<button
+    type="button"
+    id="playSelectedSurah"
+    class="quran-play-selected-button"
+>
+    ▶ Play Selected Surah
+</button>
+            </div>
+
+        </section>
+
+
+        <!-- READING PROGRESS -->
+
+        <section class="quran-progress-card">
+
+            <div>
+                <h3>Your Reading Journey</h3>
+                <p id="readingProgress">
+                    Your reading progress will appear here.
+                </p>
+            </div>
+
+            <span class="quran-progress-icon">📖</span>
+
+        </section>
+
+
+        <!-- SURAH INFORMATION -->
+
+        <section
+            id="surahInformation"
+            class="surah-information"
+            hidden
+        >
+
+            <h2 id="surahArabicName"></h2>
+
+            <h3 id="surahEnglishName"></h3>
+
+            <p id="surahDetails"></p>
+
+        </section>
+
+
+        <!-- VERSE DISPLAY -->
+
+        <section class="quran-reading-area">
+
+            <div class="quran-reading-heading">
+
+                <div>
+                    <h2>Qur'an Verses</h2>
+                    <p>Arabic text and English translation</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="fontIncrease"
+                    aria-label="Increase Arabic text size"
+                >
+                    A+
+                </button>
+                <button
+    type="button"
+    id="fontDecrease"
+    aria-label="Decrease Arabic text size"
+>
+    A−
+</button>
+<button
+    type="button"
+    id="playFullSurah"
+>
+    ▶ Play Full Surah
+</button>
+            </div>
+
+
+            <div
+                id="quranMessage"
+                class="quran-message"
+                aria-live="polite"
+            >
+                Select a Surah to begin reading.
+            </div>
+
+
+            <div id="quranVerses" class="quran-verses">
+
+            </div>
+<section class="quran-bookmarks">
+    
+    <h3>My Bookmarked Ayahs</h3>
+    
+    <p>Save your favourite verses for easy access.</p>
+    
+    <div id="quranBookmarks">
+        <p>You haven't bookmarked any Ayahs yet.</p>
+    </div>
+    
+</section>
+        </section>
+
+
+        <!-- LAST READING -->
+
+        <section class="last-reading-card">
+
+            <h3>Continue Reading</h3>
+
+            <p id="lastReading">
+                You haven't started reading yet.
+            </p>
+
+            <button
+                type="button"
+                id="continueReading"
+                hidden
+            >
+                Continue →
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer class="quran-footer">
+
+        <p>NASFAT YOUTH WING IBA BRANCH</p>
+
+        <p>Designed by Akanni The Tech Guy</p>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/legacy-quran.js"></script>
+
+</body>
+</html>
