@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -198,6 +197,7 @@ body {
         opacity: 1;
         transform: translateY(0);
     }
+}}
 }
 
 .welcome-tag {
@@ -327,26 +327,26 @@ footer {
     .topbar {
         padding: 16px 5%;
     }
-
+    
     .branch-label {
         font-size: 9px;
     }
-
+    
     .logo-container {
         transform: scale(0.9);
         margin-bottom: 20px;
     }
-
+    
     .hero {
         padding-top: 20px;
     }
-
+    
     .hero-buttons {
         width: 100%;
         flex-direction: column;
         padding: 0 15px;
     }
-
+    
     .btn {
         width: 100%;
     }

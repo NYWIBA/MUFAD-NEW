@@ -266,7 +266,9 @@ document.addEventListener("DOMContentLoaded", function () {
             transliteration: "Al-Azim",
             meaning: "The Magnificent",
             description: "Allah possesses incomparable greatness."
-        },
+        }
+
+        ,
         {
             id: 34,
             arabic: "الْغَفُورُ",
@@ -772,7 +774,6 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Could not load learning progress:", error);
         }
     }
-
     function saveProgress() {
         try {
             localStorage.setItem(
@@ -786,144 +787,143 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Could not save learning progress:", error);
         }
     }
-
+    
     // =====================================================
-    // SECURITY: ESCAPE TEXT BEFORE INSERTING HTML
+    // HTML ESCAPING
     // =====================================================
-
+    
     function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function (character) {
-            const entities = {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            };
-
-            return entities[character];
-        });
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
     }
-
+    
     // =====================================================
-    // PROGRESS
+    // UPDATE PROGRESS
     // =====================================================
-
+    
     function updateProgress() {
-        const totalLearned = learned.size;
-        const percentage = (totalLearned / 99) * 100;
-
-        learnedCount.textContent = totalLearned;
-        progressFill.style.width = percentage + "%";
-
-        if (totalLearned === 99) {
-            progressText.textContent =
-                "Alhamdulillah! You have marked all 99 names as learned.";
-        } else if (totalLearned === 0) {
-            progressText.textContent =
-                "Begin exploring the 99 beautiful names of Allah.";
-        } else {
-            progressText.textContent =
-                "You have marked " + totalLearned +
-                " of 99 names as learned. Keep learning!";
+        const learnedCount = learned.size;
+        const favouriteCount = favourites.size;
+        const totalCount = names.length;
+        const percentage = Math.round((learnedCount / totalCount) * 100);
+        
+        if (learnedCountElement) {
+            learnedCountElement.textContent = learnedCount;
+        }
+        
+        if (favouriteCountElement) {
+            favouriteCountElement.textContent = favouriteCount;
+        }
+        
+        if (progressPercentage) {
+            progressPercentage.textContent = percentage + "%";
+        }
+        
+        if (progressBar) {
+            progressBar.style.width = percentage + "%";
         }
     }
-
+    
     // =====================================================
-    // FILTERING AND SEARCH
+    // FILTER NAMES
     // =====================================================
-
+    
     function getVisibleNames() {
-        const searchTerm = searchInput.value
-            .trim()
-            .toLocaleLowerCase();
-
-        return names.filter(function (name) {
-            const matchesSearch =
-                name.arabic.includes(searchTerm) ||
-                name.transliteration.toLocaleLowerCase().includes(searchTerm) ||
-                name.meaning.toLocaleLowerCase().includes(searchTerm) ||
-                name.description.toLocaleLowerCase().includes(searchTerm);
-
-            let matchesFilter = true;
-
-            if (activeFilter === "favourites") {
-                matchesFilter = favourites.has(name.id);
-            }
-
-            if (activeFilter === "learned") {
-                matchesFilter = learned.has(name.id);
-            }
-
-            return matchesSearch && matchesFilter;
-        });
+        let visibleNames = names;
+        
+        if (activeFilter === "favourites") {
+            visibleNames = visibleNames.filter(function(name) {
+                return favourites.has(name.id);
+            });
+        }
+        
+        if (activeFilter === "learned") {
+            visibleNames = visibleNames.filter(function(name) {
+                return learned.has(name.id);
+            });
+        }
+        
+        if (activeFilter === "not-learned") {
+            visibleNames = visibleNames.filter(function(name) {
+                return !learned.has(name.id);
+            });
+        }
+        
+        const searchTerm = searchInput ?
+            searchInput.value.trim().toLowerCase() :
+            "";
+        
+        if (searchTerm) {
+            visibleNames = visibleNames.filter(function(name) {
+                return (
+                    name.arabic.toLowerCase().includes(searchTerm) ||
+                    name.transliteration.toLowerCase().includes(searchTerm) ||
+                    name.meaning.toLowerCase().includes(searchTerm) ||
+                    name.description.toLowerCase().includes(searchTerm)
+                );
+            });
+        }
+        
+        return visibleNames;
     }
-
+    
     // =====================================================
-    // RENDER NAME CARDS
+    // RENDER NAMES
     // =====================================================
-
+    
     function renderNames() {
         const visibleNames = getVisibleNames();
-
+        
+        if (!namesGrid) return;
+        
         namesGrid.innerHTML = "";
-
-        resultsCount.textContent =
-            visibleNames.length + " name" +
-            (visibleNames.length === 1 ? "" : "s") +
-            " displayed";
-
-        emptyState.hidden = visibleNames.length !== 0;
-
+        
+        if (resultsCount) {
+            resultsCount.textContent =
+                visibleNames.length + " names found";
+        }
+        
         if (visibleNames.length === 0) {
+            namesGrid.innerHTML = `
+                <div class="names-empty-state">
+                    <p>No names found.</p>
+                    <span>Try another search or filter.</span>
+                </div>
+            `;
             return;
         }
-
-        const fragment = document.createDocumentFragment();
-
-        visibleNames.forEach(function (name) {
+        
+        visibleNames.forEach(function(name) {
             const isFavourite = favourites.has(name.id);
             const isLearned = learned.has(name.id);
-
-            const card = document.createElement("article");
+            
+            const card = document.createElement("div");
             card.className = "name-card";
-
+            
+            if (isLearned) {
+                card.classList.add("is-learned");
+            }
+            
             card.innerHTML = `
                 <div class="name-card-top">
+                    <span class="name-number">${name.id}</span>
 
-                    <span class="name-number">
-                        ${name.id}
-                    </span>
-
-                    <div class="name-card-actions">
-
-                        <button
-                            type="button"
-                            class="name-action ${isFavourite ? "is-favourite" : ""}"
-                            data-action="favourite"
-                            data-id="${name.id}"
-                            aria-label="${isFavourite ? "Remove from favourites" : "Add to favourites"}"
-                            aria-pressed="${isFavourite}">
-                            ${isFavourite ? "♥" : "♡"}
-                        </button>
-
-                        <button
-                            type="button"
-                            class="name-action ${isLearned ? "is-learned" : ""}"
-                            data-action="learned"
-                            data-id="${name.id}"
-                            aria-label="${isLearned ? "Mark as not learned" : "Mark as learned"}"
-                            aria-pressed="${isLearned}">
-                            ${isLearned ? "✓" : "○"}
-                        </button>
-
-                    </div>
-
+                    <button
+                        class="name-favourite-button ${isFavourite ? "active" : ""}"
+                        data-action="favourite"
+                        data-id="${name.id}"
+                        type="button"
+                        aria-label="${isFavourite ? "Remove from favourites" : "Add to favourites"}"
+                    >
+                        ${isFavourite ? "♥" : "♡"}
+                    </button>
                 </div>
 
-                <div class="name-arabic" lang="ar" dir="rtl">
-                    ${escapeHTML(name.arabic)}
-                </div>
+                <div class="name-arabic">${escapeHTML(name.arabic)}</div>
 
                 <h3 class="name-transliteration">
                     ${escapeHTML(name.transliteration)}
@@ -937,113 +937,90 @@ document.addEventListener("DOMContentLoaded", function () {
                     ${escapeHTML(name.description)}
                 </p>
 
-                <div class="name-card-footer">
-
-                    <button
-                        type="button"
-                        class="name-detail-button"
-                        data-action="details"
-                        data-id="${name.id}">
-                        Learn more →
-                    </button>
-
-                    <span class="name-status ${isLearned ? "learned" : ""}">
-                        ${isLearned ? "✓ Learned" : "Not learned"}
-                    </span>
-
-                </div>
+                <button
+                    class="name-learn-button ${isLearned ? "active" : ""}"
+                    data-action="learned"
+                    data-id="${name.id}"
+                    type="button"
+                >
+                    ${isLearned ? "✓ Learned" : "Mark as learned"}
+                </button>
             `;
-
-            fragment.appendChild(card);
+            
+            namesGrid.appendChild(card);
         });
-
-        namesGrid.appendChild(fragment);
     }
-
+    
     // =====================================================
-    // BUTTON ACTIONS
+    // NAME CARD ACTIONS
     // =====================================================
-
-    namesGrid.addEventListener("click", function (event) {
+    
+    namesGrid.addEventListener("click", function(event) {
         const button = event.target.closest("button[data-action]");
-
+        
         if (!button) return;
-
+        
+        const nameId = Number(button.dataset.id);
         const action = button.dataset.action;
-        const id = Number(button.dataset.id);
-
-        if (!Number.isInteger(id)) return;
-
-        const name = names.find(item => item.id === id);
-
-        if (!name) return;
-
+        
         if (action === "favourite") {
-            if (favourites.has(id)) {
-                favourites.delete(id);
+            if (favourites.has(nameId)) {
+                favourites.delete(nameId);
             } else {
-                favourites.add(id);
+                favourites.add(nameId);
             }
-
-            saveProgress();
-            renderNames();
-            return;
         }
-
+        
         if (action === "learned") {
-            if (learned.has(id)) {
-                learned.delete(id);
+            if (learned.has(nameId)) {
+                learned.delete(nameId);
             } else {
-                learned.add(id);
+                learned.add(nameId);
             }
-
-            saveProgress();
-            updateProgress();
-            renderNames();
-            return;
         }
-
-        if (action === "details") {
-            window.alert(
-                name.id + ". " + name.transliteration +
-                "\n\nArabic: " + name.arabic +
-                "\n\nMeaning: " + name.meaning +
-                "\n\nReflection: " + name.description
-            );
-        }
+        
+        saveProgress();
+        updateProgress();
+        renderNames();
     });
-
+    
     // =====================================================
     // SEARCH
     // =====================================================
-
-    searchInput.addEventListener("input", renderNames);
-
+    
+    if (searchInput) {
+        searchInput.addEventListener("input", function() {
+            renderNames();
+        });
+    }
+    
     // =====================================================
     // FILTER BUTTONS
     // =====================================================
-
-    filterButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            activeFilter = button.dataset.filter || "all";
-
-            filterButtons.forEach(function (item) {
-                item.classList.toggle("active", item === button);
+    
+    filterButtons.forEach(function(button) {
+        button.addEventListener("click", function() {
+            filterButtons.forEach(function(item) {
+                item.classList.remove("active");
             });
-
+            
+            button.classList.add("active");
+            
+            activeFilter = button.dataset.filter || "all";
+            
             renderNames();
         });
     });
-
+    
     // =====================================================
     // INITIALISE
     // =====================================================
-
+    
     loadProgress();
     updateProgress();
     renderNames();
-
+    
     console.log("99 Names of Allah feature initialised.");
     console.log("Names available:", names.length);
-
-});
+    
+    });

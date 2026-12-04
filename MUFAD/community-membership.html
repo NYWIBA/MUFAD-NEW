@@ -197,9 +197,7 @@
         .filter-row select:focus {
             border-color:var(--emerald);
             box-shadow:0 0 0 3px rgba(22,139,75,.1);
-        }
-
-        .unit-list {
+        }.unit-list {
             display:grid;
             gap:12px;
         }
@@ -219,336 +217,284 @@
 
         .unit-card p {
             color:var(--muted);
-            font-size:13px;
+            font-size:12px;
             margin-top:5px;
         }
 
         .unit-meta {
             display:flex;
-            flex-wrap:wrap;
             gap:7px;
-            margin:10px 0 13px;
+            flex-wrap:wrap;
+            margin:10px 0;
         }
 
-        .tag {
+        .unit-tag {
             display:inline-block;
-            background:#EFF4F0;
-            color:#45604D;
+            background:#EEF4EF;
+            color:#45634E;
             padding:4px 8px;
             border-radius:20px;
-            font-size:11px;
+            font-size:10px;
             font-weight:700;
+        }
+
+        .unit-actions {
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+            margin-top:12px;
         }
 
         .status {
             display:inline-block;
             padding:4px 9px;
             border-radius:20px;
-            font-size:11px;
+            font-size:10px;
             font-weight:800;
-            text-transform:capitalize;
-            background:#F0F1F0;
-            color:#59635D;
         }
 
-        .status.pending { background:#FFF2D9; color:#94600D; }
-        .status.approved { background:#E1F3E6; color:#176A35; }
-        .status.rejected { background:#FCE7E7; color:#A52D2D; }
-        .status.suspended { background:#FCE7E7; color:#A52D2D; }
-
-        .message {
-            color:var(--muted);
-            font-size:13px;
-            margin:10px 0;
-            overflow-wrap:anywhere;
+        .status.active {
+            background:#E4F4E8;
+            color:#17643A;
         }
 
-        .message.error { color:var(--red); }
-        .message.success { color:var(--emerald); }
+        .status.pending {
+            background:#FFF3DC;
+            color:#8B5B18;
+        }
+
+        .status.inactive {
+            background:#FCE9E9;
+            color:#A52D35;
+        }
 
         .empty-state {
-            border:1px dashed var(--border);
-            border-radius:10px;
-            padding:20px;
-            color:var(--muted);
-            font-size:13px;
+            padding:25px 15px;
             text-align:center;
+            color:var(--muted);
+            background:#F8FAF8;
+            border:1px dashed var(--border);
+            border-radius:11px;
+            font-size:13px;
+        }
+
+        .modal {
+            position:fixed;
+            inset:0;
+            background:rgba(10,25,15,.65);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            padding:18px;
+            z-index:1000;
+            overflow-y:auto;
+        }
+
+        .modal.show { display:flex; }
+
+        .modal-content {
+            background:white;
+            width:min(550px,100%);
+            max-height:90vh;
+            overflow-y:auto;
+            border-radius:15px;
+            padding:22px;
+        }
+
+        .modal-header {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            margin-bottom:15px;
+        }
+
+        .modal-header h2 {
+            color:var(--green);
+            font-size:20px;
+        }
+
+        .close-modal {
+            border:0;
+            background:#F0F3F0;
+            color:#425247;
+            width:34px;
+            height:34px;
+            border-radius:50%;
+            font-size:20px;
+        }
+
+        .form-group { margin-bottom:14px; }
+
+        .form-group label {
+            display:block;
+            font-size:12px;
+            font-weight:700;
+            margin-bottom:6px;
+        }
+
+        .form-note {
+            color:var(--muted);
+            font-size:11px;
+            margin-top:5px;
         }
 
         .form-grid {
             display:grid;
-            grid-template-columns:repeat(2,minmax(0,1fr));
-            gap:13px;
-        }
-
-        .field { min-width:0; }
-
-        .field.full { grid-column:1/-1; }
-
-        .field label {
-            display:block;
-            font-size:12px;
-            font-weight:700;
-            color:var(--ink);
-            margin-bottom:6px;
-        }
-
-        textarea.form-control {
-            min-height:100px;
-            resize:vertical;
+            grid-template-columns:1fr 1fr;
+            gap:12px;
         }
 
         .form-actions {
             display:flex;
-            gap:10px;
+            gap:9px;
             flex-wrap:wrap;
-            margin-top:15px;
+            margin-top:18px;
         }
 
-        .hidden { display:none !important; }
+        .message {
+            display:none;
+            padding:12px;
+            border-radius:9px;
+            margin-bottom:14px;
+            font-size:12px;
+        }
 
-        .footer {
+        .message.show { display:block; }
+
+        .message.success {
+            background:#E8F5EB;
+            color:#17643A;
+        }
+
+        .message.error {
+            background:#FCE9E9;
+            color:#A52D35;
+        }
+
+        .message.info {
+            background:#EAF2FA;
+            color:#245A86;
+        }
+
+        .page-footer {
             text-align:center;
+            padding:22px 12px;
             color:var(--muted);
             font-size:11px;
-            padding:20px;
         }
 
-        @media(max-width:650px) {
+        @media(max-width:600px) {
             .form-grid { grid-template-columns:1fr; }
-            .field.full { grid-column:auto; }
             .section { padding:16px; }
             .topbar { padding:14px 4%; }
+            .top-actions { width:100%; }
+            .top-button { flex:1; }
         }
     </style>
-    <link rel="stylesheet" href="css/mufad-premium.css">
 </head>
-
 <body>
 
-<header class="topbar">
-    <div class="brand">
-        MUFAD
-        <small>YOUR FAITH. YOUR GROWTH. YOUR COMMUNITY.</small>
-    </div>
+    <header class="topbar">
+        <div class="brand">
+            MUFAD
+            <small>YOUR FAITH. YOUR GROWTH. YOUR COMMUNITY.</small>
+        </div>
 
-    <div class="top-actions">
-        <button class="top-button" id="backButton" type="button">
-            Back to Dashboard
-        </button>
-        <button class="top-button" id="logoutButton" type="button">
-            Log Out
-        </button>
-    </div>
-</header>
+        <div class="top-actions">
+            <button class="top-button" onclick="location.href='dashboard.html'">
+                Dashboard
+            </button>
+            <button class="top-button" id="logoutButton">
+                Sign Out
+            </button>
+        </div>
+    </header>
 
-<main class="container">
+    <main class="container">
 
-    <section class="heading">
-        <h1>Community Membership Centre</h1>
-        <p>
-            Join your existing branch or group, or submit a registration
-            application if your community is not yet on MUFAD.
-        </p>
-    </section>
+        <div class="heading">
+            <h1>Community Membership</h1>
+            <p>Find your community, connect with members and become part of a growing network.</p>
+        </div>
 
-    <div class="notice">
-        Select the community you genuinely belong to. Membership requests
-        are subject to approval by the appropriate community administrators.
-        Register a new community only if it is not already listed.
-    </div>
+        <div class="notice">
+            <strong>Welcome to MUFAD.</strong>
+            Select your preferred community and submit a membership request.
+            Your request may require approval from the relevant coordinator.
+        </div>
 
-    <p class="message" id="pageMessage" aria-live="polite">
-        Connecting to MUFAD...
-    </p>
-
-    <!-- NASFAT IBA DEDICATED MEMBERSHIP -->
-
-    <section class="section">
-        <h2>NASFAT IBA Branch</h2>
-        <p class="section-description">
-            Dedicated membership access for the existing NASFAT IBA community.
-        </p>
-
-        <div class="nasfat-card">
-            <span class="nasfat-label">EXISTING COMMUNITY</span>
-            <h3>NASFAT IBA</h3>
-            <p>
-                Iba, Lagos State, Nigeria. Select this option if you are
-                a member of NASFAT IBA Branch.
+        <section class="section">
+            <h2>NASFAT IBA Community</h2>
+            <p class="section-description">
+                Access the original NASFAT IBA community and its existing membership records.
             </p>
 
-            <button
-                class="button"
-                id="joinNasfatButton"
-                type="button"
-                disabled
-            >
-                Join NASFAT IBA
-            </button>
-
-            <p class="message" id="nasfatMessage" aria-live="polite"></p>
-        </div>
-    </section>
-
-    <!-- EXISTING COMMUNITY DIRECTORY -->
-
-    <section class="section">
-        <h2>Find Your Community</h2>
-        <p class="section-description">
-            Search approved branches and groups already registered on MUFAD.
-            NASFAT IBA is handled separately above.
-        </p>
-
-        <div class="filter-row">
-            <input
-                type="search"
-                id="communitySearch"
-                placeholder="Search by community name, city or state"
-                autocomplete="off"
-            >
-
-            <select id="communityTypeFilter">
-                <option value="all">All communities</option>
-                <option value="branch">Branches</option>
-                <option value="group">Groups</option>
-            </select>
-        </div>
-
-        <p class="message" id="directoryMessage" aria-live="polite">
-            Loading approved communities...
-        </p>
-
-        <div class="unit-list" id="communityList">
-            <div class="empty-state">Loading communities...</div>
-        </div>
-    </section>
-
-    <!-- USER'S MEMBERSHIP REQUESTS -->
-
-    <section class="section">
-        <h2>My Community Membership</h2>
-        <p class="section-description">
-            Check the status of your existing community membership requests.
-        </p>
-
-        <p class="message" id="myMembershipMessage" aria-live="polite">
-            Loading your membership records...
-        </p>
-
-        <div class="unit-list" id="myMembershipList">
-            <div class="empty-state">Loading membership records...</div>
-        </div>
-    </section>
-
-    <!-- REGISTER A COMMUNITY -->
-
-    <section class="section">
-        <h2>Register a New Community</h2>
-        <p class="section-description">
-            If your branch or group is not listed above, you may submit it
-            for central administration review. Existing communities cannot
-            be registered again.
-        </p>
-
-        <form id="registrationForm">
-
-            <div class="form-grid">
-
-                <div class="field">
-                    <label for="unitType">Community type *</label>
-                    <select class="form-control" id="unitType" required>
-                        <option value="">Choose type</option>
-                        <option value="branch">Branch</option>
-                        <option value="group">Group</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="unitName">Community name *</label>
-                    <input
-                        class="form-control"
-                        id="unitName"
-                        type="text"
-                        maxlength="120"
-                        placeholder="Enter official community name"
-                        required
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="country">Country *</label>
-                    <input
-                        class="form-control"
-                        id="country"
-                        type="text"
-                        value="Nigeria"
-                        required
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="state">State *</label>
-                    <input
-                        class="form-control"
-                        id="state"
-                        type="text"
-                        placeholder="Enter state"
-                        required
-                    >
-                </div>
-
-                <div class="field">
-                    <label for="city">City / Locality *</label>
-                    <input
-                        class="form-control"
-                        id="city"
-                        type="text"
-                        placeholder="Enter city or locality"
-                        required
-                    >
-                </div>
-
-                <div class="field full">
-                    <label for="description">Description (optional)</label>
-                    <textarea
-                        class="form-control"
-                        id="description"
-                        maxlength="1000"
-                        placeholder="Briefly describe this community"
-                    ></textarea>
-                </div>
-
-            </div>
-
-            <p class="message" id="registrationMessage" aria-live="polite"></p>
-
-            <div class="form-actions">
-                <button class="button" id="registerButton" type="submit">
-                    Submit Registration
-                </button>
-
-                <button class="button secondary" id="clearFormButton" type="reset">
-                    Clear Form
+            <div class="nasfat-card">
+                <span class="nasfat-label">FEATURED COMMUNITY</span>
+                <h3>NASFAT IBA Branch</h3>
+                <p>
+                    Connect with the NASFAT IBA community through its existing platform.
+                </p>
+                <button class="button" id="nasfatCommunityButton">
+                    Open NASFAT IBA Community
                 </button>
             </div>
+        </section>
 
-        </form>
-    </section>
+        <section class="section">
+            <h2>Find a Community</h2>
+            <p class="section-description">
+                Search for a registered community by name, location or category.
+            </p>
 
-</main>
+            <div class="filter-row">
+                <input
+                    type="search"
+                    id="communitySearch"
+                    placeholder="Search communities..."
+                >
 
-<footer class="footer">
-    MUFAD Community Membership Centre
-    <br>
-    Your Faith. Your Growth. Your Community.
-    <br>
-    Powered by NYW IBA
-</footer>
+                <select id="communityTypeFilter">
+                    <option value="all">All Types</option>
+                    <option value="branch">Branch</option>
+                    <option value="zone">Zone</option>
+                    <option value="unit">Unit</option>
+                    <option value="group">Group</option>
+                </select>
+            </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/community-membership.js"></script>
+            <div id="communityList" class="unit-list">
+                <div class="empty-state">
+                    Loading registered communities...
+                </div>
+            </div>
+        </section>
 
-</body>
-</html>
+        <section class="section">
+            <h2>Your Membership Requests</h2>
+            <p class="section-description">
+                Track the status of your community membership applications.
+            </p>
+
+            <div id="myMembershipRequests" class="unit-list">
+                <div class="empty-state">
+                    Loading your membership requests...
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="coordinatorSection" hidden>
+            <h2>Coordinator Management</h2>
+            <p class="section-description">
+                Review membership requests for communities you manage.
+            </p>
+
+            <div id="coordinatorRequests" class="unit-list">
+                <div class="empty-state">
+                    Loading coordinator requests...
+                </div>
+            </div>
+        </section>
+
+    </main>

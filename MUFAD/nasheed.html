@@ -1,3 +1,4 @@
+/* ===== FILE: nasheed.html ===== */
 
 <!DOCTYPE html>
 <html lang="en">
@@ -45,9 +46,7 @@
 
         <!-- INTRODUCTION -->
 
-        <section class="nasheed-intro">
-
-            <span class="nasheed-label">
+        <section class="nasheed-intro"><span class="nasheed-label">
                 LISTEN AND REFLECT
             </span>
 
@@ -248,19 +247,18 @@
 
             <!-- ADMIN NASHEED LIST -->
 
-            <div class="nasheed-admin-library">
-<section class="copyright-review-section">
+            <div class="nasheed-admin-library"><section class="copyright-review-section">
     <h3>Copyright Review Centre</h3>
-    
+
     <p>
         Review recording licences, source permissions
         and attribution before publication.
     </p>
-    
+
     <div id="copyrightReviewSummary">
         Loading copyright review information...
     </div>
-    
+
     <div id="copyrightReviewList"></div>
 
 <div id="copyrightEvidenceEditor" style="display:none;">
@@ -347,6 +345,65 @@
         <section class="nasheed-search-section">
 
             <input
+                type="search"
+                id="nasheedSearch"
+                placeholder="Search Nasheeds by title or artist..."
+                aria-label="Search Nasheeds"
+            >
+
+            <select
+                id="nasheedLanguage"
+                aria-label="Filter Nasheeds by language"
+            >
+
+                <option value="all">All Languages</option>
+                <option value="Arabic">Arabic</option>
+                <option value="English">English</option>
+                <option value="Yoruba">Yoruba</option>
+                <option value="Hausa">Hausa</option>
+                <option value="Urdu">Urdu</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+        </section>
+
+
+        <!-- NASHEED COLLECTION -->
+
+        <section class="nasheed-library-section">
+
+            <div class="nasheed-section-heading">
+
+                <div>
+
+                    <h2>Nasheed Collection</h2>
+
+                    <p id="nasheedCount">
+                        Loading collection...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="nasheedList"
+                class="nasheed-grid"
+            >
+
+                <p>Loading Nasheeds...</p>
+
+            </div>
+
+
+            <p
+                id="nasheedMessage"
+                role="status"
+                aria-live="polite"
+            ></p><input
                 type="search"
                 id="nasheedSearch"
                 placeholder="Search Nasheeds by title or artist..."

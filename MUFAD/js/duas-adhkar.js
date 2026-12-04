@@ -1,4 +1,5 @@
 
+ 
 /* =========================================================
    NYW IBA — DUAS & ADHKAR
    235 Supplications
@@ -218,6 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
             type:"Prophetic remembrance"
         },
         {
+
             id:"dua-017", title:"When Going to Sleep",
             category:"daily", categoryLabel:"Before Sleeping",
             arabic:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
@@ -658,6 +660,7 @@ document.addEventListener("DOMContentLoaded", function () {
         duaEmpty.hidden = true;
 
         duaGrid.innerHTML = visibleDuas.map(function (dua) {
+
             const favourite = isFavourite(dua.id);
             const read = isRead(dua.id);
             const hasArabic = Boolean(dua.arabic);

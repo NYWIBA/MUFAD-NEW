@@ -1,0 +1,95 @@
+-- MUFAD member directory: include approved wing members even when they have not completed a profile.
+-- Safe replacement: preserves existing role/scope checks and exposes no email, phone or raw metadata.
+
+CREATE OR REPLACE FUNCTION public.get_member_directory()
+RETURNS TABLE(
+user_id uuid,
+full_name text,
+avatar_style text,
+educational_level text,
+institution text,
+profession text,
+skills text,
+state text,
+city text,
+contribution text,
+show_age boolean,
+age integer,
+branch_name text,
+group_name text
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+SELECT
+wm.user_id,
+COALESCE(
+NULLIF(BTRIM(mp.full_name), ''),
+NULLIF(BTRIM(u.raw_user_meta_data->>'full_name'), ''),
+NULLIF(BTRIM(u.raw_user_meta_data->>'name'), ''),
+'MUFAD Member'
+) AS full_name,
+mp.avatar_style,
+mp.educational_level,
+mp.institution,
+mp.profession,
+mp.skills,
+mp.state,
+mp.city,
+mp.contribution,
+COALESCE(mp.show_age, FALSE) AS show_age,
+CASE
+WHEN COALESCE(mp.show_age, FALSE)
+AND mp.date_of_birth IS NOT NULL
+THEN EXTRACT(YEAR FROM age(CURRENT_DATE, mp.date_of_birth))::INTEGER
+ELSE NULL
+END AS age,
+wm.branch_name,
+wm.group_name
+FROM public.wing_memberships AS wm
+JOIN public.youth_wings AS yw
+ON yw.id = wm.wing_id
+AND yw.registration_status = 'approved'
+JOIN auth.users AS u
+ON u.id = wm.user_id
+LEFT JOIN public.member_profiles AS mp
+ON mp.user_id = wm.user_id
+AND mp.wing_id = wm.wing_id
+WHERE wm.membership_status = 'approved'
+AND (
+public.is_platform_admin()
+OR public.is_wing_admin(wm.wing_id)
+OR EXISTS (
+SELECT 1
+FROM public.wing_memberships AS caller_wm
+JOIN public.youth_wings AS caller_yw
+ON caller_yw.id = caller_wm.wing_id
+WHERE caller_wm.user_id = (SELECT auth.uid())
+AND caller_wm.wing_id = wm.wing_id
+AND caller_wm.membership_status = 'approved'
+AND caller_yw.registration_status = 'approved'
+AND (
+(caller_wm.branch_name IS NOT NULL
+AND caller_wm.group_name IS NULL
+AND wm.branch_name = caller_wm.branch_name
+AND wm.group_name IS NULL)
+OR
+(caller_wm.group_name IS NOT NULL
+AND caller_wm.branch_name IS NULL
+AND wm.group_name = caller_wm.group_name
+AND wm.branch_name IS NULL)
+)
+)
+)
+ORDER BY full_name ASC;
+$function$;
+
+REVOKE ALL ON FUNCTION public.get_member_directory() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_member_directory() TO authenticated;
+
+-- After running, verify with:
+-- SELECT has_function_privilege('anon','public.get_member_directory()','EXECUTE') AS anon_can_execute,
+-- has_function_privilege('authenticated','public.get_member_directory()','EXECUTE') AS authenticated_can_execute;
+-- Expected: false, true.

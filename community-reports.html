@@ -1,0 +1,155 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#075C35">
+  <title>MUFAD | Community Reports</title>
+  <link rel="stylesheet" href="css/mufad-premium.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f5f8f5;color:#17251d;font-family:Arial,sans-serif;line-height:1.5}
+    .top{background:#075c35;color:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .top button,.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .top button{background:transparent;border:1px solid #ffffff80;color:#fff}
+    .wrap{max-width:900px;width:94%;margin:25px auto}
+    .panel{background:#fff;border:1px solid #e0e9e2;border-radius:14px;padding:20px;margin:15px 0}
+    .panel h2{color:#075c35;margin:0 0 5px}
+    .muted{color:#66756c;font-size:13px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .tabs button{padding:9px 13px;border:1px solid #dbe6dd;border-radius:8px;background:#f2f6f2;color:#075c35;font-weight:700}
+    .tabs button.active,.btn{background:#075c35;color:white}
+    .field{margin:12px 0}
+    .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+    .field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #d5e0d7;border-radius:8px;font:inherit}
+    .field textarea{min-height:120px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hidden{display:none!important}
+    #message{font-size:13px}
+    .error{color:#b42318}
+    .success{color:#168b4b}
+    @media(max-width:600px){
+      .grid{grid-template-columns:1fr}
+      .panel{padding:15px}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <strong>MUFAD · COMMUNITY REPORTS</strong>
+    <div>
+      <button id="back">← Dashboard</button>
+      <button id="logout">Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Community Reports</h1>
+    <p class="muted">
+      Submit activity and financial reports for a community you are authorised to manage.
+    </p>
+
+    <section class="panel">
+      <div class="field">
+        <label for="unit">Approved community</label>
+        <select id="unit">
+          <option>Verifying access…</option>
+        </select>
+      </div>
+      <p id="access" class="muted" role="status">
+        Verifying account permissions…
+      </p>
+    </section>
+
+    <section class="panel hidden" id="reportPanel">
+      <div class="tabs">
+        <button type="button" data-tab="activity" class="active">
+          Activity report
+        </button>
+        <button type="button" data-tab="financial">
+          Financial report
+        </button>
+      </div>
+
+      <form id="activityForm">
+        <div class="field">
+          <label for="activityTitle">Report title</label>
+          <input id="activityTitle" maxlength="200" minlength="3" required>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="activityType">Report type</label>
+            <select id="activityType">
+              <option value="activity">Activity</option>
+              <option value="meeting">Meeting</option>
+              <option value="programme">Programme</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="activityDate">Report date</label>
+            <input id="activityDate" type="date" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="activityContent">Report details</label>
+          <textarea id="activityContent" maxlength="20000" minlength="10" required></textarea>
+        </div>
+
+        <button class="btn" type="submit">
+          Submit activity report
+        </button>
+      </form>
+
+      <form id="financialForm" class="hidden">
+        <div class="field">
+          <label for="financialTitle">Report title</label>
+          <input id="financialTitle" maxlength="200" minlength="3" required>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="periodStart">Period start</label>
+            <input id="periodStart" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="periodEnd">Period end</label>
+            <input id="periodEnd" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="income">Total income (NGN)</label>
+            <input id="income" type="number" min="0" step="0.01" required>
+          </div>
+
+          <div class="field">
+            <label for="expenses">Total expenses (NGN)</label>
+            <input id="expenses" type="number" min="0" step="0.01" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="financialNotes">Notes (optional)</label>
+          <textarea id="financialNotes" maxlength="12000"></textarea>
+        </div>
+
+        <button class="btn" type="submit">
+          Submit financial report
+        </button>
+      </form>
+
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/community-reports.js"></script>
+</body>
+</html>
